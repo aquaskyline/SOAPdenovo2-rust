@@ -22,8 +22,8 @@ LIB(s) information:
 44469003 node(s) allocated, 584050192 kmer(s) in reads, 584050192 kmer(s) processed.
 done hashing nodes
 43003510 linear node(s) marked.
-Time spent on marking linear nodes: 1s.
-Time spent on pre-graph construction: 9s.
+Time spent on marking linear nodes: 0s.
+Time spent on pre-graph construction: 8s.
 
 Start to remove frequency-one-kmer tips shorter than 126.
 Total 685099 tip(s) removed.
@@ -40,7 +40,7 @@ Total 24152 tip(s) removed.
 Time spent on removing tips: 7s.
 
 459647 (229824) edge(s) and 17010 extra node(s) constructed.
-Time spent on constructing edges: 6s.
+Time spent on constructing edges: 7s.
 
 In file: /Users/Aqua/Temp/SOAPdenovo2/benchmarks/config/yeast.config, max seq len 150, max name len 256.
 24 thread(s) initialized.
@@ -51,11 +51,11 @@ Import reads from file:
 Warning : aio_return zero, the size of input file must be N * 32768.
 6636934 read(s) processed.
 Time spent on:
- importing reads: 2s,
- chopping reads to kmers: 0s,
- searching kmers: 1s,
+ importing reads: 1s,
+ chopping reads to kmers: 1s,
+ searching kmers: 2s,
  aligning reads to edges: 2s,
- searching (K+1)mers: 1s,
+ searching (K+1)mers: 0s,
  adding pre-arcs: 0s,
  recording read paths: 1s.
 67558649 marker(s) output.
@@ -67,12 +67,12 @@ Time spent on aligning reads: 8s.
 151375 vertex(es) output.
 Overall time spent on constructing pre-graph: 0m.
 
-       29.89 real       167.10 user       159.56 sys
-          7707934720  maximum resident set size
+       30.97 real       168.76 user       156.93 sys
+          7707033600  maximum resident set size
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
-             3559683  page reclaims
+             3556328  page reclaims
                   22  page faults
                    0  swaps
                    0  block input operations
@@ -80,8 +80,8 @@ Overall time spent on constructing pre-graph: 0m.
                    0  messages sent
                    0  messages received
                    0  signals received
-               72673  voluntary context switches
-             5515997  involuntary context switches
-       1102215410599  instructions retired
-       1133331060774  cycles elapsed
-          7569938504  peak memory footprint
+               74116  voluntary context switches
+             5771292  involuntary context switches
+       1106405143229  instructions retired
+       1131046485058  cycles elapsed
+          7569381424  peak memory footprint

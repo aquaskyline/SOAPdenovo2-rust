@@ -74,12 +74,12 @@ The longest length is 63203 bp, contig N50 is 10025 bp,contig N90 is 329 bp.
 
 Time spent on constructing contig: 0m.
 
-        2.20 real         2.11 user         0.08 sys
-           192774144  maximum resident set size
+        2.86 real         2.75 user         0.09 sys
+           193478656  maximum resident set size
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
-               12041  page reclaims
+               12084  page reclaims
                    2  page faults
                    0  swaps
                    0  block input operations
@@ -88,7 +88,7 @@ Time spent on constructing contig: 0m.
                    0  messages received
                    0  signals received
                    0  voluntary context switches
-                 464  involuntary context switches
-         26497463369  instructions retired
-          8438135390  cycles elapsed
-           188564056  peak memory footprint
+                 451  involuntary context switches
+         26499400400  instructions retired
+         10038848831  cycles elapsed
+           189284976  peak memory footprint

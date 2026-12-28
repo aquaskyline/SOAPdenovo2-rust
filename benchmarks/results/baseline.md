@@ -13,8 +13,8 @@ Native Apple M3 Ultra build, 24 performance-core threads, `K=63`, `-R`, and `-F`
 
 | Dataset | Pregraph (s) | Contig (s) | Map (s) | Scaffold (s) | Total (s) | Peak RSS (bytes) | Reproducibility |
 |---|---:|---:|---:|---:|---:|---:|---|
-| ecoli | 17.49 | 0.27 | 6.18 | 2.41 | 26.35 | 6616727552 | PASS |
-| yeast | 29.89 | 2.20 | 14.55 | 5.76 | 52.40 | 7707934720 | PASS |
+| ecoli | 16.56 | 0.30 | 6.04 | 2.45 | 25.35 | 6614892544 | PASS |
+| yeast | 30.97 | 2.86 | 15.25 | 5.85 | 54.93 | 7707033600 | PASS |
 
 ## Provenance
 

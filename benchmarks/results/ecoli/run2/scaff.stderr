@@ -39,7 +39,7 @@ Use contigs longer than 320 to estimate insert size:
 1407 new connections.
 
 All paired-end reads information loaded.
-Time spent on loading paired-end reads information: 0s.
+Time spent on loading paired-end reads information: 1s.
 
 *****************************************************
 Start to construct scaffolds.
@@ -139,12 +139,12 @@ Done with 101 scaffolds, 24 gaps finished, 409 gaps overall.
 Threads processed 101 scaffolds.
 
 Overall time spent on constructing scaffolds: 0m.
-        2.41 real         2.41 user         0.48 sys
-            81756160  maximum resident set size
+        2.50 real         2.50 user         0.53 sys
+            81788928  maximum resident set size
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
-                5913  page reclaims
+                5916  page reclaims
                    7  page faults
                    0  swaps
                    0  block input operations
@@ -152,8 +152,8 @@ Overall time spent on constructing scaffolds: 0m.
                    0  messages sent
                    0  messages received
                    0  signals received
-                   2  voluntary context switches
-              493184  involuntary context switches
-         52755650433  instructions retired
-         10918662572  cycles elapsed
-            64979400  peak memory footprint
+                   3  voluntary context switches
+              526365  involuntary context switches
+         53185908277  instructions retired
+         10976980394  cycles elapsed
+            65028552  peak memory footprint

@@ -42,12 +42,12 @@ Time spent on aligning reads: 6s.
 
 Overall time spent on alignment: 0m.
 
-        6.13 real        20.28 user        71.65 sys
-          4767940608  maximum resident set size
+        6.12 real        22.60 user        68.98 sys
+          4771397632  maximum resident set size
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
-              812283  page reclaims
+              567962  page reclaims
                   12  page faults
                    0  swaps
                    0  block input operations
@@ -55,8 +55,8 @@ Overall time spent on alignment: 0m.
                    0  messages sent
                    0  messages received
                    0  signals received
-               30578  voluntary context switches
-             3253858  involuntary context switches
-        163293164581  instructions retired
-        315825691466  cycles elapsed
-          4766011304  peak memory footprint
+               30117  voluntary context switches
+             3259991  involuntary context switches
+        162202738173  instructions retired
+        314303755057  cycles elapsed
+          4769451920  peak memory footprint

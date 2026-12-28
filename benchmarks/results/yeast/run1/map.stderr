@@ -38,16 +38,16 @@ Ratio               98.2%
 
 LIB(s) information:
  [LIB] 0, avg_ins 367, reverse 0.
-Time spent on aligning reads: 14s.
+Time spent on aligning reads: 15s.
 
 Overall time spent on alignment: 0m.
 
-       14.55 real        63.15 user       170.49 sys
-          4577132544  maximum resident set size
+       15.25 real        75.13 user        79.11 sys
+          4561813504  maximum resident set size
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
-             1167316  page reclaims
+              327482  page reclaims
                   12  page faults
                    0  swaps
                    0  block input operations
@@ -55,8 +55,8 @@ Overall time spent on alignment: 0m.
                    0  messages sent
                    0  messages received
                    0  signals received
-               76669  voluntary context switches
-             7753387  involuntary context switches
-        573297786588  instructions retired
-        798612591937  cycles elapsed
-          4575203240  peak memory footprint
+               51451  voluntary context switches
+             5668560  involuntary context switches
+        535573350753  instructions retired
+        499996019920  cycles elapsed
+          4559867792  peak memory footprint

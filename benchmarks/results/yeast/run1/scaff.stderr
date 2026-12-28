@@ -145,12 +145,12 @@ Done with 180 scaffolds, 1552 gaps finished, 1909 gaps overall.
 Threads processed 180 scaffolds.
 
 Overall time spent on constructing scaffolds: 0m.
-        5.76 real         5.76 user         1.03 sys
-           175505408  maximum resident set size
+        5.85 real         5.84 user         1.09 sys
+           175996928  maximum resident set size
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
-               11636  page reclaims
+               11667  page reclaims
                    7  page faults
                    0  swaps
                    0  block input operations
@@ -159,7 +159,7 @@ Overall time spent on constructing scaffolds: 0m.
                    0  messages received
                    0  signals received
                    2  voluntary context switches
-              990397  involuntary context switches
-        120459318759  instructions retired
-         24938525827  cycles elapsed
-           157352488  peak memory footprint
+              965245  involuntary context switches
+        120124465114  instructions retired
+         25211741383  cycles elapsed
+           157663832  peak memory footprint

@@ -23,7 +23,7 @@ LIB(s) information:
 done hashing nodes
 32601843 linear node(s) marked.
 Time spent on marking linear nodes: 0s.
-Time spent on pre-graph construction: 4s.
+Time spent on pre-graph construction: 3s.
 
 Start to remove frequency-one-kmer tips shorter than 126.
 Total 1119822 tip(s) removed.
@@ -37,7 +37,7 @@ Start to remove tips with minority links.
 Total 61702 tip(s) removed.
 24 thread(s) initialized.
 0 linear node(s) marked.
-Time spent on removing tips: 6s.
+Time spent on removing tips: 7s.
 
 29810 (14905) edge(s) and 1664 extra node(s) constructed.
 Time spent on constructing edges: 2s.
@@ -54,7 +54,7 @@ Time spent on:
  importing reads: 1s,
  chopping reads to kmers: 0s,
  searching kmers: 0s,
- aligning reads to edges: 2s,
+ aligning reads to edges: 3s,
  searching (K+1)mers: 0s,
  adding pre-arcs: 0s,
  recording read paths: 0s.
@@ -62,17 +62,17 @@ Time spent on:
 Reads alignment done, 1048809 read(s) deleted, 19216 pre-arc(s) added.
 LIB(s) information:
  [LIB] 0, avg_ins 320, reverse 0.
-Time spent on aligning reads: 3s.
+Time spent on aligning reads: 4s.
 
 14341 vertex(es) output.
 Overall time spent on constructing pre-graph: 0m.
 
-       15.93 real        55.50 user       116.61 sys
-          6610747392  maximum resident set size
+       16.44 real        57.46 user       118.20 sys
+          6608977920  maximum resident set size
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
-             5259628  page reclaims
+             5160597  page reclaims
                   22  page faults
                    0  swaps
                    0  block input operations
@@ -80,8 +80,8 @@ Overall time spent on constructing pre-graph: 0m.
                    0  messages sent
                    0  messages received
                    0  signals received
-               25943  voluntary context switches
-             1445826  involuntary context switches
-        249200908308  instructions retired
-        607399982050  cycles elapsed
-          6322492672  peak memory footprint
+               25471  voluntary context switches
+             1469908  involuntary context switches
+        249086401464  instructions retired
+        615574145592  cycles elapsed
+          6322607360  peak memory footprint
