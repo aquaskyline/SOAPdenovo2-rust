@@ -1,0 +1,26 @@
+[workspace]
+members = []
+[package]
+name = "standard127"
+authors = ["C2Rust", "SOAPdenovo2 Rust port"]
+version = "0.0.0"
+publish = false
+edition = "2021"
+autobins = false
+[lib]
+name = "standard127"
+path = "lib.rs"
+crate-type = ["staticlib", "rlib"]
+[[bin]]
+path = "src/main.rs"
+name = "main"
+[[bin]]
+path = "src/bin/kmer_probe.rs"
+name = "kmer_probe"
+[profile.release]
+lto = "thin"
+codegen-units = 1
+panic = "abort"
+[dependencies]
+c2rust-bitfields = "0.22.1"
+soapdenovo-sparse = { path = "../sparse", features = ["mer127"] }

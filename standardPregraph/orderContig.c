@@ -2417,6 +2417,12 @@ boolean checkOverlapInBetween ( double tolerance )
       node = nodesInSubInOrder[i];
       lenSum += contig_array[node].length;
       index = getIndexInArray ( node );
+
+      if ( index < 0 )
+        {
+          return 0;
+        }
+
       nodeDistanceInOrder[i] = nodeDistance[index];
     }
 

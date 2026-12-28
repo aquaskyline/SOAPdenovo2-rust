@@ -1,0 +1,1 @@
+[{"directory": "/Users/Aqua/Temp/SOAPdenovo2", "file": "/Users/Aqua/Temp/SOAPdenovo2/rust/mer127/kmer.c", "command": "/opt/homebrew/opt/llvm@20/bin/clang -c /Users/Aqua/Temp/SOAPdenovo2/rust/mer127/kmer.c -I/Users/Aqua/Temp/SOAPdenovo2/standardPregraph/inc -Wno-deprecated-declarations -DMER127", "output": "/Users/Aqua/Temp/SOAPdenovo2/rust/mer127/kmer.o"}]

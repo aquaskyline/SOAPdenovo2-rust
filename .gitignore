@@ -4,3 +4,14 @@
 /SOAPdenovo-127mer
 /SOAPdenovo-fusion
 /fusion/SOAPdenovo-fusion
+target/
+*.log
+*.profraw
+/native-work/
+/rust-work/
+/verify-work/
+/sparse-work/
+/perf-work/
+/native-sparse-*
+/kmer_probe-native
+/fib_probe-native

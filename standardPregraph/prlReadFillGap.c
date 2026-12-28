@@ -1572,7 +1572,7 @@ static void threadRoutine ( void *para )
   //printf("%dth thread with threadID %d, hash_table %p\n",id,prm.threadID,prm.hash_table);
   while ( 1 )
     {
-      if ( * ( prm->selfSignal ) == 1 )
+      if ( __atomic_load_n ( prm->selfSignal, __ATOMIC_ACQUIRE ) == 1 )
         {
           emptyDarray ( darrayBuf[prm->threadID] );
 
@@ -1581,11 +1581,11 @@ static void threadRoutine ( void *para )
               check1scaf ( i, prm->threadID );
             }
 
-          * ( prm->selfSignal ) = 0;
+          __atomic_store_n ( prm->selfSignal, 0, __ATOMIC_RELEASE );
         }
-      else if ( * ( prm->selfSignal ) == 2 )
+      else if ( __atomic_load_n ( prm->selfSignal, __ATOMIC_ACQUIRE ) == 2 )
         {
-          * ( prm->selfSignal ) = 0;
+          __atomic_store_n ( prm->selfSignal, 0, __ATOMIC_RELEASE );
           break;
         }
 
@@ -1616,7 +1616,7 @@ static void sendWorkSignal ( unsigned char SIG, unsigned char *thrdSignals )
 
   for ( t = 0; t < thrd_num; t++ )
     {
-      thrdSignals[t + 1] = SIG;
+      __atomic_store_n ( &thrdSignals[t + 1], SIG, __ATOMIC_RELEASE );
     }
 
   while ( 1 )
@@ -1624,7 +1624,7 @@ static void sendWorkSignal ( unsigned char SIG, unsigned char *thrdSignals )
       usleep ( 10 );
 
       for ( t = 0; t < thrd_num; t++ )
-        if ( thrdSignals[t + 1] )
+        if ( __atomic_load_n ( &thrdSignals[t + 1], __ATOMIC_ACQUIRE ) )
           {
             break;
           }
@@ -1705,7 +1705,8 @@ static void output_ctg ( unsigned int ctg, FILE *fo )
 
 void prlReadsCloseGap ( char *graphfile )
 {
-  //thrd_num=1;
+  thrd_num = 1;
+
   if ( fillGap )
     {
       boolean flag;

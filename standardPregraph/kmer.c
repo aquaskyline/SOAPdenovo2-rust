@@ -759,6 +759,11 @@ Kmer createFilter ( int overlaplen )
 
 Kmer KmerRightBitMove ( Kmer word, int dis )
 {
+  if ( dis == 0 )
+    {
+      return word;
+    }
+
   if ( dis < 64 )
     {
       ubyte8 mask = ( ( ( ubyte8 ) 1 ) << dis ) - 1;
