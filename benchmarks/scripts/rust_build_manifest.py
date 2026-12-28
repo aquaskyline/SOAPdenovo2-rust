@@ -22,7 +22,7 @@ def sha256(path):
 def main():
     lines = [
         f"source_revision={command('git', 'rev-parse', 'HEAD')}",
-        f"source_dirty={'true' if command('git', 'status', '--porcelain') else 'false'}",
+        f"source_dirty={'true' if command('git', 'status', '--porcelain', '--', '.', ':!benchmarks/results') else 'false'}",
         f"rust_toolchain={command('rustc', '--version')}",
         f"cargo_toolchain={command('cargo', '--version')}",
         "build_flags=target-cpu=native; full LTO for standard63; thin LTO for standard127/fusion; ARM64 crc32x; RUSTC_BOOTSTRAP=1",
