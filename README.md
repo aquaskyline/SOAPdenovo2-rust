@@ -35,6 +35,27 @@ SOAPdenovo aims for large plant and animal genomes, although it also works well 
 1. You can download the pre-compiled binary according to your platform, unpack using "tar -zxf  ${destination folder} download.tgz" and execute directly.
 2. Or download the source code, unpack to ${destination folder} with the method above, and compile by using GNU make with command "make" at ${destination folder}/SOAPdenovo-V2.04.
 
+## Rust implementation
+
+The `soapdenovo2-rust` branch contains Rust implementations of the standard 63-mer and 127-mer pipelines, sparse pregraph, and fusion. The native C/C++ targets remain available as the compatibility oracle.
+
+Build all Rust executables and run the sparse primitive and graph tests:
+
+```sh
+make rust
+make rust-test
+```
+
+This produces `SOAPdenovo-rust-63mer`, `SOAPdenovo-rust-127mer`, and `SOAPdenovo-rust-fusion`. The commands and options are the same as the native executables. Release builds use the local CPU target and thin link-time optimization. `RUSTC_BOOTSTRAP=1` is required by the current C2Rust-generated sources.
+
+To run two sequential native/Rust replicates for the pinned *E. coli* and yeast datasets:
+
+```sh
+python3 benchmarks/scripts/compare_rust.py
+```
+
+The report is written to `benchmarks/results/rust_comparison.json`. It compares every graph artifact and normalizes only the run-specific graph paths in `graph.scafStatistics`.
+
 ## How to use it
 
 ### 1. Configuration file
