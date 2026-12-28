@@ -411,6 +411,7 @@ void loadContig(char *graphfile)
           sscanf(line + 1, "%d %s %d", &edgeno, name, &length);
           //printf("contig %d, length %d\n",edgeno,length);
           tightSeq = (char *)ckalloc((length / 4 + 1) * sizeof(char));
+          memset(tightSeq, 0, (length / 4 + 1) * sizeof(char));
           //fprintf(stderr,"[%s]loaded %d.\n",__FUNCTION__,edgeno);
         }
       else

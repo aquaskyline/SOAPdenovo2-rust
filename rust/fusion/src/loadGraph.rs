@@ -13,6 +13,7 @@ extern "C" {
     fn fprintf(_: *mut FILE, _: *const ::core::ffi::c_char, ...) -> ::core::ffi::c_int;
     fn fscanf(_: *mut FILE, _: *const ::core::ffi::c_char, ...) -> ::core::ffi::c_int;
     fn rewind(_: *mut FILE);
+    fn memset(_: *mut ::core::ffi::c_void, _: ::core::ffi::c_int, _: size_t) -> *mut ::core::ffi::c_void;
     fn sprintf(
         _: *mut ::core::ffi::c_char,
         _: *const ::core::ffi::c_char,
@@ -675,6 +676,7 @@ unsafe extern "C" fn loadContig(mut graphfile: *mut ::core::ffi::c_char) {
                     .wrapping_mul(::core::mem::size_of::<::core::ffi::c_char>() as usize)
                     as ::core::ffi::c_ulonglong,
             ) as *mut ::core::ffi::c_char;
+            memset(tightSeq as *mut ::core::ffi::c_void, 0, (length / 4 as ::core::ffi::c_int + 1 as ::core::ffi::c_int) as size_t);
         } else {
             let mut tmp_len: ::core::ffi::c_int =
                 strlen(&raw mut line as *mut ::core::ffi::c_char) as ::core::ffi::c_int;
