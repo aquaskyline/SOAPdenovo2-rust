@@ -4,21 +4,21 @@ Native Apple M3 Ultra build, 24 performance-core threads, `K=63`, `-R`, and `-F`
 
 | Dataset | Assembly | Count | Total length (bp) | N50 (bp) | NG50 (bp) | Genome fraction (%) | Misassemblies | Mismatches /100 kb | Indels /100 kb |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| ecoli (SRR447649) | contigs | 894 | 4612188 | 18583 | 18515 | 98.526 | 1 | 4.08 | 0.09 |
-| ecoli (SRR447649) | scaffolds | 333 | 4634540 | 76881 | 76881 | 98.443 | 1 | 6.72 | 8.71 |
-| yeast (ERR1938683) | contigs | 7533 | 12194095 | 11364 | 11405 | 96.237 | 1 | 11.13 | 11.66 |
-| yeast (ERR1938683) | scaffolds | 3890 | 12047347 | 146342 | 146342 | 96.000 | 2 | 11.47 | 13.78 |
+| ecoli (SRR447649) | contigs | 931 | 4615200 | 18655 | 18655 | 98.560 | 1 | 4.16 | 0.09 |
+| ecoli (SRR447649) | scaffolds | 349 | 4636464 | 73225 | 73225 | 98.469 | 2 | 6.56 | 8.92 |
+| yeast (ERR1938683) | contigs | 22543 | 13500796 | 9220 | 10702 | 97.033 | 1 | 47.16 | 14.19 |
+| yeast (ERR1938683) | scaffolds | 9538 | 12730752 | 161798 | 176863 | 96.398 | 2 | 44.33 | 15.71 |
 
 ## Run 1 resources
 
 | Dataset | Pregraph (s) | Contig (s) | Map (s) | Scaffold (s) | Total (s) | Peak RSS (bytes) | Reproducibility |
 |---|---:|---:|---:|---:|---:|---:|---|
-| ecoli | 16.58 | 0.28 | 6.11 | 2.52 | 25.49 | 6617710592 | PASS |
-| yeast | 35.48 | 2.33 | 13.98 | 5.76 | 57.55 | 7710474240 | PASS |
+| ecoli | 17.49 | 0.27 | 6.18 | 2.41 | 26.35 | 6616727552 | PASS |
+| yeast | 29.89 | 2.20 | 14.55 | 5.76 | 52.40 | 7707934720 | PASS |
 
 ## Provenance
 
-- SOAPdenovo-63mer SHA-256: `2f7ddf0851ebdf7bb4719fa0e11115c083d24bb28de331fe97fd41ef1afd7c6b`
+- SOAPdenovo-63mer SHA-256: `f7815ab5991cd03945cf1e322e29b4f824cc8fd9f6b8375939a270a24a41c1f3`
 - *E. coli*: SRR447649, reference GCF_000005845.2 (ASM584v2).
 - Yeast: ERR1938683, reference GCF_000146045.2 (R64).
 - Full metrics and read checksum pairs: `baseline.tsv`.

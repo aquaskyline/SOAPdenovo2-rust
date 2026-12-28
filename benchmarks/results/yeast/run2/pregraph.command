@@ -1,1 +1,1 @@
-./SOAPdenovo-63mer pregraph -s benchmarks/config/yeast.config -K 63 -R -p 24 -o benchmarks/work/yeast/run2/graph 
+/Users/Aqua/Temp/SOAPdenovo2/SOAPdenovo-63mer pregraph -s /Users/Aqua/Temp/SOAPdenovo2/benchmarks/config/yeast.config -K 63 -R -p 24 -o /Users/Aqua/Temp/SOAPdenovo2/benchmarks/work/compare/native/yeast/run2/graph

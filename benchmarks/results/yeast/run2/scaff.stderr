@@ -1,23 +1,23 @@
 
 Version 2.04: released on July 13th, 2012
-Compile Dec 28 2026	14:08:56
+Compile Dec 28 2026	19:29:39
 
 ********************
 Scaff
 ********************
 
-Parameters: scaff -g benchmarks/work/yeast/run2/graph -F -p 24 -L 65 -G 50 -c 0.1 -C 2 -B 0.6 -N 12157105 
+Parameters: scaff -g /Users/Aqua/Temp/SOAPdenovo2/benchmarks/work/compare/native/yeast/run2/graph -F -p 24 -L 65 -G 50 -c 0.1 -C 2 -B 0.6 -N 12157105 
 
 Files for scaffold construction are OK.
 
 There are 1 grad(s), 6636934 read(s), max read len 150.
 Kmer size: 63
-There are 15065 edge(s) in edge file.
-Mask contigs with coverage lower than 3.7 or higher than 74.0, and strict length 0.
-Average contig coverage is 37, 2250 contig(s) masked.
-Mask contigs shorter than 65, 7152 contig(s) masked.
-18610 arc(s) loaded, average weight is 32.
-7533 contig(s) loaded.
+There are 45085 edge(s) in edge file.
+Mask contigs with coverage lower than 3.6 or higher than 72.0, and strict length 0.
+Average contig coverage is 36, 4784 contig(s) masked.
+Mask contigs shorter than 65, 34860 contig(s) masked.
+62734 arc(s) loaded, average weight is 34.
+22543 contig(s) loaded.
 Done loading updated edges.
 Time spent on loading updated edges: 0s.
 
@@ -25,18 +25,18 @@ Time spent on loading updated edges: 0s.
 Start to load paired-end reads information.
 
 For insert size: 367
- Total PE links                      3002189
- Normal PE links on same contig      2539438
+ Total PE links                      3208211
+ Normal PE links on same contig      2516746
  Incorrect oriented PE links         12
- PE links of too small insert size   88943
+ PE links of too small insert size   65943
  PE links of too large insert size   0
- Correct PE links                    373681
- Accumulated connections             42422
+ Correct PE links                    625506
+ Accumulated connections             139372
 Use contigs longer than 367 to estimate insert size: 
- PE links               2514834
+ PE links               2504355
  Average insert size    387
  SD                     136
-21211 new connections.
+69686 new connections.
 
 All paired-end reads information loaded.
 Time spent on loading paired-end reads information: 1s.
@@ -46,73 +46,73 @@ Start to construct scaffolds.
 
 ***************************
 For insert size: 367
- Total PE links                21211
- PE links to masked contigs    14679
+ Total PE links                69686
+ PE links to masked contigs    66280
  On same scaffold PE links     0
 Cutoff of PE links to make a reliable connection: 3
- Active connections    13064
- Weak connections      3262
- Weak ratio            25.0%
-19 circles removed.
+ Active connections    6812
+ Weak connections      856
+ Weak ratio            12.6%
+4 circles removed.
 Start to remove transitive connection.
-Total contigs                         15065
-Masked contigs                        9478
-Remained contigs                      5587
-None-outgoing-connection contigs      577 (10.327546%)
-Single-outgoing-connection contigs    3736
-Multi-outgoing-connection contigs     533
+Total contigs                         45085
+Masked contigs                        39660
+Remained contigs                      5425
+None-outgoing-connection contigs      603 (11.115208%)
+Single-outgoing-connection contigs    3940
+Multi-outgoing-connection contigs     153
 Cycle 1
- Two-outgoing-connection contigs     741
- Potential transitive connections    3
- Transitive connections              3
- Transitive ratio                    0.4%
+ Two-outgoing-connection contigs     729
+ Potential transitive connections    2
+ Transitive connections              2
+ Transitive ratio                    0.3%
 Cycle 2
- Two-outgoing-connection contigs     736
+ Two-outgoing-connection contigs     726
  Potential transitive connections    0
  Transitive connections              0
  Transitive ratio                    0.0%
 Start to linearize sub-graph.
- Picked sub-graphs          643
+ Picked sub-graphs          469
  Connection-conflict        0
- Significant overlapping    473
+ Significant overlapping    252
  Eligible                   0
- Bubble structures          1
+ Bubble structures          0
 Mask repeats:
- Puzzles           388
- Masked contigs    338
+ Puzzles           155
+ Masked contigs    137
 Start to remove transitive connection.
-Total contigs                         15065
-Masked contigs                        10156
-Remained contigs                      4909
-None-outgoing-connection contigs      880 (17.926258%)
-Single-outgoing-connection contigs    3991
-Multi-outgoing-connection contigs     5
+Total contigs                         45085
+Masked contigs                        39934
+Remained contigs                      5151
+None-outgoing-connection contigs      764 (14.832072%)
+Single-outgoing-connection contigs    4374
+Multi-outgoing-connection contigs     0
 Cycle 1
- Two-outgoing-connection contigs     33
+ Two-outgoing-connection contigs     13
  Potential transitive connections    0
  Transitive connections              0
  Transitive ratio                    0.0%
 Start to linearize sub-graph.
- Picked sub-graphs          25
+ Picked sub-graphs          7
  Connection-conflict        0
- Significant overlapping    14
+ Significant overlapping    1
  Eligible                   0
  Bubble structures          0
 Non-strict linearization.
 Start to linearize sub-graph.
- Picked sub-graphs          14
+ Picked sub-graphs          1
  Connection-conflict        0
- Significant overlapping    14
+ Significant overlapping    0
  Eligible                   0
  Bubble structures          0
 Start to mask puzzles.
- Masked contigs      9
+ Masked contigs      0
  Remained puzzles    0
 Freezing done.
 
 Recover contigs.
- Total recovered contigs    27
- Single-route cases         27
+ Total recovered contigs    32
+ Single-route cases         32
  Multi-route cases          0
 
 All links loaded.
@@ -121,36 +121,36 @@ Time spent on constructing scaffolds: 0s.
 The final rank
 
 *******************************
- Scaffold number                  196
- In-scaffold contig number        5998
- Total scaffold length            11414804
- Average scaffold length          58238
- Filled gap number                287
- Longest scaffold                 528729
- Scaffold and singleton number    3975
- Scaffold and singleton length    11832707
- Average length                   2976
- N50                              149946
- N90                              32773
+ Scaffold number                  180
+ In-scaffold contig number        11864
+ Total scaffold length            11481409
+ Average scaffold length          63785
+ Filled gap number                318
+ Longest scaffold                 552629
+ Scaffold and singleton number    9639
+ Scaffold and singleton length    12163587
+ Average length                   1261
+ N50                              177017
+ N90                              30830
  Weak points                      0
 
 *******************************
 
 Start to load reads for gap filling. 50 length discrepancy is allowed.
 ...
-Loaded 1033381 reads from benchmarks/work/yeast/run2/graph.readInGap.
-24 thread(s) initialized.
+Loaded 1303515 reads from /Users/Aqua/Temp/SOAPdenovo2/benchmarks/work/compare/native/yeast/run2/graph.readInGap.
+1 thread(s) initialized.
 
-Done with 196 scaffolds, 1345 gaps finished, 1737 gaps overall.
-Threads processed 196 scaffolds.
+Done with 180 scaffolds, 1552 gaps finished, 1909 gaps overall.
+Threads processed 180 scaffolds.
 
 Overall time spent on constructing scaffolds: 0m.
-        5.76 real         7.67 user        53.46 sys
-           156925952  maximum resident set size
+        5.45 real         5.45 user         0.93 sys
+           175505408  maximum resident set size
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
-               10627  page reclaims
+               11636  page reclaims
                    7  page faults
                    0  swaps
                    0  block input operations
@@ -159,7 +159,7 @@ Overall time spent on constructing scaffolds: 0m.
                    0  messages received
                    0  signals received
                    2  voluntary context switches
-             2576822  involuntary context switches
-        155417959348  instructions retired
-        212878707279  cycles elapsed
-           137151040  peak memory footprint
+              942970  involuntary context switches
+        119838651153  instructions retired
+         24731325559  cycles elapsed
+           157155880  peak memory footprint

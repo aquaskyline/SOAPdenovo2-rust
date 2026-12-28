@@ -1,1 +1,1 @@
-./SOAPdenovo-63mer contig -g benchmarks/work/yeast/run1/graph -R -M 1 -D 1 -s benchmarks/config/yeast.config -p 24 
+/Users/Aqua/Temp/SOAPdenovo2/SOAPdenovo-63mer contig -g /Users/Aqua/Temp/SOAPdenovo2/benchmarks/work/compare/native/yeast/run1/graph -R -M 1 -D 1 -s /Users/Aqua/Temp/SOAPdenovo2/benchmarks/config/yeast.config -p 24

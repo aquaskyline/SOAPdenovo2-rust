@@ -6,19 +6,19 @@
   "files": {
     "graph.contig": {
       "identical": true,
-      "run1_sha256": "475954840d54f388644b0e2ebdacc894ca1322afd7e5330d9e87bf44b37b29e2",
-      "run2_sha256": "475954840d54f388644b0e2ebdacc894ca1322afd7e5330d9e87bf44b37b29e2"
+      "run1_sha256": "afca94b89d7e915dd017e5e47135e1dd67f7bf70847df29406124dbb59780243",
+      "run2_sha256": "afca94b89d7e915dd017e5e47135e1dd67f7bf70847df29406124dbb59780243"
     },
     "graph.scafSeq": {
       "identical": true,
-      "run1_sha256": "13245b963058adb27c3490472df3556b914872aef91ac3987c228f113b01d1df",
-      "run2_sha256": "13245b963058adb27c3490472df3556b914872aef91ac3987c228f113b01d1df"
+      "run1_sha256": "73f04a3e195a73a64066f37822333037b4d463948d03d864cf117fb0a11338e3",
+      "run2_sha256": "73f04a3e195a73a64066f37822333037b4d463948d03d864cf117fb0a11338e3"
     },
     "graph.scafStatistics": {
       "identical": true,
       "normalization": "replace run-specific graph prefix with GRAPH_PREFIX",
-      "run1_normalized_sha256": "56110206e5457b1589e000e142b1652bd254a5274f72af05480426b0d5594740",
-      "run2_normalized_sha256": "56110206e5457b1589e000e142b1652bd254a5274f72af05480426b0d5594740"
+      "run1_normalized_sha256": "f38d45a0d918016b7365a975c308c77625b741645feaf4145a276575af96a948",
+      "run2_normalized_sha256": "f38d45a0d918016b7365a975c308c77625b741645feaf4145a276575af96a948"
     }
   },
   "status": "PASS"

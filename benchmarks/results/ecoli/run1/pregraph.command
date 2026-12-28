@@ -1,1 +1,1 @@
-./SOAPdenovo-63mer pregraph -s benchmarks/config/ecoli.config -K 63 -R -p 24 -o benchmarks/work/ecoli/run1/graph 
+/Users/Aqua/Temp/SOAPdenovo2/SOAPdenovo-63mer pregraph -s /Users/Aqua/Temp/SOAPdenovo2/benchmarks/config/ecoli.config -K 63 -R -p 24 -o /Users/Aqua/Temp/SOAPdenovo2/benchmarks/work/compare/native/ecoli/run1/graph

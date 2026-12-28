@@ -46,7 +46,7 @@ make rust
 make rust-test
 ```
 
-This produces `SOAPdenovo-rust-63mer`, `SOAPdenovo-rust-127mer`, and `SOAPdenovo-rust-fusion`. The commands and options are the same as the native executables. Release builds use the local CPU target and thin link-time optimization. `RUSTC_BOOTSTRAP=1` is required by the current C2Rust-generated sources.
+This produces `SOAPdenovo-rust-63mer`, `SOAPdenovo-rust-127mer`, and `SOAPdenovo-rust-fusion`. The commands and options are the same as the native executables. Release builds use the local CPU target and link-time optimization. `RUSTC_BOOTSTRAP=1` is required by the current C2Rust-generated sources.
 
 To run two sequential native/Rust replicates for the pinned *E. coli* and yeast datasets:
 

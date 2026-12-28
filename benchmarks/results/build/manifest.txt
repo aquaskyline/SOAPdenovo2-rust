@@ -1,10 +1,10 @@
-build_started_utc=2026-12-28T06:08:51Z
-git_commit=7560c0b9d59e253cb0c819eca40d60f8636b4a11
+build_started_utc=2026-12-28T11:29:34Z
+git_commit=19611d68ad45150460a993e05a04af370a9c6beb
 build_command_1=make clean
 build_command_2=make -j1
 OPT_FLAGS=-O3 -fomit-frame-pointer -DNDEBUG
 ARCH_FLAGS=-mcpu=apple-m3
-build_finished_utc=2026-12-28T06:09:08Z
+build_finished_utc=2026-12-28T11:29:51Z
 Apple clang version 21.0.0 (clang-2100.3.34.2)
 Target: arm64-apple-darwin27.2.0
 Thread model: posix
@@ -13,23 +13,23 @@ Apple clang version 21.0.0 (clang-2100.3.34.2)
 Target: arm64-apple-darwin27.2.0
 Thread model: posix
 InstalledDir: /Library/Developer/CommandLineTools/usr/bin
-tracked_source_diff_sha256=007ad126985b22e2a63ebb2998840e1b33d0c7eb4118234ca541493a7a29342a
+tracked_source_diff_sha256=cd24557ac632b6a4eb0574fe6ae4e9987e5d9b3313f7d7af00ea520b59f2374f
 build_script_sha256=397c4da37e92cdf43cca7ce0dcb7b8ca1319a41ae15355543362df99ef843038
-2f7ddf0851ebdf7bb4719fa0e11115c083d24bb28de331fe97fd41ef1afd7c6b  SOAPdenovo-63mer
-e7d0e62a57010cacb264eb97fe4663e73f29feb4a8c516a3d8f3fac90000a625  SOAPdenovo-127mer
-b8353fd92e7ae821a717b0b5b4672832056387db0ae488fc1176c6e1023ffcb4  SOAPdenovo-fusion
+f7815ab5991cd03945cf1e322e29b4f824cc8fd9f6b8375939a270a24a41c1f3  SOAPdenovo-63mer
+1082151293831c4fc415c49faf9cb4a3791be37492d0ea84c00a99a1c32129c9  SOAPdenovo-127mer
+44e401b1aff0a1d01071e0f27fad95edd311632e8db1baa75561320d145977f0  SOAPdenovo-fusion
 SOAPdenovo-63mer:  Mach-O 64-bit executable arm64
 SOAPdenovo-127mer: Mach-O 64-bit executable arm64
 SOAPdenovo-fusion: Mach-O 64-bit executable arm64
 source_manifest_sha256:
-2c66bd0bff70c50caed6910aa83cb99dec842ece8518f3eb849dec3f72b657a3  Makefile
+34f4abb20e397760123b53d9e33cebcfae3b838a25e0ee42c9a7ac31d701af95  Makefile
 49f2f044de249efd227e1c15004cb1960cefeef8bb10a77a3544b7d814b165e8  standardPregraph/Makefile
 e4ce8cc6e96cf20cefc331e139f628f42fda449d5e01d30702a4c41763341eec  sparsePregraph/Makefile
 0a3ef21dc5f55a197ed80efbcb689adfd91667f09a737eb9b84ffe6be1d1ad2a  fusion/Makefile
 8476228eb481fa8b4c6d6216a3167084c90bce808156e188dbcee3cef4adb905  standardPregraph/hashFunction.c
 77db34b8c66a4a5519b3caeb61f2449b67a952cbf6e8a1aff984caff3efad68a  standardPregraph/loadPreGraph.c
 56a445ccd6d77aec817f1aee759d76026c3f9dd8c00fcd0b08960ca36664a852  standardPregraph/localAsm.c
-888fea0317eae3d94afc5c1de8896c57145f42dbdb6bb9cf3420b881ff14b5c0  standardPregraph/prlReadFillGap.c
+cd3ea44c43367f11d460283ce2a6783e5f78d2ef12f77c8d1c4b484603be7996  standardPregraph/prlReadFillGap.c
 fade870aa480a28dacfdc0a21bfa5c1e1e33dca16b267833f3691d29a1d15f77  standardPregraph/readseq1by1.c
 460f0ae63c51ef391e3fc48aa2a2a127424f07fa1f48ace8e01b388f6e9a2530  standardPregraph/legacy_bam_compat.c
 54900c17b2daa137861ae4ae626077ada2e58a1ce888e077248c53e4d97387e5  standardPregraph/inc/extfunc.h

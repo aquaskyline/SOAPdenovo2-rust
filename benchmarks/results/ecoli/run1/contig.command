@@ -1,1 +1,1 @@
-./SOAPdenovo-63mer contig -g benchmarks/work/ecoli/run1/graph -R -M 1 -D 1 -s benchmarks/config/ecoli.config -p 24 
+/Users/Aqua/Temp/SOAPdenovo2/SOAPdenovo-63mer contig -g /Users/Aqua/Temp/SOAPdenovo2/benchmarks/work/compare/native/ecoli/run1/graph -R -M 1 -D 1 -s /Users/Aqua/Temp/SOAPdenovo2/benchmarks/config/ecoli.config -p 24

@@ -1,103 +1,85 @@
 
 Version 2.04: released on July 13th, 2012
-Compile Dec 28 2026	14:08:56
+Compile Dec 28 2026	19:29:39
 
 ********************
 Contig
 ********************
 
-Parameters: contig -g benchmarks/work/yeast/run2/graph -R -M 1 -D 1 -s benchmarks/config/yeast.config -p 24 
+Parameters: contig -g /Users/Aqua/Temp/SOAPdenovo2/benchmarks/work/compare/native/yeast/run2/graph -R -M 1 -D 1 -s /Users/Aqua/Temp/SOAPdenovo2/benchmarks/config/yeast.config -p 24 
 
 There are 151375 kmer(s) in vertex file.
 There are 459647 edge(s) in edge file.
 Kmers sorted.
 459647 edge(s) input.
-522634 pre-arcs loaded.
-9768314 markers overall.
-9768314 markers loaded.
+605888 pre-arcs loaded.
+9226518 markers overall.
+9226518 markers loaded.
 114801 none-palindrome edge(s) swapped, 0 palindrome edge(s) processed.
 459647 edge(s) sorted.
 Arcs sorted.
-499 repeat(s) are solvable, 998 more edge(s).
-1996 dead arc(s) removed.
-Time spent on solving repeat: 1s.
+601 repeat(s) are solvable, 1202 more edge(s).
+2404 dead arc(s) removed.
+Time spent on solving repeat: 0s.
 Start to pinch bubbles, cutoff 0.100000, MAX NODE NUM 3, MAX DIFF NUM 2.
-35310 start points, 254946 dheap nodes.
-57333 pair(s) found, 41188 pair of path(s) compared, 37539 pair(s) merged.
+822 start points, 393282 dheap nodes.
+102816 pair(s) found, 43655 pair of path(s) compared, 38025 pair(s) merged.
 Sequence comparison failed:
  Path crossing deleted edge                         0
- Length difference of two paths greater than two    160
- Mismatch score greater than cutoff (2)             188
+ Length difference of two paths greater than two    232
+ Mismatch score greater than cutoff (2)             254
  Mismatch score ratio greater than cutoff (0.1)     0
- Path length shorter than (Kmer-1)                  3301
-DFibHeap: 4289 node(s) allocated.
-87383 edge(s) concatenated in cycle 1.
-8708 edge(s) concatenated in cycle 2.
+ Path length shorter than (Kmer-1)                  5144
+DFibHeap: 21208 node(s) allocated.
+74225 edge(s) concatenated in cycle 1.
+8419 edge(s) concatenated in cycle 2.
 355 edge(s) concatenated in cycle 3.
 0 edge(s) concatenated in cycle 4.
-Time spent on pinching bubbles: 0s.
+Time spent on pinching bubbles: 1s.
 Start to destroy weak inner edges.
-12138 weak inner edge(s) destroyed in cycle 1.
-157 weak inner edge(s) destroyed in cycle 2.
-1 weak inner edge(s) destroyed in cycle 3.
-0 weak inner edge(s) destroyed in cycle 4.
-24248 dead arc(s) removed.
-2268 inner edge(s) with coverage lower than or equal to 1 destroyed.
-4691 dead arc(s) removed.
-23160 edge(s) concatenated in cycle 1.
-1599 edge(s) concatenated in cycle 2.
-14 edge(s) concatenated in cycle 3.
+19466 weak inner edge(s) destroyed in cycle 1.
+187 weak inner edge(s) destroyed in cycle 2.
+0 weak inner edge(s) destroyed in cycle 3.
+38829 dead arc(s) removed.
+7397 inner edge(s) with coverage lower than or equal to 1 destroyed.
+14906 dead arc(s) removed.
+33442 edge(s) concatenated in cycle 1.
+2239 edge(s) concatenated in cycle 2.
+20 edge(s) concatenated in cycle 3.
 0 edge(s) concatenated in cycle 4.
-Before compacting, 460645 edge(s) existed.
-After compacting, 113879 edge(s) left.
+Before compacting, 460849 edge(s) existed.
+After compacting, 93141 edge(s) left.
 
 Strict: 0, cutoff length: 126.
-39680 tips cut in cycle 1.
-1766 tips cut in cycle 2.
-395 tips cut in cycle 3.
-151 tips cut in cycle 4.
-102 tips cut in cycle 5.
-52 tips cut in cycle 6.
-36 tips cut in cycle 7.
-26 tips cut in cycle 8.
-16 tips cut in cycle 9.
-15 tips cut in cycle 10.
-4 tips cut in cycle 11.
-8 tips cut in cycle 12.
-5 tips cut in cycle 13.
-5 tips cut in cycle 14.
-4 tips cut in cycle 15.
-3 tips cut in cycle 16.
-1 tips cut in cycle 17.
-4 tips cut in cycle 18.
-1 tips cut in cycle 19.
-4 tips cut in cycle 20.
-6 tips cut in cycle 21.
-3 tips cut in cycle 22.
-6 tips cut in cycle 23.
-4 tips cut in cycle 24.
-2 tips cut in cycle 25.
-0 tips cut in cycle 26.
-7719 dead arc(s) removed.
-6569 edge(s) concatenated in cycle 1.
-534 edge(s) concatenated in cycle 2.
-5 edge(s) concatenated in cycle 3.
+14324 tips cut in cycle 1.
+926 tips cut in cycle 2.
+134 tips cut in cycle 3.
+40 tips cut in cycle 4.
+13 tips cut in cycle 5.
+12 tips cut in cycle 6.
+4 tips cut in cycle 7.
+2 tips cut in cycle 8.
+0 tips cut in cycle 9.
+10897 dead arc(s) removed.
+8090 edge(s) concatenated in cycle 1.
+481 edge(s) concatenated in cycle 2.
+2 edge(s) concatenated in cycle 3.
 0 edge(s) concatenated in cycle 4.
-Before compacting, 113879 edge(s) existed.
-After compacting, 15065 edge(s) left.
+Before compacting, 93141 edge(s) existed.
+After compacting, 45085 edge(s) left.
 
-There are 5999 contig(s) longer than 100, sum up 12078995 bp, with average length 2013.
-The longest length is 63203 bp, contig N50 is 11629 bp,contig N90 is 1970 bp.
-7533 contig(s) longer than 64 output.
+There are 11865 contig(s) longer than 100, sum up 12764519 bp, with average length 1075.
+The longest length is 63203 bp, contig N50 is 10025 bp,contig N90 is 329 bp.
+22543 contig(s) longer than 64 output.
 
 Time spent on constructing contig: 0m.
 
-        2.03 real         1.98 user         0.04 sys
-           192053248  maximum resident set size
+        2.02 real         1.95 user         0.07 sys
+           192659456  maximum resident set size
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
-               11998  page reclaims
+               12035  page reclaims
                    2  page faults
                    0  swaps
                    0  block input operations
@@ -106,7 +88,7 @@ Time spent on constructing contig: 0m.
                    0  messages received
                    0  signals received
                    0  voluntary context switches
-                  37  involuntary context switches
-         23985791535  instructions retired
-          7586640162  cycles elapsed
-           187826752  peak memory footprint
+                  49  involuntary context switches
+         26481767994  instructions retired
+          8056600991  cycles elapsed
+           188432960  peak memory footprint

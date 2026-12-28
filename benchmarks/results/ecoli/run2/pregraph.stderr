@@ -1,14 +1,14 @@
 
 Version 2.04: released on July 13th, 2012
-Compile Dec 28 2026	14:08:56
+Compile Dec 28 2026	19:29:39
 
 ********************
 Pregraph
 ********************
 
-Parameters: pregraph -s benchmarks/config/ecoli.config -K 63 -R -p 24 -o benchmarks/work/ecoli/run2/graph 
+Parameters: pregraph -s /Users/Aqua/Temp/SOAPdenovo2/benchmarks/config/ecoli.config -K 63 -R -p 24 -o /Users/Aqua/Temp/SOAPdenovo2/benchmarks/work/compare/native/ecoli/run2/graph 
 
-In benchmarks/config/ecoli.config, 1 lib(s), maximum read length 101, maximum name length 256.
+In /Users/Aqua/Temp/SOAPdenovo2/benchmarks/config/ecoli.config, 1 lib(s), maximum read length 101, maximum name length 256.
 
 24 thread(s) initialized.
 Import reads from file:
@@ -16,7 +16,7 @@ Import reads from file:
 Import reads from file:
  benchmarks/data/ecoli/SRR447649_2.fastq.gz
 Warning : aio_return zero, the size of input file must be N * 32768.
-Time spent on hashing reads: 4s, 2747656 read(s) processed.
+Time spent on hashing reads: 3s, 2747656 read(s) processed.
 LIB(s) information:
  [LIB] 0, avg_ins 320, reverse 0.
 34798416 node(s) allocated, 107158584 kmer(s) in reads, 107158584 kmer(s) processed.
@@ -37,135 +37,12 @@ Start to remove tips with minority links.
 Total 61702 tip(s) removed.
 24 thread(s) initialized.
 0 linear node(s) marked.
-Time spent on removing tips: 7s.
+Time spent on removing tips: 6s.
 
-LongNode fdffffffffffffff ffffffffffffffff already exist.
-LongNode e75fffffffffffff ffffffffffffffff already exist.
-LongNode a8fdffffffffffff ffffffffffffffff already exist.
-LongNode f327c337e934f0b5 cc5c89e2d79a6daf already exist.
-LongNode f96fffffffffffff ffffffffffffffff already exist.
-LongNode f6ffffffffffffff ffffffffffffffff already exist.
-LongNode fbffffffffffffff ffffffffffffffff already exist.
-LongNode 9fffffffffffffff ffffffffffffffff already exist.
-LongNode d7ffffffffffffff ffffffffffffffff already exist.
-LongNode 50d30c7d21cc9f99 f4a5b6c176697266 already exist.
-LongNode b86fffffffffffff ffffffffffffffff already exist.
-LongNode 716fffffffffffff ffffffffffffffff already exist.
-LongNode 5555555555555555 5555555555555555 already exist.
-LongNode 5fffffffffffffff ffffffffffffffff already exist.
-LongNode 7f4fffffffffffff ffffffffffffffff already exist.
-LongNode cfdfffffffffffff ffffffffffffffff already exist.
-LongNode fcdfffffffffffff ffffffffffffffff already exist.
-LongNode bfc3ffffffffffff ffffffffffffffff already exist.
-LongNode cbf7ffffffffffff ffffffffffffffff already exist.
-LongNode e327c337e934f0b5 cc5c89e2d79a6daf already exist.
-LongNode e327c337e934f0b5 cc5c89e2d79a6dac already exist.
-LongNode f7afffffffffffff ffffffffffffffff already exist.
-LongNode 7fbfffffffffffff ffffffffffffffff already exist.
-LongNode fecfffffffffffff ffffffffffffffff already exist.
-LongNode 7fcfffffffffffff ffffffffffffffff already exist.
-LongNode fbf3ffffffffffff ffffffffffffffff already exist.
-LongNode 5dfcffffffffffff ffffffffffffffff already exist.
-LongNode 4cc9f0cdfa4d3c2d 73172678b5e69b6b already exist.
-LongNode a434c31f487327e6 7d296db05d9a5c9a already exist.
-LongNode a434c31f487327e6 7d296db05d9a5c98 already exist.
-LongNode b4feffffffffffff ffffffffffffffff already exist.
-LongNode d3fbffffffffffff ffffffffffffffff already exist.
-LongNode b7fbffffffffffff ffffffffffffffff already exist.
-LongNode 7fefffffffffffff ffffffffffffffff already exist.
-LongNode bfffffffffffffff fffffffffffffffe already exist.
-LongNode 93ffffffffffffff ffffffffffffffff already exist.
-LongNode adffffffffffffff ffffffffffffffff already exist.
-LongNode 5a8fffffffffffff ffffffffffffffff already exist.
-LongNode efcfffffffffffff ffffffffffffffff already exist.
-LongNode bcdfffffffffffff ffffffffffffffff already exist.
-LongNode f51fffffffffffff ffffffffffffffff already exist.
-LongNode 9434c31f487327e6 7d296db05d9a5c9a already exist.
-LongNode 9434c31f487327e6 7d296db05d9a5c98 already exist.
-LongNode b7afffffffffffff ffffffffffffffff already exist.
-LongNode abffffffffffffff ffffffffffffffff already exist.
-LongNode b09fffffffffffff ffffffffffffffff already exist.
-LongNode 9fa3085b5b91d3ff 9dfe9ce5797a5d46 already exist.
-LongNode 5b5ea91be4f7cb15 e5f4d278a521b77a already exist.
-LongNode 97feffffffffffff ffffffffffffffff already exist.
-LongNode cfefffffffffffff ffffffffffffffff already exist.
-LongNode d83fffffffffffff ffffffffffffffff already exist.
-LongNode bc00c00d48145992 81a929c0529b2ad2 already exist.
-LongNode bfefffffffffffff ffffffffffffffff already exist.
-LongNode 76fcffffffffffff ffffffffffffffff already exist.
-LongNode abfdffffffffffff ffffffffffffffff already exist.
-LongNode 55535d241d67f9e2 da241f8de9a940fb already exist.
-LongNode fec8bcb1f2f6f5db 8b095d6c3f036d1e already exist.
-LongNode fec8bcb1f2f6f5db 8b095d6c3f036d1f already exist.
-LongNode c0327c337e934f0b 5cc5c89e2d79a6da already exist.
-LongNode a353b555531c7db5 242a5f6850201c26 already exist.
-LongNode 5555455555555555 5555555555555556 already exist.
-LongNode 6bfbffffffffffff ffffffffffffffff already exist.
-LongNode 8fefffffffffffff ffffffffffffffff already exist.
-LongNode b30fffffffffffff ffffffffffffffff already exist.
-LongNode a034c31f487327e6 7d296db05d9a5c9a already exist.
-LongNode 555d465f4a1dbacb c326c1c7ea1d1d6f already exist.
-LongNode e327c337e934f0b5 cc5c99e2d79a6daf already exist.
-LongNode e327c337e934f0b5 cc5c99e2d79a6dac already exist.
-LongNode 5bffffffffffffff ffffffffffffffff already exist.
-LongNode b3ffffffffffffff ffffffffffffffff already exist.
-LongNode d5fdffffffffffff ffffffffffffffff already exist.
-LongNode 57512fa4736fa981 6de0336f4fbadbdb already exist.
-LongNode afcfffffffffffff ffffffffffffffff already exist.
-LongNode aff7ffffffffffff ffffffffffffffff already exist.
-LongNode 56fcffffffffffff ffffffffffffffff already exist.
-LongNode 5555d4d72a17e979 16dfbddad4cb78da already exist.
-LongNode b0c9f0cdfa4d3c2d 73172678b5e69b6b already exist.
-LongNode b7dbffffffffffff ffffffffffffffff already exist.
-LongNode bcffffffffffffff ffffffffffffffff already exist.
-LongNode ff0fffffffffffff ffffffffffffffff already exist.
-LongNode 68fdffffffffffff ffffffffffffffff already exist.
-LongNode 555351f8296b94b6 6a5a29013f69089e already exist.
-LongNode 5575eb4fd0611dbb f9f145d7947e47ae already exist.
-LongNode d0feffffffffffff ffffffffffffffff already exist.
-LongNode cdefffffffffffff ffffffffffffffff already exist.
-LongNode dbffffffffffffff ffffffffffffffff already exist.
-LongNode c4ffffffffffffff ffffffffffffffff already exist.
-LongNode 5b3fffffffffffff ffffffffffffffff already exist.
-LongNode 8fdfffffffffffff ffffffffffffffff already exist.
-LongNode 9cfdffffffffffff ffffffffffffffff already exist.
-LongNode 91fdffffffffffff ffffffffffffffff already exist.
-LongNode 55fdffffffffffff ffffffffffffffff already exist.
-LongNode 90d30c7d21cc9f99 f4a5b6c17669726b already exist.
-LongNode ff7935b5ecbd08b7 57017d74ff8135b7 already exist.
-LongNode afefffffffffffff ffffffffffffffff already exist.
-LongNode becfffffffffffff ffffffffffffffff already exist.
-LongNode d2feffffffffffff ffffffffffffffff already exist.
-LongNode 7b6fffffffffffff ffffffffffffffff already exist.
-LongNode fc4d0db27016fa81 5b06ff17c80ef6f already exist.
-LongNode b327c337e934f0b5 cc5c89e2d79a6dac already exist.
-LongNode dfffffffffffffff ffffffffffffffff already exist.
-LongNode f3ffffffffffffff ffffffffffffffff already exist.
-LongNode ff3fffffffffffff ffffffffffffffff already exist.
-LongNode 90c9f0cdfa4d3c2d 73172678b5e69b6b already exist.
-LongNode 9574d4a76f74a57e 1bd0f51a45d1b1d2 already exist.
-LongNode c8feffffffffffff ffffffffffffffff already exist.
-LongNode 6afcffffffffffff ffffffffffffffff already exist.
-LongNode 9dfcffffffffffff ffffffffffffffff already exist.
-LongNode edefffffffffffff ffffffffffffffff already exist.
-LongNode db3fffffffffffff ffffffffffffffff already exist.
-LongNode bf3fffffffffffff ffffffffffffffff already exist.
-LongNode da8fffffffffffff ffffffffffffffff already exist.
-LongNode fa4fffffffffffff ffffffffffffffff already exist.
-LongNode d0d30c7d21c89f99 f4a5b6c176697262 already exist.
-LongNode dcfdffffffffffff ffffffffffffffff already exist.
-LongNode ffffffffffffffff fffffffffebfffff already exist.
-LongNode 5544535cb734b279 db7f406c6d00be66 already exist.
-LongNode d535c9fdbd2ab5a8 f2e110b3130cd8b7 already exist.
-LongNode a434c31f487227e6 7d296db05d9a5c98 already exist.
-LongNode a327c337e934f0b5 cc5c89e2d79a6dac already exist.
-LongNode 49afe93d956a0c9f cdfa4d3c2d73172 already exist.
-LongNode e434c31f487327e6 7d296db05d9a5c98 already exist.
-LongNode e434c31f487227e6 7d296db05d9a5c98 already exist.
 29810 (14905) edge(s) and 1664 extra node(s) constructed.
 Time spent on constructing edges: 2s.
 
-In file: benchmarks/config/ecoli.config, max seq len 101, max name len 256.
+In file: /Users/Aqua/Temp/SOAPdenovo2/benchmarks/config/ecoli.config, max seq len 101, max name len 256.
 24 thread(s) initialized.
 Import reads from file:
  benchmarks/data/ecoli/SRR447649_1.fastq.gz
@@ -177,25 +54,25 @@ Time spent on:
  importing reads: 1s,
  chopping reads to kmers: 0s,
  searching kmers: 0s,
- aligning reads to edges: 3s,
+ aligning reads to edges: 2s,
  searching (K+1)mers: 0s,
  adding pre-arcs: 0s,
  recording read paths: 0s.
-84637 marker(s) output.
-Reads alignment done, 1048809 read(s) deleted, 17508 pre-arc(s) added.
+117377 marker(s) output.
+Reads alignment done, 1048809 read(s) deleted, 19216 pre-arc(s) added.
 LIB(s) information:
  [LIB] 0, avg_ins 320, reverse 0.
-Time spent on aligning reads: 4s.
+Time spent on aligning reads: 3s.
 
 14341 vertex(es) output.
 Overall time spent on constructing pre-graph: 0m.
 
-       16.72 real        60.14 user       120.42 sys
-          6613123072  maximum resident set size
+       15.93 real        55.50 user       116.61 sys
+          6610747392  maximum resident set size
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
-             5146364  page reclaims
+             5259628  page reclaims
                   22  page faults
                    0  swaps
                    0  block input operations
@@ -203,8 +80,8 @@ Overall time spent on constructing pre-graph: 0m.
                    0  messages sent
                    0  messages received
                    0  signals received
-               24744  voluntary context switches
-             1478763  involuntary context switches
-        248958467837  instructions retired
-        629570286646  cycles elapsed
-          6322656536  peak memory footprint
+               25943  voluntary context switches
+             1445826  involuntary context switches
+        249200908308  instructions retired
+        607399982050  cycles elapsed
+          6322492672  peak memory footprint

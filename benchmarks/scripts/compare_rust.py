@@ -5,6 +5,7 @@ import json
 import os
 import re
 import shutil
+import shlex
 import subprocess
 import time
 from pathlib import Path
@@ -26,13 +27,15 @@ def run_stage(binary, dataset, config, prefix, stage, output, threads):
         "map": [str(binary), "map", "-s", str(config), "-g", str(prefix), "-K", "63", "-k", "63", "-p", str(threads)],
         "scaff": [str(binary), "scaff", "-g", str(prefix), "-F", "-p", str(threads), "-L", "65", "-G", "50", "-c", "0.1", "-C", "2", "-B", "0.6", "-N", str(SIZES[dataset])],
     }[stage]
+    (output / f"{stage}.command").write_text(shlex.join(command) + "\n")
     with (output / f"{stage}.stdout").open("wb") as stdout, (output / f"{stage}.stderr").open("wb") as stderr:
         started = time.monotonic()
         subprocess.run(["/usr/bin/time", "-l", *command], cwd=ROOT, stdout=stdout, stderr=stderr, check=True)
         elapsed = time.monotonic() - started
+    (output / f"{stage}.status").write_text("0\n")
     text = (output / f"{stage}.stderr").read_text(errors="replace")
     match = re.search(r"^\s*([0-9.]+) real\s+([0-9.]+) user\s+([0-9.]+) sys", text, re.M)
-    rss = re.search(r"^\s*(\d+) maximum resident set size", text, re.M)
+    rss = re.search(r"^\s*(\d+)\s+maximum resident set size", text, re.M)
     measured = match.groups() if match else (str(elapsed), "", "")
     return {"real": float(measured[0]), "user": float(measured[1]) if measured[1] else None, "sys": float(measured[2]) if measured[2] else None, "max_rss": int(rss.group(1)) if rss else None}
 

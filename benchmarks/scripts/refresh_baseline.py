@@ -2,6 +2,7 @@
 import csv
 import hashlib
 import shutil
+import shlex
 import subprocess
 from datetime import datetime, timezone
 from pathlib import Path
@@ -10,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[2]
 WORK = ROOT / "benchmarks/work/compare/native"
 RESULTS = ROOT / "benchmarks/results"
 ACCESSIONS = {"ecoli": "SRR447649", "yeast": "ERR1938683"}
-STAGE_FILES = ["command", "stdout", "stderr"]
+STAGE_FILES = ["stdout", "stderr"]
 
 
 def digest(path):
@@ -33,9 +34,22 @@ def main():
             for stage in ("pregraph", "contig", "map", "scaff"):
                 for suffix in STAGE_FILES:
                     shutil.copy(source / f"{stage}.{suffix}", target / f"{stage}.{suffix}")
+                binary = ROOT / "SOAPdenovo-63mer"
+                prefix = source / "graph"
+                config = ROOT / f"benchmarks/config/{dataset}.config"
+                command = {
+                    "pregraph": [binary, "pregraph", "-s", config, "-K", "63", "-R", "-p", "24", "-o", prefix],
+                    "contig": [binary, "contig", "-g", prefix, "-R", "-M", "1", "-D", "1", "-s", config, "-p", "24"],
+                    "map": [binary, "map", "-s", config, "-g", prefix, "-K", "63", "-k", "63", "-p", "24"],
+                    "scaff": [binary, "scaff", "-g", prefix, "-F", "-p", "24", "-L", "65", "-G", "50", "-c", "0.1", "-C", "2", "-B", "0.6", "-N", "4641652" if dataset == "ecoli" else "12157105"],
+                }[stage]
+                (target / f"{stage}.command").write_text(shlex.join(map(str, command)) + "\n")
                 (target / f"{stage}.status").write_text("0\n")
-            for suffix in ("contig", "scafSeq", "scafStatistics"):
+            for suffix in ("contig", "scafSeq"):
                 shutil.copy(source / f"graph.{suffix}", target / f"graph.{suffix}")
+            statistics = (source / "graph.scafStatistics").read_bytes()
+            statistics = statistics.replace(str(prefix).encode(), f"benchmarks/work/{dataset}/{run}/graph".encode())
+            (target / "graph.scafStatistics").write_bytes(statistics)
             subprocess.run(["python3", "benchmarks/scripts/verify_inputs.py", dataset, "--provenance", str(target.relative_to(ROOT) / "provenance.sha256")], cwd=ROOT, check=True)
             with (target / "results.sha256").open("w") as output:
                 for suffix in ("contig", "scafSeq", "scafStatistics"):
@@ -61,7 +75,7 @@ def main():
         for index, assembly in enumerate(("contigs", "scaffolds")):
             row = [dataset, accession, assembly, metrics["# contigs"][index], metrics["Total length"][index], metrics["Largest contig"][index], metrics["N50"][index], metrics["NG50"][index], metrics["L50"][index], metrics["Genome fraction (%)"][index], metrics["Duplication ratio"][index], metrics["# misassemblies"][index], metrics["# mismatches per 100 kbp"][index], metrics["# indels per 100 kbp"][index], metrics["# N's per 100 kbp"][index]]
             lines.append("\t".join(row) + f"\t{timing}\t{total:.2f}\t{peak}\tPASS\t{reads}")
-            markdown.append(f"| {dataset} ({accession}) | {assembly} | {row[3]} | {row[4]} | {row[5]} | {row[6]} | {row[8]} | {row[10]} | {row[11]} | {row[12]} |")
+            markdown.append(f"| {dataset} ({accession}) | {assembly} | {row[3]} | {row[4]} | {row[6]} | {row[7]} | {row[9]} | {row[11]} | {row[12]} | {row[13]} |")
         resources.append(f"| {dataset} | {stages['pregraph']['real']:.2f} | {stages['contig']['real']:.2f} | {stages['map']['real']:.2f} | {stages['scaff']['real']:.2f} | {total:.2f} | {peak} | PASS |")
     (RESULTS / "baseline.tsv").write_text("\n".join(lines) + "\n")
     binary_hash = digest(ROOT / "SOAPdenovo-63mer")

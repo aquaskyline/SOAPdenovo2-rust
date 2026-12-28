@@ -1,1 +1,1 @@
-./SOAPdenovo-63mer map -s benchmarks/config/ecoli.config -g benchmarks/work/ecoli/run2/graph -K 63 -k 63 -p 24 
+/Users/Aqua/Temp/SOAPdenovo2/SOAPdenovo-63mer map -s /Users/Aqua/Temp/SOAPdenovo2/benchmarks/config/ecoli.config -g /Users/Aqua/Temp/SOAPdenovo2/benchmarks/work/compare/native/ecoli/run2/graph -K 63 -k 63 -p 24

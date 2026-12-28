@@ -1,85 +1,85 @@
 <-- Information for assembly Scaffold 'benchmarks/work/ecoli/run2/graph.scafSeq'.(cut_off_length < 100bp) -->
 
-Size_includeN	4634540
-Size_withoutN	4579936
-Scaffold_Num	333
-Mean_Size	13917
-Median_Size	245
-Longest_Seq	188281
+Size_includeN	4636464
+Size_withoutN	4581600
+Scaffold_Num	349
+Mean_Size	13284
+Median_Size	202
+Longest_Seq	188285
 Shortest_Seq	100
-Singleton_Num	232
-Average_length_of_break(N)_in_scaffold	163
+Singleton_Num	248
+Average_length_of_break(N)_in_scaffold	157
 
 Known_genome_size	4641652
-Total_scaffold_length_as_percentage_of_known_genome_size	99.85
+Total_scaffold_length_as_percentage_of_known_genome_size	99.89
 
-scaffolds>100 	332	99.70
-scaffolds>500 	143	42.94
-scaffolds>1K  	122	36.64
-scaffolds>10K 	79	23.72
-scaffolds>100K	12	3.60
+scaffolds>100 	348	99.71
+scaffolds>500 	144	41.26
+scaffolds>1K  	123	35.24
+scaffolds>10K 	80	22.92
+scaffolds>100K	11	3.15
 scaffolds>1M  	0	0.00
 
-Nucleotide_A	1129266	24.37
-Nucleotide_C	1162329	25.08
-Nucleotide_G	1161804	25.07
-Nucleotide_T	1126537	24.31
-GapContent_N	54604	1.18
+Nucleotide_A	1131328	24.40
+Nucleotide_C	1160392	25.03
+Nucleotide_G	1164570	25.12
+Nucleotide_T	1125310	24.27
+GapContent_N	54864	1.18
 Non_ACGTN	0	0.00
 GC_Content	50.75		(G+C)/(A+C+G+T)
 
 N10	176961	3
-N20	173414	6
-N30	134135	9
-N40	95115	13
-N50	76881	18
-N60	59547	25
-N70	41716	34
-N80	31708	47
-N90	23055	64
+N20	173412	6
+N30	134042	9
+N40	90687	13
+N50	73225	19
+N60	58942	26
+N70	41716	35
+N80	31708	48
+N90	23055	65
 
-NG50	76881	18
+NG50	73225	19
 N50_scaffold-NG50_scaffold_length_difference	0
 
 <-- Information for assembly Contig 'benchmarks/work/ecoli/run2/graph.contig'.(cut_off_length < 100bp) -->
 
-Size_includeN	4601678
-Size_withoutN	4601678
-Contig_Num	753
-Mean_Size	6111
-Median_Size	1663
+Size_includeN	4603374
+Size_withoutN	4603374
+Contig_Num	771
+Mean_Size	5970
+Median_Size	1583
 Longest_Seq	69846
 Shortest_Seq	100
 
-Contig>100 	752	99.87
-Contig>500 	479	63.61
-Contig>1K  	428	56.84
-Contig>10K 	157	20.85
+Contig>100 	770	99.87
+Contig>500 	481	62.39
+Contig>1K  	430	55.77
+Contig>10K 	153	19.84
 Contig>100K	0	0.00
 Contig>1M  	0	0.00
 
-Nucleotide_A	1136983	24.71
-Nucleotide_C	1175696	25.55
-Nucleotide_G	1161503	25.24
-Nucleotide_T	1127496	24.50
+Nucleotide_A	1138096	24.72
+Nucleotide_C	1172891	25.48
+Nucleotide_G	1165152	25.31
+Nucleotide_T	1127235	24.49
 GapContent_N	0	0.00
 Non_ACGTN	0	0.00
 GC_Content	50.79		(G+C)/(A+C+G+T)
 
-N10	42842	9
-N20	30997	21
-N30	25466	38
+N10	42844	9
+N20	31046	21
+N30	26205	37
 N40	21408	57
-N50	18583	80
-N60	13766	109
-N70	10801	146
-N80	7815	196
-N90	4445	272
+N50	18718	79
+N60	14177	107
+N70	10736	145
+N80	7576	195
+N90	4516	272
 
-NG50	18515	81
-N50_contig-NG50_contig_length_difference	68
+NG50	18655	80
+N50_contig-NG50_contig_length_difference	63
 
-Number_of_contigs_in_scaffolds	521
-Number_of_contigs_not_in_scaffolds(Singleton)	232
+Number_of_contigs_in_scaffolds	523
+Number_of_contigs_not_in_scaffolds(Singleton)	248
 Average_number_of_contigs_per_scaffold	5.2
 

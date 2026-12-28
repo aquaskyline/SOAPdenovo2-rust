@@ -1,28 +1,28 @@
 
 Version 2.04: released on July 13th, 2012
-Compile Dec 28 2026	14:08:56
+Compile Dec 28 2026	19:29:39
 
 ********************
 Map
 ********************
 
-Parameters: map -s benchmarks/config/yeast.config -g benchmarks/work/yeast/run2/graph -K 63 -k 63 -p 24 
+Parameters: map -s /Users/Aqua/Temp/SOAPdenovo2/benchmarks/config/yeast.config -g /Users/Aqua/Temp/SOAPdenovo2/benchmarks/work/compare/native/yeast/run2/graph -K 63 -k 63 -p 24 
 
 Kmer size: 63.
 Contig length cutoff: 65.
 
-7533 contig(s), maximum sequence length 63203, minimum sequence length 64, maximum name length 10.
+22543 contig(s), maximum sequence length 63203, minimum sequence length 64, maximum name length 10.
 Time spent on parsing contigs file: 0s.
 24 thread(s) initialized.
 Time spent on hashing contigs: 0s.
-11711723 node(s) allocated, 11726447 kmer(s) in contigs, 11726447 kmer(s) processed.
+12065804 node(s) allocated, 12094370 kmer(s) in contigs, 12094370 kmer(s) processed.
 Time spent on graph construction: 0s.
 
 Time spent on aligning long reads: 0s.
 
-In file: benchmarks/config/yeast.config, max seq len 150, max name len 256
+In file: /Users/Aqua/Temp/SOAPdenovo2/benchmarks/config/yeast.config, max seq len 150, max name len 256
 24 thread(s) initialized.
-15065 edge(s) in the graph.
+45085 edge(s) in the graph.
 Import reads from file:
  benchmarks/data/yeast/ERR1938683_1.fastq.gz
 Import reads from file:
@@ -30,24 +30,24 @@ Import reads from file:
 Current insert size is 367, map_len is 32.
 
 Total reads         6636934
-Reads in gaps       1033381
-Ratio               15.6%
-Reads on contigs    6264225
-Ratio               94.4%
+Reads in gaps       1303515
+Ratio               19.6%
+Reads on contigs    6516979
+Ratio               98.2%
 1 pe insert size, the largest boundary is 6636934.
 
 LIB(s) information:
  [LIB] 0, avg_ins 367, reverse 0.
-Time spent on aligning reads: 13s.
+Time spent on aligning reads: 15s.
 
 Overall time spent on alignment: 0m.
 
-       13.68 real        61.09 user       159.68 sys
-          4576296960  maximum resident set size
+       14.49 real        57.91 user       172.71 sys
+          4577755136  maximum resident set size
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
-             1168817  page reclaims
+             1216944  page reclaims
                   12  page faults
                    0  swaps
                    0  block input operations
@@ -55,8 +55,8 @@ Overall time spent on alignment: 0m.
                    0  messages sent
                    0  messages received
                    0  signals received
-               57846  voluntary context switches
-             7013501  involuntary context switches
-        549070432849  instructions retired
-        756462126793  cycles elapsed
-          4574367656  peak memory footprint
+               78036  voluntary context switches
+             7695615  involuntary context switches
+        572664947988  instructions retired
+        790105608610  cycles elapsed
+          4575858648  peak memory footprint

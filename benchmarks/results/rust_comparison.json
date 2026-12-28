@@ -1,0 +1,546 @@
+{
+  "datasets": {
+    "ecoli": {
+      "implementations": {
+        "native": [
+          {
+            "stages": {
+              "contig": {
+                "max_rss": 18923520,
+                "real": 0.27,
+                "sys": 0.0,
+                "user": 0.26
+              },
+              "map": {
+                "max_rss": 4769972224,
+                "real": 6.18,
+                "sys": 72.26,
+                "user": 20.41
+              },
+              "pregraph": {
+                "max_rss": 6616727552,
+                "real": 17.49,
+                "sys": 112.44,
+                "user": 61.59
+              },
+              "scaff": {
+                "max_rss": 81707008,
+                "real": 2.41,
+                "sys": 0.47,
+                "user": 2.41
+              }
+            },
+            "total_real": 26.349999999999998
+          },
+          {
+            "stages": {
+              "contig": {
+                "max_rss": 18939904,
+                "real": 0.26,
+                "sys": 0.0,
+                "user": 0.25
+              },
+              "map": {
+                "max_rss": 4767940608,
+                "real": 6.13,
+                "sys": 71.65,
+                "user": 20.28
+              },
+              "pregraph": {
+                "max_rss": 6610747392,
+                "real": 15.93,
+                "sys": 116.61,
+                "user": 55.5
+              },
+              "scaff": {
+                "max_rss": 81756160,
+                "real": 2.41,
+                "sys": 0.48,
+                "user": 2.41
+              }
+            },
+            "total_real": 24.73
+          }
+        ],
+        "rust": [
+          {
+            "stages": {
+              "contig": {
+                "max_rss": 19955712,
+                "real": 0.19,
+                "sys": 0.0,
+                "user": 0.18
+              },
+              "map": {
+                "max_rss": 4766842880,
+                "real": 6.57,
+                "sys": 77.78,
+                "user": 20.28
+              },
+              "pregraph": {
+                "max_rss": 6610747392,
+                "real": 16.95,
+                "sys": 126.23,
+                "user": 69.06
+              },
+              "scaff": {
+                "max_rss": 81920000,
+                "real": 2.75,
+                "sys": 0.48,
+                "user": 2.75
+              }
+            },
+            "total_real": 26.46
+          },
+          {
+            "stages": {
+              "contig": {
+                "max_rss": 19955712,
+                "real": 0.19,
+                "sys": 0.0,
+                "user": 0.18
+              },
+              "map": {
+                "max_rss": 4771250176,
+                "real": 6.66,
+                "sys": 79.5,
+                "user": 20.33
+              },
+              "pregraph": {
+                "max_rss": 6610042880,
+                "real": 16.75,
+                "sys": 125.68,
+                "user": 66.24
+              },
+              "scaff": {
+                "max_rss": 81952768,
+                "real": 2.83,
+                "sys": 0.48,
+                "user": 2.83
+              }
+            },
+            "total_real": 26.43
+          }
+        ]
+      },
+      "native_vs_rust": {
+        "graph.Arc": {
+          "identical": true,
+          "sha256": "e17384933d56b1e315456e2788e81cff148f23f639c3f2c04648ef6a6b09d9b6"
+        },
+        "graph.ContigIndex": {
+          "identical": true,
+          "sha256": "e33f7aece61ab05e9526c93bcba5e32eb5124ec06574f7724083a6e4e157aa71"
+        },
+        "graph.bubbleInScaff": {
+          "identical": true,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "graph.contig": {
+          "identical": true,
+          "sha256": "e09c1b4c878bb7db1f272377fe401385a83b1740681968a9daebd823e126a9c4"
+        },
+        "graph.contigPosInscaff": {
+          "identical": true,
+          "sha256": "dc45932e7d27cf5469e15d307c11b814252b7eec18a724073f3a4b6163162132"
+        },
+        "graph.edge.gz": {
+          "identical": true,
+          "sha256": "a4d3a64923d6050999fa0a6977727231d7d4aa25e3d4af795344983f0edf94d9"
+        },
+        "graph.gapSeq": {
+          "identical": true,
+          "sha256": "35b851bcab6f5ef6fa99b21145d9c2e8444c0f4fdd2b616d4deaeb0dc4212a6d"
+        },
+        "graph.kmerFreq": {
+          "identical": true,
+          "sha256": "72aeeaf559b6ff945036572ea3ca162baf729dc3f64dc53d54d1f9c455e08749"
+        },
+        "graph.links": {
+          "identical": true,
+          "sha256": "39cfdc9844654d46401e38971a60384a724c1e1dbe9c29844d9e88c01f5da170"
+        },
+        "graph.markOnEdge": {
+          "identical": true,
+          "sha256": "13c74e2f1abaa50d06a428ea6e010b47f0f45ef7ba68cfdafc938db63aec2ed3"
+        },
+        "graph.newContigIndex": {
+          "identical": true,
+          "sha256": "9937c4e545a7699a38f93d89710fa995e272c4d2187567db598bf395d4806920"
+        },
+        "graph.path": {
+          "identical": true,
+          "sha256": "1db63e6c16931e22c3287f1913bbf47b10772492ce014fbfa6f625cc3abb7b93"
+        },
+        "graph.peGrads": {
+          "identical": true,
+          "sha256": "cec5bcef9892bc89ee63bff33202476a85bc254bb48b6b095d0bf687286d9fc3"
+        },
+        "graph.preArc": {
+          "identical": true,
+          "sha256": "185aed09336b22639a45c926caf42343c83a534dd9e945143a176cb42f975976"
+        },
+        "graph.preGraphBasic": {
+          "identical": true,
+          "sha256": "e377418c6748d1a9ed0bb702b9f0f41a1c0da481b9f5f95e02229a6b30a8742c"
+        },
+        "graph.readInGap.gz": {
+          "identical": true,
+          "sha256": "04d427d82d1e068542a245149a8d93e1d15b614c491bee09a80dbddb44e32372"
+        },
+        "graph.readOnContig.gz": {
+          "identical": true,
+          "sha256": "993c3abdb4be356c886005c25a27ad3be0f092bea3b203c1944b710f179493cc"
+        },
+        "graph.scaf": {
+          "identical": true,
+          "sha256": "eaff87df3908c13d02eb01f2dad64f33c15694255814d5bc7c95d0c8048a2142"
+        },
+        "graph.scafSeq": {
+          "identical": true,
+          "sha256": "e2da9a191b925fc116df62757cd98612ba8114a46d278867ad7142f64cd184cf"
+        },
+        "graph.scafStatistics": {
+          "identical": true,
+          "sha256": "1a55e53a8246cf433b1b0f2b412e1989e5b21c67b6ca7217fc3812cdee83f704"
+        },
+        "graph.scaf_gap": {
+          "identical": true,
+          "sha256": "7d65d574d833d9068447c0851b814e4caa1a83f3917dee041ccadfcc91ded00d"
+        },
+        "graph.updated.edge": {
+          "identical": true,
+          "sha256": "93203b44a8e10d6f8f06cec5139f1dc59c6201b9eea92fd80951353fcff75fab"
+        },
+        "graph.vertex": {
+          "identical": true,
+          "sha256": "fc79d9c2bfd1191f7fc8cd6187e53557f7cfefb4ef1e24c4735d1907fb14df3a"
+        }
+      },
+      "replicates": {
+        "native": {
+          "graph.Arc": true,
+          "graph.ContigIndex": true,
+          "graph.bubbleInScaff": true,
+          "graph.contig": true,
+          "graph.contigPosInscaff": true,
+          "graph.edge.gz": true,
+          "graph.gapSeq": true,
+          "graph.kmerFreq": true,
+          "graph.links": true,
+          "graph.markOnEdge": true,
+          "graph.newContigIndex": true,
+          "graph.path": true,
+          "graph.peGrads": true,
+          "graph.preArc": true,
+          "graph.preGraphBasic": true,
+          "graph.readInGap.gz": true,
+          "graph.readOnContig.gz": true,
+          "graph.scaf": true,
+          "graph.scafSeq": true,
+          "graph.scafStatistics": true,
+          "graph.scaf_gap": true,
+          "graph.updated.edge": true,
+          "graph.vertex": true
+        },
+        "rust": {
+          "graph.Arc": true,
+          "graph.ContigIndex": true,
+          "graph.bubbleInScaff": true,
+          "graph.contig": true,
+          "graph.contigPosInscaff": true,
+          "graph.edge.gz": true,
+          "graph.gapSeq": true,
+          "graph.kmerFreq": true,
+          "graph.links": true,
+          "graph.markOnEdge": true,
+          "graph.newContigIndex": true,
+          "graph.path": true,
+          "graph.peGrads": true,
+          "graph.preArc": true,
+          "graph.preGraphBasic": true,
+          "graph.readInGap.gz": true,
+          "graph.readOnContig.gz": true,
+          "graph.scaf": true,
+          "graph.scafSeq": true,
+          "graph.scafStatistics": true,
+          "graph.scaf_gap": true,
+          "graph.updated.edge": true,
+          "graph.vertex": true
+        }
+      }
+    },
+    "yeast": {
+      "implementations": {
+        "native": [
+          {
+            "stages": {
+              "contig": {
+                "max_rss": 192774144,
+                "real": 2.2,
+                "sys": 0.08,
+                "user": 2.11
+              },
+              "map": {
+                "max_rss": 4577132544,
+                "real": 14.55,
+                "sys": 170.49,
+                "user": 63.15
+              },
+              "pregraph": {
+                "max_rss": 7707934720,
+                "real": 29.89,
+                "sys": 159.56,
+                "user": 167.1
+              },
+              "scaff": {
+                "max_rss": 175505408,
+                "real": 5.76,
+                "sys": 1.03,
+                "user": 5.76
+              }
+            },
+            "total_real": 52.4
+          },
+          {
+            "stages": {
+              "contig": {
+                "max_rss": 192659456,
+                "real": 2.02,
+                "sys": 0.07,
+                "user": 1.95
+              },
+              "map": {
+                "max_rss": 4577755136,
+                "real": 14.49,
+                "sys": 172.71,
+                "user": 57.91
+              },
+              "pregraph": {
+                "max_rss": 7716519936,
+                "real": 29.35,
+                "sys": 148.76,
+                "user": 160.6
+              },
+              "scaff": {
+                "max_rss": 175505408,
+                "real": 5.45,
+                "sys": 0.93,
+                "user": 5.45
+              }
+            },
+            "total_real": 51.31
+          }
+        ],
+        "rust": [
+          {
+            "stages": {
+              "contig": {
+                "max_rss": 193757184,
+                "real": 1.79,
+                "sys": 0.07,
+                "user": 1.71
+              },
+              "map": {
+                "max_rss": 4578951168,
+                "real": 15.86,
+                "sys": 189.64,
+                "user": 60.99
+              },
+              "pregraph": {
+                "max_rss": 7711653888,
+                "real": 32.45,
+                "sys": 193.33,
+                "user": 208.01
+              },
+              "scaff": {
+                "max_rss": 176046080,
+                "real": 7.8,
+                "sys": 1.14,
+                "user": 7.79
+              }
+            },
+            "total_real": 57.900000000000006
+          },
+          {
+            "stages": {
+              "contig": {
+                "max_rss": 193773568,
+                "real": 1.81,
+                "sys": 0.07,
+                "user": 1.74
+              },
+              "map": {
+                "max_rss": 4577411072,
+                "real": 15.87,
+                "sys": 192.25,
+                "user": 57.88
+              },
+              "pregraph": {
+                "max_rss": 7714570240,
+                "real": 32.47,
+                "sys": 158.14,
+                "user": 214.47
+              },
+              "scaff": {
+                "max_rss": 177225728,
+                "real": 7.69,
+                "sys": 1.28,
+                "user": 7.66
+              }
+            },
+            "total_real": 57.839999999999996
+          }
+        ]
+      },
+      "native_vs_rust": {
+        "graph.Arc": {
+          "identical": true,
+          "sha256": "556f5b6875d7d95b3a2301efeeb285bce26fecbcaf21903217df306e252d7290"
+        },
+        "graph.ContigIndex": {
+          "identical": true,
+          "sha256": "7b629318682aa2b3f32f7ea24f94f3ee6b59ecbc8d458b9c241ae29154b970b2"
+        },
+        "graph.bubbleInScaff": {
+          "identical": true,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "graph.contig": {
+          "identical": true,
+          "sha256": "afca94b89d7e915dd017e5e47135e1dd67f7bf70847df29406124dbb59780243"
+        },
+        "graph.contigPosInscaff": {
+          "identical": true,
+          "sha256": "4a66516d249c1a57bec733fc24327ddcf85f42e87878690cee8e266b8f79e93f"
+        },
+        "graph.edge.gz": {
+          "identical": true,
+          "sha256": "2757939683a7dcf4825981383190abd4e46b91923520a01de197371e95f7f396"
+        },
+        "graph.gapSeq": {
+          "identical": true,
+          "sha256": "544584ee35f95dccad1facaea3d1b589bb70916d00a21efa735125dc9ca016b0"
+        },
+        "graph.kmerFreq": {
+          "identical": true,
+          "sha256": "d063d452219f81682d9e54ff9ca5fe4e935fe9bc8c8d5a1d63c847236811714d"
+        },
+        "graph.links": {
+          "identical": true,
+          "sha256": "bf625ecb47f893d20ed17598e1911622207cef1ffb9cdf2629e851b16d84ce3d"
+        },
+        "graph.markOnEdge": {
+          "identical": true,
+          "sha256": "59bd4f91739e0fd7d5db5f17cb36ecb935ef31079a8d3d6e6bc22843bdabcc43"
+        },
+        "graph.newContigIndex": {
+          "identical": true,
+          "sha256": "256e280e9aece8a882fc69993c50a88c29f07132205514bb073a28af356bd281"
+        },
+        "graph.path": {
+          "identical": true,
+          "sha256": "dc14ed872c69bca164a6d0c0b2485997f998708df2678c566301bacda69061a5"
+        },
+        "graph.peGrads": {
+          "identical": true,
+          "sha256": "0e418d5b6684fc690763402649f20c0a7d6614cf46485d2c293805436dc46aa9"
+        },
+        "graph.preArc": {
+          "identical": true,
+          "sha256": "33d97885840baad61d78cb9f1b11791f26a05ca9b0a8d1053f68cc5ebab14c16"
+        },
+        "graph.preGraphBasic": {
+          "identical": true,
+          "sha256": "9e01befd24283ac8c0b20f57c5557391eb1767ba4cb5b4780821b24777ed5b0c"
+        },
+        "graph.readInGap.gz": {
+          "identical": true,
+          "sha256": "b1e78bdc45262a97fd8cc22b302d1bf03a74a6d9ad5ddb0675913fd0b9ec7b32"
+        },
+        "graph.readOnContig.gz": {
+          "identical": true,
+          "sha256": "1b643d2a4a44bcfd7ce4cd70aa2b099b9f61610938b7858a1082745a7813d424"
+        },
+        "graph.scaf": {
+          "identical": true,
+          "sha256": "965557c67eaeec204afd7f8cdb94dc59f7c38021798c43f7687ae4cb5f5c7361"
+        },
+        "graph.scafSeq": {
+          "identical": true,
+          "sha256": "73f04a3e195a73a64066f37822333037b4d463948d03d864cf117fb0a11338e3"
+        },
+        "graph.scafStatistics": {
+          "identical": true,
+          "sha256": "8117ba74e99e308661e9f115efa2b0f2fa33a337b90d3ebb5d9550a068acdf26"
+        },
+        "graph.scaf_gap": {
+          "identical": true,
+          "sha256": "853195e06cc104cf17adb59d51737c0e26778013beb1852b7773f36710af487d"
+        },
+        "graph.updated.edge": {
+          "identical": true,
+          "sha256": "754101666bbb203153c7529e140b5a7ac25f8811962127a010d29392f7312704"
+        },
+        "graph.vertex": {
+          "identical": true,
+          "sha256": "d6e6bf9e7d9d46c03f0bc451379212f69575dd6db50bb99a2d75235055da5f98"
+        }
+      },
+      "replicates": {
+        "native": {
+          "graph.Arc": true,
+          "graph.ContigIndex": true,
+          "graph.bubbleInScaff": true,
+          "graph.contig": true,
+          "graph.contigPosInscaff": true,
+          "graph.edge.gz": true,
+          "graph.gapSeq": true,
+          "graph.kmerFreq": true,
+          "graph.links": true,
+          "graph.markOnEdge": true,
+          "graph.newContigIndex": true,
+          "graph.path": true,
+          "graph.peGrads": true,
+          "graph.preArc": true,
+          "graph.preGraphBasic": true,
+          "graph.readInGap.gz": true,
+          "graph.readOnContig.gz": true,
+          "graph.scaf": true,
+          "graph.scafSeq": true,
+          "graph.scafStatistics": true,
+          "graph.scaf_gap": true,
+          "graph.updated.edge": true,
+          "graph.vertex": true
+        },
+        "rust": {
+          "graph.Arc": true,
+          "graph.ContigIndex": true,
+          "graph.bubbleInScaff": true,
+          "graph.contig": true,
+          "graph.contigPosInscaff": true,
+          "graph.edge.gz": true,
+          "graph.gapSeq": true,
+          "graph.kmerFreq": true,
+          "graph.links": true,
+          "graph.markOnEdge": true,
+          "graph.newContigIndex": true,
+          "graph.path": true,
+          "graph.peGrads": true,
+          "graph.preArc": true,
+          "graph.preGraphBasic": true,
+          "graph.readInGap.gz": true,
+          "graph.readOnContig.gz": true,
+          "graph.scaf": true,
+          "graph.scafSeq": true,
+          "graph.scafStatistics": true,
+          "graph.scaf_gap": true,
+          "graph.updated.edge": true,
+          "graph.vertex": true
+        }
+      }
+    }
+  },
+  "status": "PASS",
+  "threads": 24
+}

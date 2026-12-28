@@ -1,1 +1,1 @@
-./SOAPdenovo-63mer map -s benchmarks/config/yeast.config -g benchmarks/work/yeast/run1/graph -K 63 -k 63 -p 24 
+/Users/Aqua/Temp/SOAPdenovo2/SOAPdenovo-63mer map -s /Users/Aqua/Temp/SOAPdenovo2/benchmarks/config/yeast.config -g /Users/Aqua/Temp/SOAPdenovo2/benchmarks/work/compare/native/yeast/run1/graph -K 63 -k 63 -p 24
