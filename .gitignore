@@ -1,0 +1,6 @@
+*.o
+/.tools/
+/SOAPdenovo-63mer
+/SOAPdenovo-127mer
+/SOAPdenovo-fusion
+/fusion/SOAPdenovo-fusion

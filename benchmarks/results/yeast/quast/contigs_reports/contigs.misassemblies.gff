@@ -1,0 +1,2 @@
+##gff-version 3
+11946	QUAST	possible_assembly_error	589	590	.	.	.	Name=Extensive misassembly;type=relocation;Note=inconsistency is -85779

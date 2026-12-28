@@ -1,0 +1,164 @@
+
+Version 2.04: released on July 13th, 2012
+Compile Dec 28 2026	14:08:56
+
+********************
+Scaff
+********************
+
+Parameters: scaff -g benchmarks/work/ecoli/run2/graph -F -p 24 -L 65 -G 50 -c 0.1 -C 2 -B 0.6 -N 4641652 
+
+Files for scaffold construction are OK.
+
+There are 1 grad(s), 2747656 read(s), max read len 101.
+Kmer size: 63
+There are 1788 edge(s) in edge file.
+Mask contigs with coverage lower than 1.5 or higher than 30.0, and strict length 0.
+Average contig coverage is 15, 326 contig(s) masked.
+Mask contigs shorter than 65, 270 contig(s) masked.
+1390 arc(s) loaded, average weight is 10.
+894 contig(s) loaded.
+Done loading updated edges.
+Time spent on loading updated edges: 0s.
+
+*****************************************************
+Start to load paired-end reads information.
+
+For insert size: 320
+ Total PE links                      991896
+ Normal PE links on same contig      977340
+ Incorrect oriented PE links         5
+ PE links of too small insert size   650
+ PE links of too large insert size   0
+ Correct PE links                    13900
+ Accumulated connections             2682
+Use contigs longer than 320 to estimate insert size: 
+ PE links               973709
+ Average insert size    174
+ SD                     44
+1341 new connections.
+
+All paired-end reads information loaded.
+Time spent on loading paired-end reads information: 1s.
+
+*****************************************************
+Start to construct scaffolds.
+
+***************************
+For insert size: 320
+ Total PE links                1341
+ PE links to masked contigs    798
+ On same scaffold PE links     0
+Cutoff of PE links to make a reliable connection: 3
+ Active connections    1086
+ Weak connections      122
+ Weak ratio            11.2%
+2 circles removed.
+Start to remove transitive connection.
+Total contigs                         1788
+Masked contigs                        604
+Remained contigs                      1184
+None-outgoing-connection contigs      274 (23.141891%)
+Single-outgoing-connection contigs    879
+Multi-outgoing-connection contigs     3
+Cycle 1
+ Two-outgoing-connection contigs     28
+ Potential transitive connections    0
+ Transitive connections              0
+ Transitive ratio                    0.0%
+Start to linearize sub-graph.
+ Picked sub-graphs          30
+ Connection-conflict        0
+ Significant overlapping    27
+ Eligible                   0
+ Bubble structures          0
+Mask repeats:
+ Puzzles           18
+ Masked contigs    15
+Start to remove transitive connection.
+Total contigs                         1788
+Masked contigs                        634
+Remained contigs                      1154
+None-outgoing-connection contigs      314 (27.209705%)
+Single-outgoing-connection contigs    838
+Multi-outgoing-connection contigs     0
+Cycle 1
+ Two-outgoing-connection contigs     2
+ Potential transitive connections    1
+ Transitive connections              1
+ Transitive ratio                    50.0%
+Cycle 2
+ Two-outgoing-connection contigs     0
+ Potential transitive connections    0
+ Transitive connections              0
+Start to linearize sub-graph.
+ Picked sub-graphs          0
+ Connection-conflict        0
+ Significant overlapping    0
+ Eligible                   0
+ Bubble structures          0
+Non-strict linearization.
+Start to linearize sub-graph.
+ Picked sub-graphs          0
+ Connection-conflict        0
+ Significant overlapping    0
+ Eligible                   0
+ Bubble structures          0
+Start to mask puzzles.
+ Masked contigs      0
+ Remained puzzles    0
+Freezing done.
+
+Recover contigs.
+ Total recovered contigs    0
+ Single-route cases         0
+ Multi-route cases          0
+
+All links loaded.
+Time spent on constructing scaffolds: 0s.
+
+The final rank
+
+*******************************
+ Scaffold number                  101
+ In-scaffold contig number        753
+ Total scaffold length            4461797
+ Average scaffold length          44176
+ Filled gap number                12
+ Longest scaffold                 188348
+ Scaffold and singleton number    333
+ Scaffold and singleton length    4620212
+ Average length                   13874
+ N50                              76841
+ N90                              24072
+ Weak points                      0
+
+*******************************
+
+Start to load reads for gap filling. 50 length discrepancy is allowed.
+...
+Loaded 221482 reads from benchmarks/work/ecoli/run2/graph.readInGap.
+24 thread(s) initialized.
+
+Done with 101 scaffolds, 24 gaps finished, 408 gaps overall.
+Threads processed 101 scaffolds.
+
+Overall time spent on constructing scaffolds: 0m.
+        2.53 real         3.19 user        25.20 sys
+            89931776  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                6423  page reclaims
+                   7  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   2  voluntary context switches
+             1211491  involuntary context switches
+         65519172111  instructions retired
+         98801247726  cycles elapsed
+            73499152  peak memory footprint

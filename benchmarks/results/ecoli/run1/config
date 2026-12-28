@@ -1,0 +1,11 @@
+max_rd_len=101
+[LIB]
+avg_ins=320
+reverse_seq=0
+asm_flags=3
+rd_len_cutoff=101
+rank=1
+pair_num_cutoff=3
+map_len=32
+q1=benchmarks/data/ecoli/SRR447649_1.fastq.gz
+q2=benchmarks/data/ecoli/SRR447649_2.fastq.gz

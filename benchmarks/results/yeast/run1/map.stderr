@@ -1,0 +1,62 @@
+
+Version 2.04: released on July 13th, 2012
+Compile Dec 28 2026	14:08:56
+
+********************
+Map
+********************
+
+Parameters: map -s benchmarks/config/yeast.config -g benchmarks/work/yeast/run1/graph -K 63 -k 63 -p 24 
+
+Kmer size: 63.
+Contig length cutoff: 65.
+
+7533 contig(s), maximum sequence length 63203, minimum sequence length 64, maximum name length 10.
+Time spent on parsing contigs file: 0s.
+24 thread(s) initialized.
+Time spent on hashing contigs: 0s.
+11711723 node(s) allocated, 11726447 kmer(s) in contigs, 11726447 kmer(s) processed.
+Time spent on graph construction: 0s.
+
+Time spent on aligning long reads: 0s.
+
+In file: benchmarks/config/yeast.config, max seq len 150, max name len 256
+24 thread(s) initialized.
+15065 edge(s) in the graph.
+Import reads from file:
+ benchmarks/data/yeast/ERR1938683_1.fastq.gz
+Import reads from file:
+ benchmarks/data/yeast/ERR1938683_2.fastq.gz
+Current insert size is 367, map_len is 32.
+
+Total reads         6636934
+Reads in gaps       1033381
+Ratio               15.6%
+Reads on contigs    6264225
+Ratio               94.4%
+1 pe insert size, the largest boundary is 6636934.
+
+LIB(s) information:
+ [LIB] 0, avg_ins 367, reverse 0.
+Time spent on aligning reads: 14s.
+
+Overall time spent on alignment: 0m.
+
+       13.98 real        64.29 user       131.01 sys
+          4567924736  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              321892  page reclaims
+                  12  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+               74465  voluntary context switches
+             6723246  involuntary context switches
+        540457008874  instructions retired
+        655969848104  cycles elapsed
+          4565979024  peak memory footprint

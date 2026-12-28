@@ -6,8 +6,10 @@ bindir = $(exec_prefix)/bin
 libdir = 
 mandir = 
 
-CC = gcc
-CCOPT = -O3 -fprefetch-loop-arrays -funroll-loops -fomit-frame-pointer -w 
+CC = clang
+OPT_FLAGS ?= -O3 -fomit-frame-pointer -DNDEBUG
+ARCH_FLAGS ?=
+CCOPT = $(OPT_FLAGS) $(ARCH_FLAGS) -w
 LIBS = -lm -lpthread
 INCDIRS = -Iinc/
 CFLAGS = ${CCOPT} ${INCDIRS}

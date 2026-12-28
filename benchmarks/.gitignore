@@ -1,0 +1,6 @@
+/data/
+/tools/
+/work/
+__pycache__/
+*.pyc
+quast_test_output/

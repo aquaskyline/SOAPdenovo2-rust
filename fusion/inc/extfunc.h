@@ -196,6 +196,7 @@ extern boolean isSameAsTwin(unsigned int ctg);
 extern boolean loadMarkerBin(char *graphfile);
 extern void readsCloseGap(char *graphfile);
 extern void prlReadsCloseGap(char *graphfile);
+extern void potential();
 extern void locateReadOnScaf(char *graphfile);
 extern unsigned int getTwinEdge(unsigned int edge);
 extern boolean EdSmallerThanTwin(unsigned int edge);

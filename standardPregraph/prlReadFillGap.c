@@ -399,6 +399,15 @@ static int cmp_reads ( const void *a, const void *b )
     }
   else if ( A->dis == B->dis )
     {
+      if ( A->seqStarter > B->seqStarter )
+        {
+          return 1;
+        }
+      else if ( A->seqStarter < B->seqStarter )
+        {
+          return -1;
+        }
+
       return 0;
     }
   else

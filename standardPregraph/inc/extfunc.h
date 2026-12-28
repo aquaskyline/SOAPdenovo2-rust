@@ -147,6 +147,26 @@ extern void prlRead2Ctg ( char *seqfile, char *outfile );
 extern boolean prlContig2nodes ( char *grapfile, int len_cut );
 extern void scan_libInfo ( char *libfile );
 extern void free_libs();
+extern void swapedge();
+extern void sortedge();
+extern void freshArc();
+extern void freshpreGraphBasic ( boolean iterate, int maxk, char *graph );
+extern void Iterate ( char *libfile, char *graph, int maxk, int M );
+extern void PrintKmer ( FILE *fp, Kmer kmer );
+extern int allConnect ( unsigned int ctg, CONNECT *preCNT );
+extern void print_kmer_gz ( gzFile *fp, Kmer kmer, char c );
+extern void ScafStat ( int len_cut, char *graphfile );
+extern void linearConcatenate2 ( boolean last );
+extern boolean read1seqInLibpos ( char *src_seq, char *src_name, int *len_seq, int *file_No, int file_num, char **fileName, int *fileType, int *maxLen, long *pos_seq );
+extern void destroyEdge2 ( unsigned int edgeid );
+extern void Read2edge2 ( char *libfile, char *graph, int lastTime, int maxk );
+extern void Read2edge ( char *libfile, char *graph, int maxk );
+extern void removeDeadArcs2();
+extern ARC *arcCount2 ( unsigned int edgeid, unsigned int *num );
+extern void copyEdge ( unsigned int source, unsigned int target );
+extern void removeWeakEdges2 ( int lenCutoff, unsigned int multiCutoff, int mink );
+extern void removeLowCovEdges2 ( int lenCutoff, unsigned short covCutoff, int mink, boolean last );
+extern void cutTipsInGraph2 ( int cutLen, boolean strict, boolean last );
 
 extern boolean read1seqInLibBam ( char *src_seq, char *src_name, int *len_seq, int *libNo, boolean pair, unsigned char asm_ctg, int *type );
 extern boolean read1seqInLib ( char *src_seq, char *src_name, int *len_seq,

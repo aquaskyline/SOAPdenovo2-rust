@@ -1711,12 +1711,12 @@ static const int SIM[4][4] =
   {0, 0, 1, 0},
   {0, 0, 0, 1}
 };
-static char fastSequence[MAXREADLENGTH];
-static char slowSequence[MAXREADLENGTH];
+static __thread char fastSequence[MAXREADLENGTH];
+static __thread char slowSequence[MAXREADLENGTH];
 
-static int Fmatrix[MAXREADLENGTH + 1][MAXREADLENGTH + 1];
-static int slowToFastMapping[MAXREADLENGTH + 1];
-static int fastToSlowMapping[MAXREADLENGTH + 1];
+static __thread int Fmatrix[MAXREADLENGTH + 1][MAXREADLENGTH + 1];
+static __thread int slowToFastMapping[MAXREADLENGTH + 1];
+static __thread int fastToSlowMapping[MAXREADLENGTH + 1];
 
 static int max ( int A, int B, int C )
 {

@@ -1,0 +1,21 @@
+Assembly                     contigs  scaffolds  scaffolds_broken
+# misassemblies              1        1          2               
+  # contig misassemblies     1        1          2               
+    # c. relocations         1        1          2               
+    # c. translocations      0        0          0               
+    # c. inversions          0        0          0               
+  # scaffold misassemblies   0        0          0               
+    # s. relocations         0        0          0               
+    # s. translocations      0        0          0               
+    # s. inversions          0        0          0               
+# misassembled contigs       1        1          2               
+Misassembled contigs length  24761    69473      25134           
+# local misassemblies        2        2          5               
+# scaffold gap ext. mis.     0        0          -               
+# scaffold gap loc. mis.     0        1          -               
+# unaligned mis. contigs     0        0          0               
+# mismatches                 188      311        130             
+# indels                     4        403        20              
+    # indels (<= 5 bp)       4        17         5               
+    # indels (> 5 bp)        0        386        15              
+Indels length                6        48985      2668            

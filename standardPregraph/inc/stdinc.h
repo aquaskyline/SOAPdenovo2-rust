@@ -32,3 +32,48 @@
 #include "types.h"
 #include <aio.h>
 #include <errno.h>
+
+#ifdef __APPLE__
+static inline int soapdenovo_aio_read ( struct aiocb *cb )
+{
+  ( void ) cb;
+  return 0;
+}
+
+static inline int soapdenovo_aio_suspend ( const struct aiocb *const list[], int n, const struct timespec *timeout )
+{
+  ( void ) list;
+  ( void ) n;
+  ( void ) timeout;
+  return 0;
+}
+
+static inline ssize_t soapdenovo_aio_return ( struct aiocb *cb )
+{
+  size_t total = 0;
+
+  while ( total < cb->aio_nbytes )
+    {
+      ssize_t count = read ( cb->aio_fildes, ( char * ) cb->aio_buf + total, cb->aio_nbytes - total );
+
+      if ( count > 0 )
+        {
+          total += ( size_t ) count;
+        }
+      else if ( count == 0 )
+        {
+          break;
+        }
+      else if ( errno != EINTR )
+        {
+          return -1;
+        }
+    }
+
+  return ( ssize_t ) total;
+}
+
+#define aio_read soapdenovo_aio_read
+#define aio_suspend soapdenovo_aio_suspend
+#define aio_return soapdenovo_aio_return
+#endif

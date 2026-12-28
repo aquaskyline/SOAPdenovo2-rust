@@ -31,6 +31,10 @@ typedef struct
     FILE *tamw;
   } x;
   bam_header_t *header;
+  void *handle;
+  void *modern_header;
+  void *modern_record;
+  char *line;
 } samfile_t;
 
 #ifdef __cplusplus
@@ -73,6 +77,11 @@ void samclose ( samfile_t *fp );
   @return       bytes read
  */
 int samread ( samfile_t *fp, bam1_t *b );
+#ifdef __APPLE__
+char *bam_format1_core_legacy ( samfile_t *fp, const bam1_t *b );
+#else
+#define bam_format1_core_legacy(fp, b) bam_format1_core((fp)->header, (b), (fp)->type >> 2 & 3)
+#endif
 
 /*!
   @abstract     Write one alignment

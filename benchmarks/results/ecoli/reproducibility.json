@@ -1,0 +1,25 @@
+{
+  "checks": {
+    "provenance_identical": true
+  },
+  "dataset": "ecoli",
+  "files": {
+    "graph.contig": {
+      "identical": true,
+      "run1_sha256": "951acbb24928be67b92059ba2b6cfc1884d2a93e905c560a2bf77f9c912f1f7c",
+      "run2_sha256": "951acbb24928be67b92059ba2b6cfc1884d2a93e905c560a2bf77f9c912f1f7c"
+    },
+    "graph.scafSeq": {
+      "identical": true,
+      "run1_sha256": "c09aebca93798dface90b0e1dec78eaf2c4cdd0b66fca9e921b1ce71035b6dcc",
+      "run2_sha256": "c09aebca93798dface90b0e1dec78eaf2c4cdd0b66fca9e921b1ce71035b6dcc"
+    },
+    "graph.scafStatistics": {
+      "identical": true,
+      "normalization": "replace run-specific graph prefix with GRAPH_PREFIX",
+      "run1_normalized_sha256": "43a415cffa392aa7c2d5b4f5c8a45b9b8f2d82a47ac51a3dc4088764f22dd942",
+      "run2_normalized_sha256": "43a415cffa392aa7c2d5b4f5c8a45b9b8f2d82a47ac51a3dc4088764f22dd942"
+    }
+  },
+  "status": "PASS"
+}

@@ -745,7 +745,7 @@ void read1seqbam ( char *src_seq, char *src_name, int max_read_len, samfile_t *i
     {
       if ( !__g_skip_aln ( in->header, b ) )
         {
-          line1 = bam_format1_core ( in->header, b, in->type >> 2 & 3 );
+          line1 = bam_format1_core_legacy ( in, b );
         }
 
       //printf("%s\n", line2);

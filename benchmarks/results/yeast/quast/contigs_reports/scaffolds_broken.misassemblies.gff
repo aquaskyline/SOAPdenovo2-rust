@@ -1,0 +1,4 @@
+##gff-version 3
+scaffold26_6	QUAST	possible_assembly_error	602	603	.	.	.	Name=Extensive misassembly;type=relocation;Note=inconsistency is -85779
+scaffold50_2	QUAST	possible_assembly_error	84	86	.	.	.	Name=Extensive misassembly;type=translocation
+scaffold60_15	QUAST	possible_assembly_error	22680	22681	.	.	.	Name=Extensive misassembly;type=relocation;Note=inconsistency is 1998

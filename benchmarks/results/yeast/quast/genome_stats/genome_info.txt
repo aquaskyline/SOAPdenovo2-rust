@@ -1,0 +1,32 @@
+reference chromosomes:
+	NC_001133.9 (total length: 230218 bp, total length without N's: 230218 bp, maximal covered length: 217946 bp)
+	NC_001134.8 (total length: 813184 bp, total length without N's: 813184 bp, maximal covered length: 791395 bp)
+	NC_001135.5 (total length: 316620 bp, total length without N's: 316620 bp, maximal covered length: 302466 bp)
+	NC_001136.10 (total length: 1531933 bp, total length without N's: 1531933 bp, maximal covered length: 1470087 bp)
+	NC_001137.3 (total length: 576874 bp, total length without N's: 576874 bp, maximal covered length: 554971 bp)
+	NC_001138.5 (total length: 270161 bp, total length without N's: 270161 bp, maximal covered length: 259010 bp)
+	NC_001139.9 (total length: 1090940 bp, total length without N's: 1090940 bp, maximal covered length: 1054297 bp)
+	NC_001140.6 (total length: 562643 bp, total length without N's: 562643 bp, maximal covered length: 535777 bp)
+	NC_001141.2 (total length: 439888 bp, total length without N's: 439888 bp, maximal covered length: 424019 bp)
+	NC_001142.9 (total length: 745751 bp, total length without N's: 745751 bp, maximal covered length: 711152 bp)
+	NC_001143.9 (total length: 666816 bp, total length without N's: 666816 bp, maximal covered length: 663337 bp)
+	NC_001144.5 (total length: 1078177 bp, total length without N's: 1078177 bp, maximal covered length: 1014664 bp)
+	NC_001145.3 (total length: 924431 bp, total length without N's: 924431 bp, maximal covered length: 895642 bp)
+	NC_001146.8 (total length: 784333 bp, total length without N's: 784333 bp, maximal covered length: 759429 bp)
+	NC_001147.6 (total length: 1091291 bp, total length without N's: 1091291 bp, maximal covered length: 1058992 bp)
+	NC_001148.4 (total length: 948066 bp, total length without N's: 948066 bp, maximal covered length: 905812 bp)
+	NC_001224.1 (total length: 85779 bp, total length without N's: 85779 bp, maximal covered length: 85580 bp)
+
+total genome size: 12157105
+
+gap min size: 50
+partial gene/operon min size: 100
+
+
+
+assembly                 | genome    | duplication | gaps      | genes     | partial   | operons   | partial   |
+                         | fraction  | ratio       | number    |           | genes     |           | operons   |
+========================================================================================================================
+contigs                  | 96.237    | 1.039       | 786       | -         | -         | -         | -         |
+scaffolds                | 96.000    | 1.030       | 623       | -         | -         | -         | -         |
+scaffolds__1_broken      | 95.968    | 1.029       | 676       | -         | -         | -         | -         |

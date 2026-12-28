@@ -1,0 +1,101 @@
+/Users/Aqua/Temp/SOAPdenovo2/benchmarks/tools/quast-5.3.0/quast.py benchmarks/results/yeast/run1/graph.contig benchmarks/results/yeast/run1/graph.scafSeq --labels contigs,scaffolds --reference benchmarks/data/yeast/GCF_000146045.2_R64_genomic.fna.gz --min-contig 0 --split-scaffolds --no-html --no-plots --threads 24 --fungus --output-dir benchmarks/results/yeast/quast
+
+Version: 5.3.0, c3eb988a
+
+System information:
+  OS: macOS-27.2.1-arm64-arm-64bit-Mach-O (macosx)
+  Python version: 3.15.2
+  CPUs number: 32
+
+Started: 2026-12-28 14:12:40
+
+Logging to /Users/Aqua/Temp/SOAPdenovo2/benchmarks/results/yeast/quast/quast.log
+WARNING: Maximum number of threads is reset to 1 to prevent the crash due to a known bug when using multi-threading in Python 3.8+ on macOS! For multi-threading please downgrade your Python to 3.7. Sorry for the inconvenience! Please find more details in https://github.com/ablab/quast/issues/175
+
+CWD: /Users/Aqua/Temp/SOAPdenovo2
+Main parameters: 
+  MODE: default, threads: 1, eukaryotic: true, split scaffolds: true, min contig length: 0, \
+  min alignment length: 65, min alignment IDY: 95.0, ambiguity: one, min local misassembly length: 200, \
+  min extensive misassembly length: 1000
+
+Reference:
+  /Users/Aqua/Temp/SOAPdenovo2/benchmarks/data/yeast/GCF_000146045.2_R64_genomic.fna.gz ==> GCF_000146045.2_R64_genomic
+
+Contigs:
+  Pre-processing...
+  1  benchmarks/results/yeast/run1/graph.contig ==> contigs
+  1    breaking scaffolds into contigs:
+  1      WARNING: nothing was broken, skipping 'contigs broken' from further analysis
+  2  benchmarks/results/yeast/run1/graph.scafSeq ==> scaffolds
+  2    breaking scaffolds into contigs:
+  2      3890 scaffolds (scaffolds) were broken into 4264 contigs (scaffolds_broken)
+
+2026-12-28 14:12:40
+Running Basic statistics processor...
+  Reference genome:
+    GCF_000146045.2_R64_genomic.fna, length = 12157105, num fragments = 17, GC % = 38.15
+  Contig files: 
+    1  contigs
+    2  scaffolds
+    3  scaffolds_broken
+  Calculating N50 and L50...
+    1  contigs, N50 = 11364, L50 = 314, auN = 14020.1, Total length = 12194095, GC % = 37.95, # N's per 100 kbp =  0.00
+    2  scaffolds, N50 = 146342, L50 = 24, auN = 186108.6, Total length = 12047347, GC % = 37.97, # N's per 100 kbp =  229.49
+    3  scaffolds_broken, N50 = 53791, L50 = 70, auN = 61056.7, Total length = 12019733, GC % = 37.97, # N's per 100 kbp =  0.28
+Done.
+
+2026-12-28 14:12:41
+Running Contig analyzer...
+  1  contigs
+  1  Logging to files /Users/Aqua/Temp/SOAPdenovo2/benchmarks/results/yeast/quast/contigs_reports/contigs_report_contigs.stdout and contigs_report_contigs.stderr...
+  1  Aligning contigs to the reference
+  1  Analysis is finished.
+  2  scaffolds
+  2  Logging to files /Users/Aqua/Temp/SOAPdenovo2/benchmarks/results/yeast/quast/contigs_reports/contigs_report_scaffolds.stdout and contigs_report_scaffolds.stderr...
+  2  Aligning contigs to the reference
+  2  Analysis is finished.
+  3  scaffolds_broken
+  3  Logging to files /Users/Aqua/Temp/SOAPdenovo2/benchmarks/results/yeast/quast/contigs_reports/contigs_report_scaffolds_broken.stdout and contigs_report_scaffolds_broken.stderr...
+  3  Aligning contigs to the reference
+  3  Analysis is finished.
+  Creating total report...
+    saved to /Users/Aqua/Temp/SOAPdenovo2/benchmarks/results/yeast/quast/contigs_reports/misassemblies_report.txt, misassemblies_report.tsv, and misassemblies_report.tex
+  Transposed version of total report...
+    saved to /Users/Aqua/Temp/SOAPdenovo2/benchmarks/results/yeast/quast/contigs_reports/transposed_report_misassemblies.txt, transposed_report_misassemblies.tsv, and transposed_report_misassemblies.tex
+  Creating total report...
+    saved to /Users/Aqua/Temp/SOAPdenovo2/benchmarks/results/yeast/quast/contigs_reports/unaligned_report.txt, unaligned_report.tsv, and unaligned_report.tex
+Done.
+
+2026-12-28 14:12:48
+Running NA-NGA calculation...
+  1  contigs, Largest alignment = 63203, NA50 = 11364, NGA50 = 11405, LA50 = 314, LGA50 = 312
+  2  scaffolds, Largest alignment = 527766, NA50 = 146195, NGA50 = 143355, LA50 = 24, LGA50 = 25
+  3  scaffolds_broken, Largest alignment = 165560, NA50 = 53791, NGA50 = 53422, LA50 = 70, LGA50 = 71
+Done.
+
+2026-12-28 14:12:48
+Running Genome analyzer...
+  NOTICE: No file with genomic features were provided. Use the --features option if you want to specify it.
+
+  NOTICE: No file with operons were provided. Use the -O option if you want to specify it.
+  1  contigs
+  1  Analysis is finished.
+  2  scaffolds
+  2  Analysis is finished.
+  3  scaffolds_broken
+  3  Analysis is finished.
+Done.
+
+NOTICE: Genes are not predicted by default. Use --gene-finding or --glimmer option to enable it.
+
+2026-12-28 14:12:50
+RESULTS:
+  Text versions of total report are saved to /Users/Aqua/Temp/SOAPdenovo2/benchmarks/results/yeast/quast/report.txt, report.tsv, and report.tex
+  Text versions of transposed total report are saved to /Users/Aqua/Temp/SOAPdenovo2/benchmarks/results/yeast/quast/transposed_report.txt, transposed_report.tsv, and transposed_report.tex
+  Log is saved to /Users/Aqua/Temp/SOAPdenovo2/benchmarks/results/yeast/quast/quast.log
+
+Finished: 2026-12-28 14:12:50
+Elapsed time: 0:00:10.803311
+NOTICEs: 3; WARNINGs: 1; non-fatal ERRORs: 0
+
+Thank you for using QUAST!

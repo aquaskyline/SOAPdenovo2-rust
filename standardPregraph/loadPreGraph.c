@@ -658,7 +658,7 @@ Return:
 void loadPreArcs ( char *graphfile )
 {
   FILE *fp;
-  char name[256], line[1024];
+  char name[256], line[1024 * 1024];
   unsigned int target, weight;
   unsigned int from_ed;
   char *seg;
@@ -675,6 +675,14 @@ void loadPreArcs ( char *graphfile )
         {
           target = atoi ( seg );
           seg = strtok ( NULL, " " );
+
+          if ( seg == NULL )
+            {
+              fprintf ( stderr, "Malformed pre-arc record for edge %u.\n", from_ed );
+              fclose ( fp );
+              exit ( -1 );
+            }
+
           weight = atoi ( seg );
           add1Arc ( from_ed, target, weight );
         }

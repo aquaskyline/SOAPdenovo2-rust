@@ -1,0 +1,62 @@
+
+Version 2.04: released on July 13th, 2012
+Compile Dec 28 2026	14:08:56
+
+********************
+Map
+********************
+
+Parameters: map -s benchmarks/config/ecoli.config -g benchmarks/work/ecoli/run1/graph -K 63 -k 63 -p 24 
+
+Kmer size: 63.
+Contig length cutoff: 65.
+
+894 contig(s), maximum sequence length 69846, minimum sequence length 64, maximum name length 10.
+Time spent on parsing contigs file: 0s.
+24 thread(s) initialized.
+Time spent on hashing contigs: 0s.
+4555384 node(s) allocated, 4556716 kmer(s) in contigs, 4556716 kmer(s) processed.
+Time spent on graph construction: 0s.
+
+Time spent on aligning long reads: 0s.
+
+In file: benchmarks/config/ecoli.config, max seq len 101, max name len 256
+24 thread(s) initialized.
+1788 edge(s) in the graph.
+Import reads from file:
+ benchmarks/data/ecoli/SRR447649_1.fastq.gz
+Import reads from file:
+ benchmarks/data/ecoli/SRR447649_2.fastq.gz
+Current insert size is 320, map_len is 32.
+
+Total reads         2747656
+Reads in gaps       221482
+Ratio               8.1%
+Reads on contigs    2193643
+Ratio               79.8%
+1 pe insert size, the largest boundary is 2747656.
+
+LIB(s) information:
+ [LIB] 0, avg_ins 320, reverse 0.
+Time spent on aligning reads: 6s.
+
+Overall time spent on alignment: 0m.
+
+        6.11 real        22.32 user        69.00 sys
+          4773347328  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              604631  page reclaims
+                  12  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+               29629  voluntary context switches
+             3170272  involuntary context switches
+        160979472540  instructions retired
+        313531242458  cycles elapsed
+          4771418024  peak memory footprint

@@ -107,6 +107,7 @@ static uint32_t cpuid ( uint32_t functionInput )
   return ecx;
 }
 
+#if defined __SSE4_2__
 static inline int crc32cHardware64 ( uint32_t crc, const char *data, size_t length )
 {
   size_t i;
@@ -119,6 +120,7 @@ static inline int crc32cHardware64 ( uint32_t crc, const char *data, size_t leng
 
   return ( int ) crc;
 }
+#endif
 
 static inline int crc32cTable ( uint32_t crc, const char *buf, size_t len )
 {

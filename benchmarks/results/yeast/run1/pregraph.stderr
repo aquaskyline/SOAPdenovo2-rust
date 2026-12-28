@@ -1,0 +1,570 @@
+
+Version 2.04: released on July 13th, 2012
+Compile Dec 28 2026	14:08:56
+
+********************
+Pregraph
+********************
+
+Parameters: pregraph -s benchmarks/config/yeast.config -K 63 -R -p 24 -o benchmarks/work/yeast/run1/graph 
+
+In benchmarks/config/yeast.config, 1 lib(s), maximum read length 150, maximum name length 256.
+
+24 thread(s) initialized.
+Import reads from file:
+ benchmarks/data/yeast/ERR1938683_1.fastq.gz
+Import reads from file:
+ benchmarks/data/yeast/ERR1938683_2.fastq.gz
+Warning : aio_return zero, the size of input file must be N * 32768.
+Time spent on hashing reads: 10s, 6636934 read(s) processed.
+LIB(s) information:
+ [LIB] 0, avg_ins 367, reverse 0.
+44469003 node(s) allocated, 584050192 kmer(s) in reads, 584050192 kmer(s) processed.
+done hashing nodes
+43003510 linear node(s) marked.
+Time spent on marking linear nodes: 0s.
+Time spent on pre-graph construction: 10s.
+
+Start to remove frequency-one-kmer tips shorter than 126.
+Total 685099 tip(s) removed.
+24 thread(s) initialized.
+496852 linear node(s) marked.
+Start to remove tips with minority links.
+23753 tip(s) removed in cycle 1.
+388 tip(s) removed in cycle 2.
+11 tip(s) removed in cycle 3.
+0 tip(s) removed in cycle 4.
+Total 24152 tip(s) removed.
+24 thread(s) initialized.
+0 linear node(s) marked.
+Time spent on removing tips: 8s.
+
+LongNode 193edb426a2a6aa aaaaaaaaaaaaaaaa already exist.
+LongNode 2e0cc43b04ec03b0 4eff12aaaaaaaaaa already exist.
+LongNode ffbfbbffffffffff ffffffffffffffff already exist.
+LongNode c17cc333f02f3f0c c0005f3baaaaaaaa already exist.
+LongNode aaa99a5652a56669 87e821a9669e6aa6 already exist.
+LongNode bffffeffffffffff ffffffffffffffff already exist.
+LongNode a0cc43b04ec13b04 eff12aaaaaaaaaaa already exist.
+LongNode a0cc43b04ec13b04 eff12aaaaaaaaaa8 already exist.
+LongNode b83310ec13b04ec1 3bfc4aaaaaaaaaaa already exist.
+LongNode b83310ec13b04ec0 3bfc4aaaaaaaaaaa already exist.
+LongNode b83310ec13b00ec1 3bfc4aaaaaaaaaaa already exist.
+LongNode e5918aaa1b7c37c3 7c021f01ddfc1212 already exist.
+LongNode adf71450c9b4633d 7a715c5a1f98f69e already exist.
+LongNode a0cc43b00ec13b00 eff12aaaaaaaaaaa already exist.
+LongNode feffefffffffffff ffffffffffffffff already exist.
+LongNode b426a2a6aaaaaaaa aaaaaaaaaaaaaaaa already exist.
+LongNode ffefffffffffffff ffffffffffffffff already exist.
+LongNode fbffffffffffffff ffffffffffffffff already exist.
+LongNode 8400000001197eab a669594a9599a61f already exist.
+LongNode c5c506a4ba6ea716 166b80b10245aa92 already exist.
+LongNode d4cbcaf6beabf924 b46dbbf87d529bbe already exist.
+LongNode a0cc43b04ec13f04 eff12aaaaaaaaaaa already exist.
+LongNode a0cc43b04ec13f04 eff12aaaaaaaaaa8 already exist.
+LongNode 2aaaaaaaaaaaaaaa aaaaaaaaaaaaaaaa already exist.
+LongNode ad2aaaaaaaaaaaaa aaaaaa63a9af6962 already exist.
+LongNode aaa86daeb69a6a83 23a26fac96d4e392 already exist.
+LongNode 8c02f84668446249 649e228823222108 already exist.
+LongNode 6cc08bb0bacc82ba fca52bac80f6208a already exist.
+LongNode e0cc43b04ec13b00 eff12aaaaaaaaaaa already exist.
+LongNode e0cc43b04ec13b00 eff12aaaaaaaaaa8 already exist.
+LongNode 28003306ac31b0ef f03e947904d3af1e already exist.
+LongNode 6cc0bfb0bacc82ba fca52bac80f6208a already exist.
+LongNode eb7d8514326d18cf 5e9c571687e63da7 already exist.
+LongNode 530355ea5797241b 8e836f8335b1738e already exist.
+LongNode 5555555555555555 5555555555555555 already exist.
+LongNode ffffffffffffffff fffffffffffffffe already exist.
+LongNode 770193edb426a2a6 aaaaaaaaaaaaaaaa already exist.
+LongNode fff3ffbfb20c1406 2908088cd1128e82 already exist.
+LongNode fff3ffbfb20c1406 2908088cd1128e80 already exist.
+LongNode 5a30ccfc0bcfc33 4017ceeaaaaaaaa already exist.
+LongNode 8965693a95aa9b5a a9fb1f021da4cc56 already exist.
+LongNode a86800000000000b 9546e91ba46e91ae already exist.
+LongNode 5e227e9a942aaaaa aaaaaaaaaaaaaaaa already exist.
+LongNode ae0abccfd06aff5e 96b98ba5af04f1e6 already exist.
+LongNode a800b306ac31b0ef f03e947904d3af1e already exist.
+LongNode 52aaaaaaaaaaaaaa aaaaaa63a9af6962 already exist.
+LongNode c9fc36aec0d5a66a 41526ad070000000 already exist.
+LongNode b04ec13bfc4aaaaa aaaaa0e02f4ea63f already exist.
+LongNode aaa2aaaaaaa9eb40 cbfac0cc3f6a440e already exist.
+LongNode f0aa9b09c2f8fa3a 2fca8d23c350c063 already exist.
+LongNode 5f30ccfc0bcfc33 17ceeaaaaaaaa already exist.
+LongNode f12aaaaaaaaa8380 bd3a98fc2cb2f43a already exist.
+LongNode f85a4ef8e34a3b6f 3af86a4ef8e3463b already exist.
+LongNode adb7145cc9b4633d 7a715c5a1f98f69e already exist.
+LongNode cfc0bcfc3304017c eeaaaaaaaae3c227 already exist.
+LongNode 7a1bcd30cda93be3 36fa1bcd30cda93b already exist.
+LongNode 5e30ccfc0bcfc03 17ceeaaaaaaaa already exist.
+LongNode a4e994b3555a3c49 b7a27a8132ed7553 already exist.
+LongNode b41c000000020008 c5023808e06848 already exist.
+LongNode eaaaaaaaaaaaaaa6 3a9af6962d809522 already exist.
+LongNode eaaaaaaaaaaaaaa6 3a9af6962d809520 already exist.
+LongNode ebaaaaaaaab8f089 f3cc22bab84890e3 already exist.
+LongNode 48770193edb426a2 a6aaaaaaaaaaaaaa already exist.
+LongNode 4fb6d09a8a9aaaaa aaaaaaaaaaaaaaaa already exist.
+LongNode 182e2e0e862a98ab e6aa2aa8aaaaaaaa already exist.
+LongNode a8280000000000b9 546e91ba46e91ae6 already exist.
+LongNode d4a8680000000002 e551ba46e91ba46b already exist.
+LongNode fc1ad4124a56301b 52a1a00000000002 already exist.
+LongNode fc1ad4124a56301b 52a1a00000000000 already exist.
+LongNode 149832c92808604a aeabf2a8a5aaaaaa already exist.
+LongNode 73fbcc00c70cf038 a05e30ccfc0bcfc3 already exist.
+LongNode a118594a406a1862 595a4ea56aa6d6aa already exist.
+LongNode a0cc43b04ec13b00 eff12aaaaaaaaaaa already exist.
+LongNode a0cc43b04ec13b00 eff12aaaaaaaaaa8 already exist.
+LongNode 45f35340fb6f59a5 3520c55265f20142 already exist.
+LongNode fcfeaaaaaaaae3c2 27cf308aeae12243 already exist.
+LongNode eaaaaaaaaae3c227 cf308aeae122438e already exist.
+LongNode 5aa59a9a69538d64 96a876d666f06b52 already exist.
+LongNode a802cc1ab0c6c3bf c0fa51e4134ebc7b already exist.
+LongNode e3aa1586cb0ba174 2382b068e1ccf04e already exist.
+LongNode e3aa1586cb0ba174 2382b068e1ccf04f already exist.
+LongNode 44ca69ebe008dda9 deb4a9ba6e002d36 already exist.
+LongNode bfffffffffffffff fffffffffffffffe already exist.
+LongNode f8e746396c7acb6f 4ef8e34a3b6f3af8 already exist.
+LongNode 6aaaaaaaa4aaaeae 2a95eab001951a82 already exist.
+LongNode f3f1fac0cf133c03 edf02f6caacaea2e already exist.
+LongNode eb7dc517326d18cf 5e9c571687e63da7 already exist.
+LongNode 5740050a25c2c1ba 599e183a42862b7e already exist.
+LongNode aaa6aaaaaaaaaaaa aaaaaaaaaaaaaaaa already exist.
+LongNode d779d400a869d414 a5226e83884b888a already exist.
+LongNode d779d400a869d414 a5226e83884b8888 already exist.
+LongNode 46aaaaaaaaaaaaaa aaaa98ea6bda58b6 already exist.
+LongNode faaa9aaa1b6bada6 9aa0c8e89beb25b5 already exist.
+LongNode b01723959830ef20 5340b634518a8e3e already exist.
+LongNode b01723959830ef20 5340b634518a8e3f already exist.
+LongNode edc6146c0e14194d 182d86146d4d241e already exist.
+LongNode feaaaaaaaae3c227 cf308aeae122438e already exist.
+LongNode 2a2b918595b0a3ca fe0ab775b6d696be already exist.
+LongNode 8d6496a866d666f0 6b52492958c06d4a already exist.
+LongNode d7f4096a4767f0da bb035699a90549ab already exist.
+LongNode df01210048402216 a644430222d86b40 already exist.
+LongNode a100cc1ab0c6c3bf c0fa51e4134ebc7b already exist.
+LongNode 562205854945a9d9 6b06b49806716612 already exist.
+LongNode 2a182e2e0e862a98 abe6aa2aa8aaaaaa already exist.
+LongNode a0cc03b04ec13b04 eff12aaaaaaaaaaa already exist.
+LongNode a0cc03b04ec13b04 eff12aaaaaaaaaa8 already exist.
+LongNode db426a2a6aaaaaaa aaaaaaaaaaaaaaaa already exist.
+LongNode fffffffffbffffff ffffffffffffffff already exist.
+LongNode 800000000000000c c080cad345b3a9de already exist.
+LongNode fbf1fac0ef133c03 edf02f6caacaea2e already exist.
+LongNode a2c97f8004baae22 26288221cb3cb23b already exist.
+LongNode bd0294980d808af7 331723704384ecbc already exist.
+LongNode dba38864c147e52a e2050c46f5b01bea already exist.
+LongNode e7df4e2b314b338d 1e0e603ebaa238e already exist.
+LongNode e7df4e2b314b338d 1e0e603ebaa238f already exist.
+LongNode bc1ad4924a563017 52a1a00000000000 already exist.
+LongNode e2698d0cfc23efc0 cca9fa9a9aa8 already exist.
+LongNode 701723959830ef20 5340b634518a8e3e already exist.
+LongNode e99e0fb5cefe4a00 1145725639f48ea already exist.
+LongNode e99e0fb5cefe4a00 1145725639f48e8 already exist.
+LongNode 4ccc5b00342aa6f0 a936ea501908389a already exist.
+LongNode fa27b30585a83ea0 4c9bc7b2aaaaaaaa already exist.
+LongNode 69ea5019aa706b9a 41b6a74b0e16541a already exist.
+LongNode 73fb8c00c70cf03c a05e30ccfc0bcfc3 already exist.
+LongNode daf6962d80952060 58529ca4c00a7462 already exist.
+LongNode 6800000000002e55 1ba46e91ba46b99a already exist.
+LongNode b4bd7a68ebef3b2a e6da0adc81c1cc5a already exist.
+LongNode aaaaaaaaaaa8380 bd3a98fc2cb2f43a already exist.
+LongNode aaaaaaa9eb00cbfa c0cc3f6a440da573 already exist.
+LongNode c6c3ffc0fa51e413 4ebc7bfa39c960cc already exist.
+LongNode fffffeffffffffff fffffffffffffffe already exist.
+LongNode fffffeffffffffff ffffffffffffffff already exist.
+LongNode aa948582a4b8a859 ab22aca98350e2e7 already exist.
+LongNode c0406203cae6ba96 aaaaaaaaaaaaaaaa already exist.
+LongNode 58770193edb426aa a6aaaaaaaaaaaaaa already exist.
+LongNode ad41b1c0524aeb90 45041b634524818 already exist.
+LongNode adf6145cc9b4633d 7a715c5a1f98f69e already exist.
+LongNode aaaaaaaaaaaaaaaa aaaaba96aa8295a2 already exist.
+LongNode 1bafc57032fb062d 6c23fb0d4cf019be already exist.
+LongNode e0cc43a04ec13b04 eff12aaaaaaaaaaa already exist.
+LongNode fa1bcd30cda93be3 36fa1bcd30cda93b already exist.
+LongNode fa1bcd30cda93be3 36fa1bcd30cda938 already exist.
+LongNode 35925aa1db599bc1 ad4924a56301b52a already exist.
+LongNode 8530345ea5797241 b8e836f8335b173a already exist.
+LongNode 3408a40b306ac31b eff03e947904d3a already exist.
+LongNode f8e346396c7afb6f 4ef8e34a3b6f3af8 already exist.
+LongNode 549770193edb426a 2a6aaaaaaaaaaaaa already exist.
+LongNode eebbfb148770193f db426a2a6aaaaaaa already exist.
+LongNode 5e30ccfc0bcfc33 4017ceeaaaaaaaa already exist.
+LongNode db45be9108a84be0 a4428a82fb75993b already exist.
+LongNode 39d18e5b1eb2dbd3 be38d28edbcebe1a already exist.
+LongNode fffffffffeffffff fffffffffffffffe already exist.
+LongNode adb7145cc984633d 7a715c5a1f98f69e already exist.
+LongNode cc1ab0c6c3bfe0fa 51e4134ebc7bfa39 already exist.
+LongNode bc0ad4924a55301b 52a9a00000000000 already exist.
+LongNode bf2a348f0d43018c 0 already exist.
+LongNode 64fb6d09a8a9aaa aaaaaaaaaaaaaaaa already exist.
+LongNode c06d4a8680000000 2e551ba46e91b already exist.
+LongNode c3f8fa3a2fca8d23 c350c06300000000 already exist.
+LongNode e3bfb14b770193ed b426a2a6aaaaaaaa already exist.
+LongNode a61fa086a59a79aa 984567a8eb69a296 already exist.
+LongNode f0830d0601cfee30 31c33c0e28178c3 already exist.
+LongNode 6b302fec2eb320ae bf294aeb203d8822 already exist.
+LongNode c03bfc4aaaaaaaaa aa0e02f4ea63f0b2 already exist.
+LongNode ffffbfffffffffff ffffffffffffffff already exist.
+LongNode 2965000000001197 eaba669594a9599a already exist.
+LongNode e8bf2a340f0d4001 0 already exist.
+LongNode adf7145cc9b4633d 7a715c5a1f98f69e already exist.
+LongNode 2f43a5333d37803c b3d86fc30c0cf00e already exist.
+LongNode ecc88bbf828c82ba fca52bac80f6208a already exist.
+LongNode cf00e3afcf0692dc d3ac310e9c033ab already exist.
+LongNode 9a2f6f0cf5345ab6 f65fb76bb1f57b03 already exist.
+LongNode cc1ab0c6c3bfc0fa 51e4134ebc7bfa39 already exist.
+LongNode 9baf073382823b12 ceb62f810982da12 already exist.
+LongNode a592788a208c8884 212eaa15f248c29a already exist.
+LongNode 9dac6d44353a256e f81aa6f4598d640a already exist.
+LongNode 170c333f02f3f0cc 1005f3baaaaaaaaa already exist.
+LongNode 2f43a533fd37803c b3d86fc30c0cf00e already exist.
+LongNode fb6d09a8a9aaaaaa aaaaaaaaaaaaaaaa already exist.
+LongNode 6aaaaaaa9ddc6193 526b4aa80c00c826 already exist.
+LongNode ee3bfb14a770193e db426a2a6aaaaaaa already exist.
+LongNode ad861450c9b4633d 7a715c5a1f98f69e already exist.
+LongNode d2aaaaaaaaaaaaaa aaaaaa63a9af6962 already exist.
+LongNode f4a87d17cb7f720b 1fc332a38bbf130a already exist.
+LongNode 48cc63d326c72458 dc666517ab1cf52a already exist.
+LongNode 2d86146d4d141e4f 18ed86146d4d241e already exist.
+LongNode 9baf080090624986 638a87a18e22892 already exist.
+LongNode f04effd2aaaaaaaa aa8380bd3a98fc2c already exist.
+LongNode e10108a655722961 1197eaba already exist.
+LongNode ba1397edeaafaaac ede693376abea92 already exist.
+LongNode 9bc5becea55eeb39 2835d3d9465befa already exist.
+LongNode 9bc5becea55eeb39 2835d3d9465befb already exist.
+LongNode 2400000000002e55 1ba46e91ba46b99a already exist.
+LongNode 73c86d04fb5cbec3 1ee1eb3c8ad34fb6 already exist.
+LongNode 9ffdb42aa2aaaaaa aaaaaaaaaa63a9af already exist.
+LongNode 5e30ccfc0bcfc33 17ceeaaaaaaaa already exist.
+LongNode 982eae0e862a18ab e6aa2aa8aaaaaaaa already exist.
+LongNode a82c96974fa4587c 5ae871aa3a5980b already exist.
+LongNode ffbbffffffffffff ffffffffffffffff already exist.
+LongNode 80fc28003c000000 3 already exist.
+LongNode 55559528406009a1 aa2a9aad599b9d9a already exist.
+LongNode 81ad4924a56301b5 2a1a00000000000a already exist.
+LongNode 81ad4924a56301b5 2a1a00000000000b already exist.
+LongNode aaaaaaaaab8f089f 3cc22bab84890e38 already exist.
+LongNode 7408a40b306ac31b eff03e947904d3a already exist.
+LongNode 2961000000001197 eaba669594a9599a already exist.
+LongNode 30ad0b92ab7bfc80 92ae21c68cb841fe already exist.
+LongNode bffffffffeffffff fffffffffffffffe already exist.
+LongNode 942a680000000000 2e551ba46e91ba46 already exist.
+LongNode cb83310ec03b04ec 13bfc4aaaaaaaaaa already exist.
+LongNode 8178c333f02fff0c c1005f3baaaaaaaa already exist.
+LongNode 5e30ccfc0fcfc33 4017ceeaaaaaaaa already exist.
+LongNode bc0ad4924a56301b 52a1a00000000000 already exist.
+LongNode aaaab8f089f3cc22 bab84890e38d0542 already exist.
+LongNode aaaab8f089f3cc22 bab84890e38d0543 already exist.
+LongNode 268658b98a49a926 c6160862d002e00a already exist.
+LongNode aaaaaaaaaaa93062 448c846704982ba already exist.
+LongNode 170c333f02f3f0c c0005f3baaaaaaaa already exist.
+LongNode ffefaaaaaaaae3c2 27cf308aeae12243 already exist.
+LongNode 1ba46e91ae66849a 9af80278e9e38aaa already exist.
+LongNode c2229cd0875b6ac1 1982aa90380396fa already exist.
+LongNode 2959400000001197 eaba669594a9599a already exist.
+LongNode 4f03ff0f0830d060 1cfee30031c33c0e already exist.
+LongNode fd254f61d9849799 c0668bc889262697 already exist.
+LongNode fd254f61d9849799 c0668bc889262694 already exist.
+LongNode 56215029c7272ad1 e4c1761cd6514cea already exist.
+LongNode e122438e34150b34 82f3b6819a4c30cf already exist.
+LongNode 741aa40b306ac31b eff03e947904d3a already exist.
+LongNode e3fc9c32c932179e 39a052018b5c63f2 already exist.
+LongNode 4baf073382823b12 ceb62f810982da12 already exist.
+LongNode 61dc064fb6d09aaa 9aaaaaaaaaaaaaaa already exist.
+LongNode 9bc26aaaaaaaaaaa aaaaaaa63a9af696 already exist.
+LongNode 9652a5666987e821 a9669e6aa61159ea already exist.
+LongNode aaaaaaaaaaaaaaa6 3a9af6962d809520 already exist.
+LongNode 5d2bf2e86a5ba2f4 bca95a8fe66c378a already exist.
+LongNode 4daaaaaaaaaaaaaa aaaa98ea6bda58b6 already exist.
+LongNode d19a69b0ce834652 8b64afeb6186b22e already exist.
+LongNode b83310ec03b04ec 13bfc4aaaaaaaaaa already exist.
+LongNode 9b3222efe0a320ae bf294aeb203d8822 already exist.
+LongNode ee6ab452269205b9 16b01859b4b51617 already exist.
+LongNode 24ee543aa49a413a cac69abbe2d67222 already exist.
+LongNode c13bfc4aaaaaaaaa aa0e02f4ea63f0b2 already exist.
+LongNode eefeefffffffffff ffffffffffffffff already exist.
+LongNode a959400000001197 eaba669594a9599a already exist.
+LongNode 8178c333f00f3f0c c1005f3baaaaaaaa already exist.
+LongNode 8000000001197eab a669594a9599a61e already exist.
+LongNode 8000000001197eab a669594a9599a61f already exist.
+LongNode 9438b9e1b0a9e891 a91532a289ab89e2 already exist.
+LongNode 529dc064fb6d09a8 a9aaaaaaaaaaaaaa already exist.
+LongNode 83af83dd446382ef 3249fa40972bc34a already exist.
+LongNode 2a56a3f99b0de2a5 e45c00f4c00fc06e already exist.
+LongNode eb6d8517326d18cf 5e9c571687e63da7 already exist.
+LongNode 5aaaaaaaaaaaaaaa aaaaaaaaaaaaaaaa already exist.
+LongNode 4c8553ba91f0be1e ac89db2accf3e846 already exist.
+LongNode 6d19a69b0ce83465 28b64afeb6186b22 already exist.
+LongNode ed900e266ad88899 bb62256220585496 already exist.
+LongNode 182e2e0ea62a98ab e6aa2aa8aaaaaaaa already exist.
+LongNode d6149c0eb23f4c0a b0b052753443d4b7 already exist.
+LongNode 7cfeaaaaaaaae3c2 27cf308aeae12243 already exist.
+LongNode ffffffffffffffef ffffffffffffffff already exist.
+LongNode 4208208208208208 2082082082082082 already exist.
+LongNode 7f5a969bd816b396 bbd9af7053c6a86a already exist.
+LongNode eb69a6a8323a26fa c96d4e3922dae642 already exist.
+LongNode c250b26812309b14 b1a509b12b06125a already exist.
+LongNode ebf88ff703182705 2638dbe96d70ea56 already exist.
+LongNode ebf88ff703182705 2638dbe96d70ea57 already exist.
+LongNode a14c0d57a95e5c90 6e3a0dbe0cd6c5cf already exist.
+LongNode efefffffffffffff ffffffffffffffff already exist.
+LongNode 1caa940032e0cc43 b04ec13b04eff12a already exist.
+LongNode b83300ec13b04ec 13bfc4aaaaaaaaaa already exist.
+LongNode 860b8b83a18a862a f9aa8aaa2aaaaaaa already exist.
+LongNode 70aa9b09c2f8fa3e 2fca8d23c350c063 already exist.
+LongNode d201e3acb6400302 214281d8afb1610a already exist.
+LongNode 9f7d38acc52ccf34 783980faea88e3a already exist.
+LongNode 38c333f02f3f0cc1 5f3baaaaaaaaba already exist.
+LongNode 6aaaaaaaaaaaaaaa aaaaaaaaaaaaaaaa already exist.
+LongNode 2e85d08e0ac1a387 33c13a4a7c82beaa already exist.
+LongNode 81bc0aa008a001a9 41f266be99d272e already exist.
+LongNode 2eb320aebf294aeb 203d88228f884c22 already exist.
+LongNode abbfb148770193ed b426a2a6aaaaaaaa already exist.
+LongNode f3fbcc00c70cf038 a05e30ccfc0bcfc3 already exist.
+LongNode adb61450c9b4633d 7a715c5a1f98f69e already exist.
+LongNode 7061caa143032e0c c43b04ec13b04eff already exist.
+LongNode 6b82bc2ce10b8085 a073c10af3f439be already exist.
+LongNode 7ebd7e5caaa7b86f 2a507fd6a5a6f606 already exist.
+LongNode 3eaaaaaaaae3c227 cf308aeae122438e already exist.
+LongNode aaa800000000000b 9546e91ba46e91ae already exist.
+LongNode 2cc08bb0bacc82ba fca52bac80f6208a already exist.
+LongNode 8b2823f1f9ffd24e 290ae4cfb029af2a already exist.
+LongNode ffffffffffffffbf ffffffffffffffff already exist.
+LongNode 4e8700a6baab0002 a0b08c802babbaba already exist.
+LongNode 5715a335096895c3 a1f262ab5c695a26 already exist.
+LongNode eb6dc514326d18cf 5e9c571687e63da7 already exist.
+LongNode c13b04eff12aaaaa aaaaa8380bd3a98f already exist.
+LongNode b03850650463b618 51b63450653460b6 already exist.
+LongNode ea51e98d290f9529 ff6c97fac312b93e already exist.
+LongNode e0c043b04ec13b04 eff12aaaaaaaaaa8 already exist.
+LongNode 2f43a5333d37803c b3d86fc30c0ff00e already exist.
+LongNode a91ba46e91ae6684 9a9af80278e9e38a already exist.
+LongNode 1e30ccfc0fcfc30 17ceeaaaaaaaa already exist.
+LongNode 8300000000000000 30203 already exist.
+LongNode d8517326118cf5e9 c571687e63da791b already exist.
+LongNode 6a440da5737b03ca b57c4eada4bcd3aa already exist.
+LongNode eaaaaaaaaaaaaaaa aaa63a9af6962d80 already exist.
+LongNode af43a5333d37803c b3d86fc30c0cf00e already exist.
+LongNode 300000002000800c 5023808e068484a2 already exist.
+LongNode edb426a2a6aaaaaa aaaaaaaaaaaaaaaa already exist.
+LongNode fbddbec70cf27262 870b0c1528a566ef already exist.
+LongNode ea94a582a4b8a859 ab22aca98350e2e7 already exist.
+LongNode acc52cce34078398 faea88e3a3cb8c0 already exist.
+LongNode 403306ac31b0eff0 3e947904d3af1efe already exist.
+LongNode bcfc3304017ceeaa aaaaab8f089f3cc2 already exist.
+LongNode 182eae0e862a18ab e6aa2aa8aaaaaaaa already exist.
+LongNode bffeffffffffffff ffffffffffffffff already exist.
+LongNode 40b306ac31b0eff0 3e947904d3af1efe already exist.
+LongNode fbbfffffffffffff ffffffffffffffff already exist.
+LongNode 182d2e0e862a18ab e6aa2aa8aaaaaaaa already exist.
+LongNode 64fb6d09a8a9aaaa aaaaaaaaaaaaaaaa already exist.
+LongNode 64fb6d09a8a9aaaa aaaaaaaaaaaaaaab already exist.
+LongNode 2a238e8f2e300b8a 5c8f52a84abcfc7e already exist.
+LongNode 81f8c333f03f3f0c c0005f3baaaaaaaa already exist.
+LongNode af2863608d098a90 30a406bff0b5aeb2 already exist.
+LongNode ec10541da170a6da 7e2c8f0cd71270c2 already exist.
+LongNode 3e8b01751c51082c df38961d280cc076 already exist.
+LongNode 892592788a208c88 84212eaa15f248c2 already exist.
+LongNode 1dac6d44353a256e f81aa6f4598d640a already exist.
+LongNode b83310ec13b04fc1 3bfc4aaaaaaaaaaa already exist.
+LongNode f1c33c9c98a1c2c3 54a2959bbc734bf already exist.
+LongNode ba28a28a28a28a28 a28a28a28a28a28a already exist.
+LongNode 138c333f02f3f0cc 1005f3baaaaaaaaa already exist.
+LongNode e0cc43b04ec03b04 eff12aaaaaaaaaaa already exist.
+LongNode edf522614c0d17a9 5e5c906e3a0dbe0f already exist.
+LongNode edf522614c0d17a9 5e5c906e3a0dbe0c already exist.
+LongNode 9a41b6a74b0e1654 186a96446b8652c6 already exist.
+LongNode ffddbec70cf27262 870b0c1528a566ef already exist.
+LongNode a2c97f8004b8ae22 26288221cb3cb23a already exist.
+LongNode a2c97f8004b8ae22 26288221cb3cb23b already exist.
+LongNode c13b04eff12aaaaa aaaaaa0e02f4ea63 already exist.
+LongNode 64366e4e4269a693 69b2e64366e4e426 already exist.
+LongNode befb4bd7a68ebef3 b2ae6da0adc81c1e already exist.
+LongNode befb4bd7a68ebef3 b2ae6da0adc81c1c already exist.
+LongNode 50a482d882f1e74e d3c186b2aaaaaaaa already exist.
+LongNode 2a99f73021e3a0f4 cdc4ccfd00c0200e already exist.
+LongNode d6bd02da9d38e8e6 90809430a9166c42 already exist.
+LongNode 182e2e0e862a18ab e6aa2aa8aaaaaaaa already exist.
+LongNode 5a1ec064fb6d09a8 a9aaaaaaaaaaaaaa already exist.
+LongNode b83300ec13b04ec1 3bfc4aaaaaaaaaaa already exist.
+LongNode a5911ae194b18055 5654a101802686a8 already exist.
+LongNode 81700333f03f3f0c c0005f3baaaaaaaa already exist.
+LongNode 5e30ccfc0bcfc30 4017ceeaaaaaaaa already exist.
+LongNode abaf080094627989 608e88a24222892 already exist.
+LongNode d2ac9b12fbaaed59 b65aefe3fc2674a9 already exist.
+LongNode 0 0 already exist.
+LongNode c064fb6d09a8a9aa aaaaaa63a9af6962 already exist.
+LongNode 9e0b2823f1f9ffd2 4e290ae4cfb029ae already exist.
+LongNode fd29cd09ff54cf81 11010aa2629280a already exist.
+LongNode 66a41526ad070000 2000800c5023 already exist.
+LongNode bd3a98fc2cb2f43a 5333d37803cb3d86 already exist.
+LongNode aaa82c5467d16873 240e6afe9bffce2 already exist.
+LongNode b086cb55717958a0 92872f9630141008 already exist.
+LongNode 46c0d9a6d94e0536 6146c0d9a6d94e16 already exist.
+LongNode 5ec02513c3c23aa4 b53e786c8174d3e6 already exist.
+LongNode aab1002a0b08c802 babbaba166fd572b already exist.
+LongNode 5ac06166d2d4585c 506a4ba6ea716166 already exist.
+LongNode ecc0bfb0bacc82ba fca52bac80f6208a already exist.
+LongNode 5e30ccfc0bcfc330 4017ceeaaaaaaaaf already exist.
+LongNode eeaaaaaaaae3c227 cf308aeae122438e already exist.
+LongNode 2db61450c9b4633d 7a715c5a1f98f69e already exist.
+LongNode bbffffffffffffff ffffffffffffffff already exist.
+LongNode d09a8a9aaaaaaaa6 3a9af6962d809520 already exist.
+LongNode d3be39d18e5b1eb2 dbd3be38d28edbce already exist.
+LongNode e91ba46b99a126a6 bc009e3a78e2aaaa already exist.
+LongNode a246461404c2eacc 3c0b1d9013d2d55a already exist.
+LongNode a246461404c2eacc 3c0b1d9013d2d55b already exist.
+LongNode b035699a90549ab4 1c00000002000800 already exist.
+LongNode d8a32c0882002b96 515204599195161b already exist.
+LongNode 6aaaaaaaaaaaaaaa aaaa98ea6bda58b6 already exist.
+LongNode c0d5a66a41526ad0 7000000008002003 already exist.
+LongNode e4e2c421e49601e9 200448b0105a2040 already exist.
+LongNode d4898530345ea579 7241b8e836f8335b already exist.
+LongNode b20b823c82c04880 1f0b3c209e08a38b already exist.
+LongNode 9f1fc07eda9bd322 f5d05c8ea07c074f already exist.
+LongNode 6000000000002e55 1ba46e91ba46b99a already exist.
+LongNode 73fb8c00070cf038 a05e30ccfc0bcfc3 already exist.
+LongNode aaaaaaaaaaaaaaaa aaaa63a9af6962d8 already exist.
+LongNode 7821a63f8b250890 3c0b234ac3cb3182 already exist.
+LongNode c68c4b4bda09ab31 d22c61bd3c90532 already exist.
+LongNode c00ed4f0c2fcf403 1c87e6aef0dd9cc0 already exist.
+LongNode b87ab2276cab33cf a11ac309139adc5f already exist.
+LongNode b87ab2276cab33cf a11ac309139adc5c already exist.
+LongNode d3408a00b306ac31 b0eff03e947904d3 already exist.
+LongNode a0cc43a04ec13b04 eff12aaaaaaaaaaa already exist.
+LongNode 3aaa82c5467d1687 30240e6afe9bffce already exist.
+LongNode bc1ad4924a56001b 52a9a00000000000 already exist.
+LongNode eaaaaaaaaaaaaaaa aaaaaaaaaaaaaaa8 already exist.
+LongNode 5652a5666987e821 a9669e6aa61159ea already exist.
+LongNode d18eebcebe1a93be 39d18e5b1eb2dbd3 already exist.
+LongNode eee0cee14a860b8b 83a18a862af9aa8a already exist.
+LongNode 4a4a0c402bb9829a 392a290aaaaaaaaa already exist.
+LongNode baaa82c5467d1687 30240e6afe9bffce already exist.
+LongNode 8d23c350c0630000 2 already exist.
+LongNode 8d23c350c0630000 3 already exist.
+LongNode 3b8efec521dc064f b6d09a8a9aaaaaaa already exist.
+LongNode 982e2e0e862a98ab e6aa2aa8aaaaaaaa already exist.
+LongNode 2c312b93eff3abdb fdf449ba01c81d32 already exist.
+LongNode 83da5183d819904c 41045b6924dba533 already exist.
+LongNode acc0bfb0bacc82ba fca52bac80f6208a already exist.
+LongNode aeaaaaaaaae3c227 cf308aeae122438e already exist.
+LongNode 6a15aae986f32a6e 994b3555a3c49b7a already exist.
+LongNode ec2eb320aebf294a eb203d88228f884c already exist.
+LongNode 8d002902cc1ab0c6 c3bfc0fa51e4134e already exist.
+LongNode 89a410c07b1f8648 d8cabad0cfb2293 already exist.
+LongNode f52a84abcfc7eb03 bc4cf00fb7c0bdb3 already exist.
+LongNode 197eaaa669596a95 99a61fa086a59a7a already exist.
+LongNode ab83aae2e95ddea5 e2a976976974e000 already exist.
+LongNode f4de00f2cf61bf0c 3033c03b432c2353 already exist.
+LongNode 78c333f02f3f0cc0 5f3baaaaaaaae3 already exist.
+LongNode d8514326d18cf5e9 c571687e63da791b already exist.
+LongNode 93edb426a2a6aaaa aaaaaaaaaaaaaaab already exist.
+LongNode 6afc0d5a66a41526 ad07000000008002 already exist.
+LongNode 9fc36aec0d5a66a4 1526ad0700000002 already exist.
+LongNode e024ab8871a32e10 7fe2b834e338d6ba already exist.
+LongNode ebbfb148770193ed b426a2a6aaaaaaa9 already exist.
+LongNode f6efa9d8c8e323f1 3bf099e825292dde already exist.
+LongNode ef3720deda6d7bd4 f107886493204d08 already exist.
+LongNode f86a4ef8e346396c 7acb6f4ef8e3463b already exist.
+LongNode 8073fb8c00c70cf0 38a05e30ccfc0bcf already exist.
+LongNode bc1ad4124a56301b 52a1a00000000000 already exist.
+LongNode bc1ad4924a56301b 52a1a00000000000 already exist.
+LongNode ca53ff4b5bab3792 a5a6404a6eaf8ecf already exist.
+LongNode 6aaaaaaa98ea6bda 58b602548181614b already exist.
+LongNode aa003306ac31b0ef f03e947904d3af1e already exist.
+LongNode e992ac22adc6145c c9b4633d7a715c5a already exist.
+LongNode 2aaaeabd0cd2ccda a1bf430c4332f33a already exist.
+LongNode 2aaaaaaaaaaa8380 bd3a98fc2cb2f43a already exist.
+LongNode f529dc064fb6d09a 8a9aaaaaaaaaaaaa already exist.
+LongNode fbf00000332a7ea6 a6aa86daeb69a6a8 already exist.
+LongNode baaaaaaaab8f089f 3cc22bab84890e38 already exist.
+LongNode eaaaaaaaae3c227c f308aeae122438e2 already exist.
+LongNode 3baf080090624986 638a87a18e22892 already exist.
+LongNode ab6dc514326d18cf 5e9c571687e63da7 already exist.
+LongNode c00000002000800c 5023808e068484a3 already exist.
+LongNode 6aaaaaaaaaa63a9a f6962d809520605a already exist.
+LongNode 34c336a4ef8cdbe8 6f34c336a4e38cda already exist.
+LongNode 9430a9166c42b086 cb55717958a09286 already exist.
+LongNode f0df0df0487c0777 f0484012100885a9 already exist.
+LongNode 9e1b205d34f9943e c13598eb23082e32 already exist.
+LongNode 3f099d2a46fd4d24 eabef4f202523c2e already exist.
+LongNode 5fc36aec0d5a66a4 1526ad0700000002 already exist.
+LongNode fffeffffffffffff ffffffffffffffff already exist.
+LongNode 982e2e0e862a18ab e6aa2aa8aaaaaaaa already exist.
+LongNode 88aae2eab8ba5777 a978aa5da5da5d38 already exist.
+LongNode d4d03edbd6694d48 3154997c8050a5ff already exist.
+LongNode a2aaaaaa9eb40cbf ac0cc3f6a440da57 already exist.
+LongNode f00000002000800c 5023808e068484a3 already exist.
+LongNode 949f6b0172395983 ef205340b634518 already exist.
+LongNode 9ead8664be6421b5 d7129b951218099a already exist.
+LongNode 2cc0bfb0bacc82ba fca52bac80f6208a already exist.
+LongNode f24c4d740050a25c 2c1ba599e183a42b already exist.
+LongNode 8643e8d4c3c0f55e bc094e11c0027c5f already exist.
+LongNode 8d23c350c0630000 b already exist.
+LongNode 8baf080090624986 638a87a18e22892 already exist.
+LongNode 5aa59a9a69538d54 96a876d666f06b52 already exist.
+LongNode a30ad3295aa2f296 259cf30698e229b already exist.
+LongNode ae967a0f8a84ae19 294284315c2fd5ba already exist.
+LongNode 78c333f00f3f0cc 5f3faaaaaaaaa already exist.
+LongNode a00242e69f19ab2c a48206a9c274bd6b already exist.
+LongNode 8532a40ab36ab5da 4675e860f4257ebe already exist.
+LongNode 7d96d4e151a30302 40931040f6826 already exist.
+LongNode 7061caa943032a00 c43b04ec13b04eff already exist.
+LongNode 8d23c350c0630000 e already exist.
+LongNode 93be38d28edbcebe 1a93be38d28eebce already exist.
+LongNode 9cc7cb8cde05bf2d 473cb8aaf3a3faec already exist.
+LongNode c521dc064ff6d09a 8a9aaaaaaaaaaaaa already exist.
+LongNode 8356528b64afeb61 86b22e10108a6597 already exist.
+LongNode 982e2e0ea62a98ab e6aa2aa8aaaaaaaa already exist.
+LongNode aa22e82292b258a1 289096b7a9369460 already exist.
+LongNode ea47c2e87ab2276c ab33cfa11ac30913 already exist.
+LongNode 178c333f02f3f0cc 1005f3baaaaaaaaa already exist.
+LongNode b83300ec13b00ec0 3bfc4aaaaaaaaaaa already exist.
+LongNode 47dcc0878e83d337 1333f40300803832 already exist.
+LongNode b2b1b1336b3124c3 6c30c32b1b1336b2 already exist.
+LongNode 8ae4a3065063b3fa b28610617052f17e already exist.
+459647 (229824) edge(s) and 17010 extra node(s) constructed.
+Time spent on constructing edges: 8s.
+
+In file: benchmarks/config/yeast.config, max seq len 150, max name len 256.
+24 thread(s) initialized.
+Import reads from file:
+ benchmarks/data/yeast/ERR1938683_1.fastq.gz
+Import reads from file:
+ benchmarks/data/yeast/ERR1938683_2.fastq.gz
+Warning : aio_return zero, the size of input file must be N * 32768.
+6636934 read(s) processed.
+Time spent on:
+ importing reads: 3s,
+ chopping reads to kmers: 0s,
+ searching kmers: 4s,
+ aligning reads to edges: 0s,
+ searching (K+1)mers: 0s,
+ adding pre-arcs: 0s,
+ recording read paths: 1s.
+6563889 marker(s) output.
+Reads alignment done, 310906 read(s) deleted, 377859 pre-arc(s) added.
+LIB(s) information:
+ [LIB] 0, avg_ins 367, reverse 0.
+Time spent on aligning reads: 9s.
+
+151375 vertex(es) output.
+Overall time spent on constructing pre-graph: 0m.
+
+       35.48 real       181.35 user       116.22 sys
+          7710474240  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+             1911031  page reclaims
+                  22  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+               75289  voluntary context switches
+             5784533  involuntary context switches
+       1073028442634  instructions retired
+        999457338679  cycles elapsed
+          7570200672  peak memory footprint

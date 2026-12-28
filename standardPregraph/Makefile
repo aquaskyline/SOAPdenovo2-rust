@@ -5,14 +5,17 @@
 #
 ###################################
 
-CC=             gcc
+CC=             clang
+OPT_FLAGS ?=     -O3 -fomit-frame-pointer -DNDEBUG
+ARCH_FLAGS ?=
 GCCVERSIONMAJOR := $(shell expr `$(CC) -dumpversion | cut -f1 -d.` \>= 4)
 GCCVERSIONMINOR := $(shell expr `$(CC) -dumpversion | cut -f2 -d.` \>= 4)
 ifdef debug
 CFLAGS=         -O0 -g -fomit-frame-pointer -DDEBUG#-msse4.2
 else
-CFLAGS=         -O3 -fomit-frame-pointer -w #-msse4.2
+CFLAGS=         $(OPT_FLAGS) -w #-msse4.2
 endif
+CFLAGS += $(ARCH_FLAGS)
 DFLAGS=         
 OBJS=		arc.o attachPEinfo.o bubble.o check.o compactEdge.o \
 		concatenateEdge.o connect.o contig.o cutTipPreGraph.o cutTip_graph.o \
@@ -27,7 +30,7 @@ OBJS=		arc.o attachPEinfo.o bubble.o check.o compactEdge.o \
 PROG=       SOAPdenovo-63mer
 INCLUDES=   -Iinc
 SUBDIRS=    .
-LIBPATH=    -L./inc -L/lib64 -L/usr/lib64
+LIBPATH=
 LIBS=       -pthread -lz -lm 
 EXTRA_FLAGS=
 
@@ -49,6 +52,10 @@ EXTRA_FLAGS += -Wl,--hash-style=both
 LIBS += -lbam -lrt 
 endif
 
+ifeq ($(shell uname),Darwin)
+OBJS += legacy_bam_compat.o
+endif
+
 ifneq (,$(findstring $(shell uname -m), x86_64))
 CFLAGS += -m64
 endif
@@ -65,7 +72,7 @@ endif
 
 .c.o:
 		@printf "Compiling $<...                                     \r"
-		@$(CC) -c $(CFLAGS) $(DFLAGS) $(INCLUDES) $< || echo "Error in command: $(CC) -c $(CFLAGS) $(DFLAGS) $(INCLUDES) $<"
+		@$(CC) -c $(CFLAGS) $(DFLAGS) $(INCLUDES) $<
 
 all:		$(OBJS)
 		@printf "$(PROG) objects generated.                          \n"

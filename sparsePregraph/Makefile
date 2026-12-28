@@ -1,9 +1,12 @@
-CC=            g++
+CC=            clang++
+OPT_FLAGS ?=    -O3 -fomit-frame-pointer -DNDEBUG
+ARCH_FLAGS ?=
 ifdef debug
 CFLAGS=         -O0 -g -fomit-frame-pointer -DDEBUG
 else
-CFLAGS=         -O3 -fomit-frame-pointer -w
+CFLAGS=         $(OPT_FLAGS) -w
 endif
+CFLAGS += $(ARCH_FLAGS)
 
 DFLAGS=         
 OBJS=		build_graph.o build_edge.o multi_threads.o \
@@ -12,7 +15,7 @@ OBJS=		build_graph.o build_edge.o multi_threads.o \
 PROG=           
 INCLUDES=	-I./inc
 SUBDIRS=    . 
-LIBPATH=	-L./inc -L/usr/lib64
+LIBPATH=
 LIBS=       -pthread -lz
 EXTRA_FLAGS=
 VERSION =    1.0.3
@@ -53,7 +56,7 @@ endif
 
 .cpp.o:
 		@printf "Compiling $<...                               \r"
-		@$(CC) -c $(CFLAGS) $(DFLAGS) $(INCLUDES) $< || echo "Error in command: $(CC) -c $(CFLAGS) $(DFLAGS) $(INCLUDES) $<"
+		@$(CC) -c $(CFLAGS) $(DFLAGS) $(INCLUDES) $<
 
 all:		$(OBJS) 
 		@printf "$(PROG) objects generated.                    \n"

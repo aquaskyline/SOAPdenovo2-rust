@@ -1,16 +1,20 @@
 MAKEFLAGS += --no-print-directory
-CC = g++
+.NOTPARALLEL:
+CXX = clang++
+OPT_FLAGS ?= -O3 -fomit-frame-pointer -DNDEBUG
+ARCH_FLAGS ?=
 ifdef debug
 CFLAGS=         -O0 -g -fomit-frame-pointer -DDEBUG
 else
-CFLAGS=         -O3 -fomit-frame-pointer
+CFLAGS=         $(OPT_FLAGS)
 endif
+CFLAGS += $(ARCH_FLAGS)
 
 SUBDIRS = sparsePregraph standardPregraph fusion
 PROG=       SOAPdenovo-63mer SOAPdenovo-127mer SOAPdenovo-fusion
 INCLUDES=   -I./sparsePregraph/inc -I./standardPregraph/inc
 
-LIBPATH=    -L./sparsePregraph/inc -L./standardPregraph/inc -L/lib64 -L/usr/lib64
+LIBPATH=
 LIBS=       -pthread -lz -lm
 EXTRA_FLAGS= 
 
@@ -22,6 +26,10 @@ endif
 ifneq (,$(findstring Linux,$(shell uname)))
 EXTRA_FLAGS += -Wl,--hash-style=both
 LIBS += -lbam -lrt
+endif
+
+ifeq ($(shell uname),Darwin)
+LIBS += $(shell pkg-config --libs htslib)
 endif
 
 ifneq (,$(findstring $(shell uname -m), x86_64))
@@ -40,30 +48,31 @@ endif
 all: SOAPdenovo-63mer SOAPdenovo-127mer SOAPdenovo-fusion 
 
 SOAPdenovo-fusion:
-	@cd fusion;make;cp SOAPdenovo-fusion ../;cd ..;
+	@$(MAKE) -C fusion
+	@cp fusion/SOAPdenovo-fusion .
 
 ifdef debug
 SOAPdenovo-63mer:
-	@cd sparsePregraph;make 63mer=1 debug=1 clean all;cd ..;
-	@cd standardPregraph;make 63mer=1 debug=1 clean all;cd ..;
-	@$(CC) sparsePregraph/*.o standardPregraph/*.o $(LIBPATH) $(LIBS) $(EXTRA_FLAGS) -o SOAPdenovo-63mer
+	@$(MAKE) -C sparsePregraph 63mer=1 debug=1 clean all
+	@$(MAKE) -C standardPregraph 63mer=1 debug=1 clean all
+	@$(CXX) $(CFLAGS) sparsePregraph/*.o standardPregraph/*.o $(LIBPATH) $(LIBS) $(EXTRA_FLAGS) -o SOAPdenovo-63mer
 SOAPdenovo-127mer:
-	@cd sparsePregraph;make 127mer=1 debug=1 clean all;cd ..;
-	@cd standardPregraph;make 127mer=1 debug=1 clean all;cd ..;
-	@$(CC) sparsePregraph/*.o standardPregraph/*.o $(LIBPATH) $(LIBS) $(EXTRA_FLAGS) -o SOAPdenovo-127mer
+	@$(MAKE) -C sparsePregraph 127mer=1 debug=1 clean all
+	@$(MAKE) -C standardPregraph 127mer=1 debug=1 clean all
+	@$(CXX) $(CFLAGS) sparsePregraph/*.o standardPregraph/*.o $(LIBPATH) $(LIBS) $(EXTRA_FLAGS) -o SOAPdenovo-127mer
 else
 SOAPdenovo-63mer:
-	@cd sparsePregraph;make 63mer=1 clean all;cd ..;
-	@cd standardPregraph;make 63mer=1 clean all;cd ..;
-	@$(CC) sparsePregraph/*.o standardPregraph/*.o $(LIBPATH) $(LIBS) $(EXTRA_FLAGS) -o SOAPdenovo-63mer
+	@$(MAKE) -C sparsePregraph 63mer=1 clean all
+	@$(MAKE) -C standardPregraph 63mer=1 clean all
+	@$(CXX) $(CFLAGS) sparsePregraph/*.o standardPregraph/*.o $(LIBPATH) $(LIBS) $(EXTRA_FLAGS) -o SOAPdenovo-63mer
 SOAPdenovo-127mer:
-	@cd sparsePregraph;make 127mer=1 clean all;cd ..;
-	@cd standardPregraph;make 127mer=1 clean all;cd ..;
-	@$(CC) sparsePregraph/*.o standardPregraph/*.o $(LIBPATH) $(LIBS) $(EXTRA_FLAGS) -o SOAPdenovo-127mer
+	@$(MAKE) -C sparsePregraph 127mer=1 clean all
+	@$(MAKE) -C standardPregraph 127mer=1 clean all
+	@$(CXX) $(CFLAGS) sparsePregraph/*.o standardPregraph/*.o $(LIBPATH) $(LIBS) $(EXTRA_FLAGS) -o SOAPdenovo-127mer
 endif
 
 clean:
-	@cd sparsePregraph;make clean;cd ..;
-	@cd standardPregraph;make clean;cd ..;
-	@cd fusion;make clean;cd ..;
+	@$(MAKE) -C sparsePregraph clean
+	@$(MAKE) -C standardPregraph clean
+	@$(MAKE) -C fusion clean
 	@rm -f SOAPdenovo-63mer SOAPdenovo-127mer SOAPdenovo-fusion

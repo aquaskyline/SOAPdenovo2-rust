@@ -465,7 +465,7 @@ void read1seqbam ( char *src_seq, char *src_name, int *len_seq, samfile_t *in, i
     {
       if ( !__g_skip_aln ( in->header, b ) )
         {
-          line1 = bam_format1_core ( in->header, b, in->type >> 2 & 3 );
+          line1 = bam_format1_core_legacy ( in, b );
         }
 
       seq1 = strtok ( line1, "\t" );

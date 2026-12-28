@@ -1,0 +1,165 @@
+
+Version 2.04: released on July 13th, 2012
+Compile Dec 28 2026	14:08:56
+
+********************
+Scaff
+********************
+
+Parameters: scaff -g benchmarks/work/yeast/run1/graph -F -p 24 -L 65 -G 50 -c 0.1 -C 2 -B 0.6 -N 12157105 
+
+Files for scaffold construction are OK.
+
+There are 1 grad(s), 6636934 read(s), max read len 150.
+Kmer size: 63
+There are 15065 edge(s) in edge file.
+Mask contigs with coverage lower than 3.7 or higher than 74.0, and strict length 0.
+Average contig coverage is 37, 2250 contig(s) masked.
+Mask contigs shorter than 65, 7152 contig(s) masked.
+18610 arc(s) loaded, average weight is 32.
+7533 contig(s) loaded.
+Done loading updated edges.
+Time spent on loading updated edges: 0s.
+
+*****************************************************
+Start to load paired-end reads information.
+
+For insert size: 367
+ Total PE links                      3002189
+ Normal PE links on same contig      2539438
+ Incorrect oriented PE links         12
+ PE links of too small insert size   88943
+ PE links of too large insert size   0
+ Correct PE links                    373681
+ Accumulated connections             42422
+Use contigs longer than 367 to estimate insert size: 
+ PE links               2514834
+ Average insert size    387
+ SD                     136
+21211 new connections.
+
+All paired-end reads information loaded.
+Time spent on loading paired-end reads information: 1s.
+
+*****************************************************
+Start to construct scaffolds.
+
+***************************
+For insert size: 367
+ Total PE links                21211
+ PE links to masked contigs    14679
+ On same scaffold PE links     0
+Cutoff of PE links to make a reliable connection: 3
+ Active connections    13064
+ Weak connections      3262
+ Weak ratio            25.0%
+19 circles removed.
+Start to remove transitive connection.
+Total contigs                         15065
+Masked contigs                        9478
+Remained contigs                      5587
+None-outgoing-connection contigs      577 (10.327546%)
+Single-outgoing-connection contigs    3736
+Multi-outgoing-connection contigs     533
+Cycle 1
+ Two-outgoing-connection contigs     741
+ Potential transitive connections    3
+ Transitive connections              3
+ Transitive ratio                    0.4%
+Cycle 2
+ Two-outgoing-connection contigs     736
+ Potential transitive connections    0
+ Transitive connections              0
+ Transitive ratio                    0.0%
+Start to linearize sub-graph.
+ Picked sub-graphs          643
+ Connection-conflict        0
+ Significant overlapping    473
+ Eligible                   0
+ Bubble structures          1
+Mask repeats:
+ Puzzles           388
+ Masked contigs    338
+Start to remove transitive connection.
+Total contigs                         15065
+Masked contigs                        10156
+Remained contigs                      4909
+None-outgoing-connection contigs      880 (17.926258%)
+Single-outgoing-connection contigs    3991
+Multi-outgoing-connection contigs     5
+Cycle 1
+ Two-outgoing-connection contigs     33
+ Potential transitive connections    0
+ Transitive connections              0
+ Transitive ratio                    0.0%
+Start to linearize sub-graph.
+ Picked sub-graphs          25
+ Connection-conflict        0
+ Significant overlapping    14
+ Eligible                   0
+ Bubble structures          0
+Non-strict linearization.
+Start to linearize sub-graph.
+ Picked sub-graphs          14
+ Connection-conflict        0
+ Significant overlapping    14
+ Eligible                   0
+ Bubble structures          0
+Start to mask puzzles.
+ Masked contigs      9
+ Remained puzzles    0
+Freezing done.
+
+Recover contigs.
+ Total recovered contigs    27
+ Single-route cases         27
+ Multi-route cases          0
+
+All links loaded.
+Time spent on constructing scaffolds: 0s.
+
+The final rank
+
+*******************************
+ Scaffold number                  196
+ In-scaffold contig number        5998
+ Total scaffold length            11414804
+ Average scaffold length          58238
+ Filled gap number                287
+ Longest scaffold                 528729
+ Scaffold and singleton number    3975
+ Scaffold and singleton length    11832707
+ Average length                   2976
+ N50                              149946
+ N90                              32773
+ Weak points                      0
+
+*******************************
+
+Start to load reads for gap filling. 50 length discrepancy is allowed.
+...
+Loaded 1033381 reads from benchmarks/work/yeast/run1/graph.readInGap.
+24 thread(s) initialized.
+
+Done with 196 scaffolds, 1345 gaps finished, 1737 gaps overall.
+Threads processed 196 scaffolds.
+
+Overall time spent on constructing scaffolds: 0m.
+        5.76 real         7.70 user        53.34 sys
+           157581312  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               10665  page reclaims
+                   7  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   2  voluntary context switches
+             2565479  involuntary context switches
+        155249868689  instructions retired
+        212420554261  cycles elapsed
+           137871960  peak memory footprint

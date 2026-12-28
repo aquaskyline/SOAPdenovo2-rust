@@ -1,0 +1,87 @@
+
+Version 2.04: released on July 13th, 2012
+Compile Dec 28 2026	14:08:56
+
+********************
+Contig
+********************
+
+Parameters: contig -g benchmarks/work/ecoli/run2/graph -R -M 1 -D 1 -s benchmarks/config/ecoli.config -p 24 
+
+There are 14341 kmer(s) in vertex file.
+There are 29810 edge(s) in edge file.
+Kmers sorted.
+29810 edge(s) input.
+27128 pre-arcs loaded.
+105598 markers overall.
+105598 markers loaded.
+7371 none-palindrome edge(s) swapped, 0 palindrome edge(s) processed.
+29810 edge(s) sorted.
+Arcs sorted.
+52 repeat(s) are solvable, 104 more edge(s).
+208 dead arc(s) removed.
+Time spent on solving repeat: 0s.
+Start to pinch bubbles, cutoff 0.100000, MAX NODE NUM 3, MAX DIFF NUM 2.
+5829 start points, 9188 dheap nodes.
+443 pair(s) found, 304 pair of path(s) compared, 295 pair(s) merged.
+Sequence comparison failed:
+ Path crossing deleted edge                         0
+ Length difference of two paths greater than two    0
+ Mismatch score greater than cutoff (2)             7
+ Mismatch score ratio greater than cutoff (0.1)     0
+ Path length shorter than (Kmer-1)                  2
+DFibHeap: 35 node(s) allocated.
+1394 edge(s) concatenated in cycle 1.
+27 edge(s) concatenated in cycle 2.
+0 edge(s) concatenated in cycle 3.
+Time spent on pinching bubbles: 0s.
+Start to destroy weak inner edges.
+248 weak inner edge(s) destroyed in cycle 1.
+2 weak inner edge(s) destroyed in cycle 2.
+0 weak inner edge(s) destroyed in cycle 3.
+498 dead arc(s) removed.
+96 inner edge(s) with coverage lower than or equal to 1 destroyed.
+202 dead arc(s) removed.
+485 edge(s) concatenated in cycle 1.
+2 edge(s) concatenated in cycle 2.
+0 edge(s) concatenated in cycle 3.
+Before compacting, 29914 edge(s) existed.
+After compacting, 24802 edge(s) left.
+
+Strict: 0, cutoff length: 126.
+7314 tips cut in cycle 1.
+882 tips cut in cycle 2.
+30 tips cut in cycle 3.
+0 tips cut in cycle 4.
+3369 dead arc(s) removed.
+2951 edge(s) concatenated in cycle 1.
+325 edge(s) concatenated in cycle 2.
+5 edge(s) concatenated in cycle 3.
+0 edge(s) concatenated in cycle 4.
+Before compacting, 24802 edge(s) existed.
+After compacting, 1788 edge(s) left.
+
+There are 753 contig(s) longer than 100, sum up 4601678 bp, with average length 6111.
+The longest length is 69846 bp, contig N50 is 18583 bp,contig N90 is 4445 bp.
+894 contig(s) longer than 64 output.
+
+Time spent on constructing contig: 0m.
+
+        0.29 real         0.28 user         0.00 sys
+            18432000  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                1395  page reclaims
+                   2  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   0  voluntary context switches
+                  10  involuntary context switches
+          4204587526  instructions retired
+          1091114097  cycles elapsed
+            14107080  peak memory footprint
