@@ -326,7 +326,7 @@ pub unsafe extern "C" fn detectBestCRC32C() -> CRC32CFunctionPtr {
 }
 #[inline(always)]
 pub unsafe fn crc32c_hardware_kmer(kmer: Kmer) -> ubyte8 {
-    #[cfg(target_arch = "aarch64")]
+    #[cfg(all(target_arch = "aarch64", target_feature = "crc", target_endian = "little"))]
     {
         let mut crc = 0u32;
         core::arch::asm!(
@@ -341,14 +341,10 @@ pub unsafe fn crc32c_hardware_kmer(kmer: Kmer) -> ubyte8 {
         );
         return ((crc ^ 0xffffffff) as ::core::ffi::c_int) as ubyte8;
     }
-    #[cfg(not(target_arch = "aarch64"))]
+    #[cfg(not(all(target_arch = "aarch64", target_feature = "crc", target_endian = "little"))]
     {
         let mut value = kmer;
-        return crc32.expect("non-null function pointer")(
-            0 as uint32_t,
-            &raw mut value as *mut ::core::ffi::c_char,
-            ::core::mem::size_of::<Kmer>() as size_t,
-        ) as ubyte8;
+        return crc32cTable(0, &raw mut value as *mut ::core::ffi::c_char, ::core::mem::size_of::<Kmer>() as size_t) as ubyte8;
     }
 }
 #[no_mangle]

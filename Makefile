@@ -54,10 +54,12 @@ rust:
 	cp rust/standard63/target/release/main SOAPdenovo-rust-63mer
 	cp rust/standard127/target/release/main SOAPdenovo-rust-127mer
 	cp rust/fusion/target/release/main SOAPdenovo-rust-fusion
+	python3 benchmarks/scripts/rust_build_manifest.py
 
 rust-test:
 	cargo test --release --manifest-path rust/sparse/Cargo.toml
 	cargo test --release --manifest-path rust/sparse/Cargo.toml --features mer127
+	RUSTC_BOOTSTRAP=1 cargo test --release --manifest-path rust/standard63/Cargo.toml --bin hash_probe
 
 rust-clean:
 	cargo clean --manifest-path rust/standard63/Cargo.toml

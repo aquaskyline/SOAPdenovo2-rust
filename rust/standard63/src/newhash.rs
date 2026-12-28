@@ -15,10 +15,8 @@ extern "C" {
     fn realloc(__ptr: *mut ::core::ffi::c_void, __size: size_t) -> *mut ::core::ffi::c_void;
     fn abort() -> !;
     fn KmerEqual(kmer1: Kmer, kmer2: Kmer) -> boolean;
-    fn Kmer2int128(seq: Kmer) -> __uint128_t;
     static mut initKmerSetSize: ::core::ffi::c_int;
 }
-pub type __uint128_t = u128;
 pub type __int64_t = i64;
 pub type __darwin_size_t = usize;
 pub type __darwin_off_t = __int64_t;
@@ -402,7 +400,6 @@ unsafe extern "C" fn encap_kmerset(mut set: *mut KmerSet, mut num: ubyte8) {
     f = (*set).flags;
     (*set).flags = flags;
     flags = f;
-    let mut temp: __uint128_t = 0;
     i = 0 as ubyte8;
     while i < size {
         if !(*flags.offset((i >> 4 as ::core::ffi::c_int) as isize)
@@ -467,7 +464,6 @@ pub unsafe extern "C" fn put_kmerset(
     if (*set).count.wrapping_add(1 as ubyte8) > (*set).max {
         encap_kmerset(set, 1 as ubyte8);
     }
-    let mut temp: __uint128_t = 0;
     hc = modulo(seq, (*set).size);
     loop {
         if *(*set)

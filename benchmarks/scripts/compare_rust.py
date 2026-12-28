@@ -52,13 +52,41 @@ def digest(path):
     return hashlib.sha256(normalized(path)).hexdigest()
 
 
+def verify_build_provenance():
+    dirty = subprocess.check_output(["git", "status", "--porcelain"], cwd=ROOT, text=True).strip()
+    if dirty:
+        raise RuntimeError(f"comparison requires a clean source tree:\n{dirty}")
+    revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+    native_path = ROOT / "benchmarks/results/build/manifest.txt"
+    rust_path = ROOT / "benchmarks/results/build/rust-manifest.txt"
+    native = dict(line.split("=", 1) for line in native_path.read_text().splitlines() if "=" in line)
+    rust = dict(line.split("=", 1) for line in rust_path.read_text().splitlines() if "=" in line)
+    if native.get("git_commit") != revision or rust.get("source_revision") != revision:
+        raise RuntimeError("native or Rust binary was built from a different source revision")
+    if rust.get("source_dirty") != "false":
+        raise RuntimeError("Rust binary was built from a dirty source tree")
+    expected = {
+        "SOAPdenovo-63mer": native.get("binary_63mer_sha256"),
+        "rust/standard63/target/release/main": rust.get("binary_63mer_sha256"),
+    }
+    native_hashes = {line.split("  ", 1)[1]: line.split("  ", 1)[0] for line in native_path.read_text().splitlines() if "  " in line and not line.startswith("source_manifest_sha256")}
+    expected["SOAPdenovo-63mer"] = native_hashes.get("SOAPdenovo-63mer")
+    for binary, digest in expected.items():
+        if not digest or hashlib.sha256((ROOT / binary).read_bytes()).hexdigest() != digest:
+            raise RuntimeError(f"binary hash does not match its build manifest: {binary}")
+    return {
+        "native_manifest_sha256": hashlib.sha256(native_path.read_bytes()).hexdigest(),
+        "rust_manifest_sha256": hashlib.sha256(rust_path.read_bytes()).hexdigest(),
+    }
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--datasets", nargs="+", choices=SIZES, default=list(SIZES))
     parser.add_argument("--replicates", type=int, default=2)
     parser.add_argument("--threads", type=int, default=24)
     args = parser.parse_args()
-    report = {"threads": args.threads, "datasets": {}, "status": "PASS", "parity_status": "PASS", "performance_status": "PASS", "provenance": {}}
+    report = {"threads": args.threads, "datasets": {}, "status": "PASS", "parity_status": "PASS", "performance_status": "PASS", "provenance": {}, "build_manifests": verify_build_provenance()}
     for dataset in args.datasets:
         report["datasets"][dataset] = {"implementations": {}, "native_vs_rust": {}, "replicates": {}}
         artifacts = None
