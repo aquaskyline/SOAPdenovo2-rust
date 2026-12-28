@@ -217,6 +217,13 @@
           "sha256": "fc79d9c2bfd1191f7fc8cd6187e53557f7cfefb4ef1e24c4735d1907fb14df3a"
         }
       },
+      "performance": {
+        "native_run1": 26.349999999999998,
+        "required_maximum": 25.49,
+        "rust_not_slower": false,
+        "rust_run1": 26.46,
+        "within_absolute_limit": false
+      },
       "replicates": {
         "native": {
           "graph.Arc": true,
@@ -487,6 +494,13 @@
           "sha256": "d6e6bf9e7d9d46c03f0bc451379212f69575dd6db50bb99a2d75235055da5f98"
         }
       },
+      "performance": {
+        "native_run1": 52.4,
+        "required_maximum": 57.55,
+        "rust_not_slower": false,
+        "rust_run1": 57.900000000000006,
+        "within_absolute_limit": false
+      },
       "replicates": {
         "native": {
           "graph.Arc": true,
@@ -541,6 +555,50 @@
       }
     }
   },
-  "status": "PASS",
+  "parity_status": "PASS",
+  "performance_status": "FAIL",
+  "provenance": {
+    "native:ecoli": {
+      "SOAPdenovo-63mer": "f7815ab5991cd03945cf1e322e29b4f824cc8fd9f6b8375939a270a24a41c1f3",
+      "benchmarks/config/ecoli.config": "c1fd37b6d4d89480b1cd5f8327be7baa9508ca33438705374b90ece7dec6e4d2",
+      "benchmarks/data/ecoli/GCF_000005845.2_ASM584v2_genomic.fna.gz": "a96d3cfa58c88d477013c768f90a11d2386d42a70d566abfb6d9013dcbd24255",
+      "benchmarks/data/ecoli/SRR447649_1.fastq.gz": "73ab487118addc5bc597de883b1b3cfee6e75c31ae51964611361b8fbd89aac4",
+      "benchmarks/data/ecoli/SRR447649_2.fastq.gz": "7b8bd1cf2717fa0ec7d2f9494f7a85e3f4f7d39a125a5c6b4a21c00169e81fe9",
+      "binary_sha256": "f7815ab5991cd03945cf1e322e29b4f824cc8fd9f6b8375939a270a24a41c1f3",
+      "build_flags": "-O3 -fomit-frame-pointer -DNDEBUG -mcpu=apple-m3",
+      "source_revision": "2ddb4392ba46cf80cfb9217fa13217e58bc8ff7e"
+    },
+    "native:yeast": {
+      "SOAPdenovo-63mer": "f7815ab5991cd03945cf1e322e29b4f824cc8fd9f6b8375939a270a24a41c1f3",
+      "benchmarks/config/yeast.config": "86d2b686aafc87f76f575987e31e859da0d09616b57afd0b8e9fb0479c393a00",
+      "benchmarks/data/yeast/ERR1938683_1.fastq.gz": "9b4573e2e5830a3ba1052db8148ccf965b7b950e9df5d78a2aad20efdcda5f8c",
+      "benchmarks/data/yeast/ERR1938683_2.fastq.gz": "6030b6b51a3872668272b4cbcefeb4ae9e6d38438a1e909c4848d451b429ca8b",
+      "benchmarks/data/yeast/GCF_000146045.2_R64_genomic.fna.gz": "1ec41f951b35f2752d5065edeafe6972455609d4383fb36dae12519a60b27a73",
+      "binary_sha256": "f7815ab5991cd03945cf1e322e29b4f824cc8fd9f6b8375939a270a24a41c1f3",
+      "build_flags": "-O3 -fomit-frame-pointer -DNDEBUG -mcpu=apple-m3",
+      "source_revision": "2ddb4392ba46cf80cfb9217fa13217e58bc8ff7e"
+    },
+    "rust:ecoli": {
+      "SOAPdenovo-63mer": "f7815ab5991cd03945cf1e322e29b4f824cc8fd9f6b8375939a270a24a41c1f3",
+      "benchmarks/config/ecoli.config": "c1fd37b6d4d89480b1cd5f8327be7baa9508ca33438705374b90ece7dec6e4d2",
+      "benchmarks/data/ecoli/GCF_000005845.2_ASM584v2_genomic.fna.gz": "a96d3cfa58c88d477013c768f90a11d2386d42a70d566abfb6d9013dcbd24255",
+      "benchmarks/data/ecoli/SRR447649_1.fastq.gz": "73ab487118addc5bc597de883b1b3cfee6e75c31ae51964611361b8fbd89aac4",
+      "benchmarks/data/ecoli/SRR447649_2.fastq.gz": "7b8bd1cf2717fa0ec7d2f9494f7a85e3f4f7d39a125a5c6b4a21c00169e81fe9",
+      "binary_sha256": "18531cbed19537b5bbf8a3c06c1d6241c1461a5f9c377ac34cddfc73f6e8852b",
+      "build_flags": "target-cpu=native; full LTO for standard63; thin LTO for standard127/fusion; RUSTC_BOOTSTRAP=1",
+      "source_revision": "2ddb4392ba46cf80cfb9217fa13217e58bc8ff7e"
+    },
+    "rust:yeast": {
+      "SOAPdenovo-63mer": "f7815ab5991cd03945cf1e322e29b4f824cc8fd9f6b8375939a270a24a41c1f3",
+      "benchmarks/config/yeast.config": "86d2b686aafc87f76f575987e31e859da0d09616b57afd0b8e9fb0479c393a00",
+      "benchmarks/data/yeast/ERR1938683_1.fastq.gz": "9b4573e2e5830a3ba1052db8148ccf965b7b950e9df5d78a2aad20efdcda5f8c",
+      "benchmarks/data/yeast/ERR1938683_2.fastq.gz": "6030b6b51a3872668272b4cbcefeb4ae9e6d38438a1e909c4848d451b429ca8b",
+      "benchmarks/data/yeast/GCF_000146045.2_R64_genomic.fna.gz": "1ec41f951b35f2752d5065edeafe6972455609d4383fb36dae12519a60b27a73",
+      "binary_sha256": "18531cbed19537b5bbf8a3c06c1d6241c1461a5f9c377ac34cddfc73f6e8852b",
+      "build_flags": "target-cpu=native; full LTO for standard63; thin LTO for standard127/fusion; RUSTC_BOOTSTRAP=1",
+      "source_revision": "2ddb4392ba46cf80cfb9217fa13217e58bc8ff7e"
+    }
+  },
+  "status": "FAIL",
   "threads": 24
 }

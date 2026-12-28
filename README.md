@@ -54,7 +54,7 @@ To run two sequential native/Rust replicates for the pinned *E. coli* and yeast 
 python3 benchmarks/scripts/compare_rust.py
 ```
 
-The report is written to `benchmarks/results/rust_comparison.json`. It compares every graph artifact and normalizes only the run-specific graph paths in `graph.scafStatistics`.
+The report is written to `benchmarks/results/rust_comparison.json`. It compares every graph artifact and normalizes only the run-specific graph paths in `graph.scafStatistics`. Parity and performance are reported separately: overall `PASS` requires identical artifacts, identical replicates, Rust run 1 to be no slower than native, and the absolute time limits in the design document. Current evidence passes parity but does not satisfy the no-slower requirement for yeast.
 
 ## How to use it
 
