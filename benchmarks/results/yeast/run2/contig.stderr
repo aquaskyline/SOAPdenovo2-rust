@@ -1,6 +1,6 @@
 
 Version 2.04: released on July 13th, 2012
-Compile Dec 28 2026	19:29:39
+Compile Dec 28 2026	23:00:05
 
 ********************
 Contig
@@ -20,7 +20,7 @@ Kmers sorted.
 Arcs sorted.
 601 repeat(s) are solvable, 1202 more edge(s).
 2404 dead arc(s) removed.
-Time spent on solving repeat: 1s.
+Time spent on solving repeat: 0s.
 Start to pinch bubbles, cutoff 0.100000, MAX NODE NUM 3, MAX DIFF NUM 2.
 822 start points, 393282 dheap nodes.
 102816 pair(s) found, 43655 pair of path(s) compared, 38025 pair(s) merged.
@@ -35,7 +35,7 @@ DFibHeap: 21208 node(s) allocated.
 8419 edge(s) concatenated in cycle 2.
 355 edge(s) concatenated in cycle 3.
 0 edge(s) concatenated in cycle 4.
-Time spent on pinching bubbles: 0s.
+Time spent on pinching bubbles: 1s.
 Start to destroy weak inner edges.
 19466 weak inner edge(s) destroyed in cycle 1.
 187 weak inner edge(s) destroyed in cycle 2.
@@ -74,12 +74,12 @@ The longest length is 63203 bp, contig N50 is 10025 bp,contig N90 is 329 bp.
 
 Time spent on constructing contig: 0m.
 
-        2.15 real         2.08 user         0.07 sys
-           192659456  maximum resident set size
+        2.08 real         2.00 user         0.07 sys
+           192675840  maximum resident set size
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
-               12034  page reclaims
+               12035  page reclaims
                    2  page faults
                    0  swaps
                    0  block input operations
@@ -88,7 +88,7 @@ Time spent on constructing contig: 0m.
                    0  messages received
                    0  signals received
                    0  voluntary context switches
-                  30  involuntary context switches
-         26481021054  instructions retired
-          8072691653  cycles elapsed
-           188432960  peak memory footprint
+                  24  involuntary context switches
+         26488786355  instructions retired
+          8138099352  cycles elapsed
+           188449344  peak memory footprint

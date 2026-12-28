@@ -1,6 +1,6 @@
 
 Version 2.04: released on July 13th, 2012
-Compile Dec 28 2026	19:29:39
+Compile Dec 28 2026	23:00:05
 
 ********************
 Pregraph
@@ -16,14 +16,14 @@ Import reads from file:
 Import reads from file:
  benchmarks/data/yeast/ERR1938683_2.fastq.gz
 Warning : aio_return zero, the size of input file must be N * 32768.
-Time spent on hashing reads: 8s, 6636934 read(s) processed.
+Time spent on hashing reads: 10s, 6636934 read(s) processed.
 LIB(s) information:
  [LIB] 0, avg_ins 367, reverse 0.
 44469003 node(s) allocated, 584050192 kmer(s) in reads, 584050192 kmer(s) processed.
 done hashing nodes
 43003510 linear node(s) marked.
 Time spent on marking linear nodes: 0s.
-Time spent on pre-graph construction: 8s.
+Time spent on pre-graph construction: 10s.
 
 Start to remove frequency-one-kmer tips shorter than 126.
 Total 685099 tip(s) removed.
@@ -40,7 +40,7 @@ Total 24152 tip(s) removed.
 Time spent on removing tips: 7s.
 
 459647 (229824) edge(s) and 17010 extra node(s) constructed.
-Time spent on constructing edges: 7s.
+Time spent on constructing edges: 8s.
 
 In file: /Users/Aqua/Temp/SOAPdenovo2/benchmarks/config/yeast.config, max seq len 150, max name len 256.
 24 thread(s) initialized.
@@ -51,13 +51,13 @@ Import reads from file:
 Warning : aio_return zero, the size of input file must be N * 32768.
 6636934 read(s) processed.
 Time spent on:
- importing reads: 1s,
+ importing reads: 4s,
  chopping reads to kmers: 1s,
- searching kmers: 2s,
- aligning reads to edges: 2s,
+ searching kmers: 1s,
+ aligning reads to edges: 1s,
  searching (K+1)mers: 0s,
  adding pre-arcs: 0s,
- recording read paths: 1s.
+ recording read paths: 0s.
 67558649 marker(s) output.
 Reads alignment done, 310906 read(s) deleted, 450121 pre-arc(s) added.
 LIB(s) information:
@@ -67,12 +67,12 @@ Time spent on aligning reads: 8s.
 151375 vertex(es) output.
 Overall time spent on constructing pre-graph: 0m.
 
-       30.97 real       168.76 user       156.93 sys
-          7707033600  maximum resident set size
+       33.42 real       170.14 user       143.77 sys
+          7707295744  maximum resident set size
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
-             3556328  page reclaims
+             2083008  page reclaims
                   22  page faults
                    0  swaps
                    0  block input operations
@@ -80,8 +80,8 @@ Overall time spent on constructing pre-graph: 0m.
                    0  messages sent
                    0  messages received
                    0  signals received
-               74116  voluntary context switches
-             5771292  involuntary context switches
-       1106405143229  instructions retired
-       1131046485058  cycles elapsed
-          7569381424  peak memory footprint
+               75659  voluntary context switches
+             6270579  involuntary context switches
+       1107068309962  instructions retired
+       1077982505630  cycles elapsed
+          7569725488  peak memory footprint

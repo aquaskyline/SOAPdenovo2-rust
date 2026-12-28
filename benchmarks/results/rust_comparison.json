@@ -1,4 +1,8 @@
 {
+  "build_manifests": {
+    "native_manifest_sha256": "e6a66f6746c04d0ad3124e9d7a176f76014e09f79a5aaca43247b1f363519cb7",
+    "rust_manifest_sha256": "c53fc2e0218ce7f5de0c47eff77adcc56d98bda7cb0970119b955d3659e34593"
+  },
   "datasets": {
     "ecoli": {
       "implementations": {
@@ -6,120 +10,120 @@
           {
             "stages": {
               "contig": {
-                "max_rss": 19988480,
-                "real": 0.3,
+                "max_rss": 18890752,
+                "real": 0.27,
                 "sys": 0.0,
-                "user": 0.29
+                "user": 0.26
               },
               "map": {
-                "max_rss": 4769415168,
-                "real": 6.04,
-                "sys": 68.3,
-                "user": 22.04
+                "max_rss": 4768923648,
+                "real": 5.95,
+                "sys": 68.33,
+                "user": 20.47
               },
               "pregraph": {
-                "max_rss": 6614892544,
-                "real": 16.56,
-                "sys": 113.13,
-                "user": 60.14
+                "max_rss": 6612647936,
+                "real": 16.54,
+                "sys": 119.18,
+                "user": 56.15
               },
               "scaff": {
-                "max_rss": 81690624,
-                "real": 2.45,
-                "sys": 0.52,
-                "user": 2.44
+                "max_rss": 82034688,
+                "real": 2.48,
+                "sys": 0.53,
+                "user": 2.48
               }
             },
-            "total_real": 25.349999999999998
+            "total_real": 25.24
           },
           {
             "stages": {
               "contig": {
-                "max_rss": 18939904,
-                "real": 0.29,
+                "max_rss": 18841600,
+                "real": 0.27,
                 "sys": 0.0,
-                "user": 0.28
+                "user": 0.26
               },
               "map": {
-                "max_rss": 4771397632,
-                "real": 6.12,
-                "sys": 68.98,
-                "user": 22.6
+                "max_rss": 4764155904,
+                "real": 6.16,
+                "sys": 71.74,
+                "user": 20.63
               },
               "pregraph": {
-                "max_rss": 6608977920,
-                "real": 16.44,
-                "sys": 118.2,
-                "user": 57.46
+                "max_rss": 6610354176,
+                "real": 16.56,
+                "sys": 119.84,
+                "user": 57.7
               },
               "scaff": {
-                "max_rss": 81788928,
-                "real": 2.5,
+                "max_rss": 81739776,
+                "real": 2.46,
                 "sys": 0.53,
-                "user": 2.5
+                "user": 2.47
               }
             },
-            "total_real": 25.35
+            "total_real": 25.45
           }
         ],
         "rust": [
           {
             "stages": {
               "contig": {
-                "max_rss": 20004864,
+                "max_rss": 20037632,
                 "real": 0.2,
-                "sys": 0.0,
-                "user": 0.19
+                "sys": 0.01,
+                "user": 0.18
               },
               "map": {
-                "max_rss": 4768661504,
-                "real": 6.57,
-                "sys": 71.49,
-                "user": 20.76
+                "max_rss": 4770004992,
+                "real": 6.35,
+                "sys": 71.32,
+                "user": 23.17
               },
               "pregraph": {
-                "max_rss": 6610485248,
-                "real": 16.25,
-                "sys": 131.26,
-                "user": 64.69
+                "max_rss": 6611599360,
+                "real": 16.49,
+                "sys": 133.3,
+                "user": 65.2
               },
               "scaff": {
-                "max_rss": 30851072,
-                "real": 1.68,
-                "sys": 0.22,
-                "user": 1.65
+                "max_rss": 29655040,
+                "real": 1.54,
+                "sys": 0.1,
+                "user": 1.53
               }
             },
-            "total_real": 24.7
+            "total_real": 24.58
           },
           {
             "stages": {
               "contig": {
-                "max_rss": 20037632,
-                "real": 0.21,
+                "max_rss": 21463040,
+                "real": 0.25,
                 "sys": 0.01,
-                "user": 0.2
+                "user": 0.22
               },
               "map": {
-                "max_rss": 4770742272,
-                "real": 6.19,
-                "sys": 64.92,
-                "user": 20.18
+                "max_rss": 4766547968,
+                "real": 7.45,
+                "sys": 39.96,
+                "user": 23.11
               },
               "pregraph": {
-                "max_rss": 6604144640,
-                "real": 17.92,
-                "sys": 75.76,
-                "user": 68.91
+                "max_rss": 6611763200,
+                "real": 15.56,
+                "sys": 87.38,
+                "user": 65.91
               },
               "scaff": {
-                "max_rss": 29523968,
-                "real": 1.54,
-                "sys": 0.11,
-                "user": 1.53
+                "max_rss": 29638656,
+                "real": 1.49,
+                "sys": 0.09,
+                "user": 1.47
               }
             },
-            "total_real": 25.860000000000003
+            "total_real": 24.75
           }
         ]
       },
@@ -218,10 +222,10 @@
         }
       },
       "performance": {
-        "native_run1": 25.349999999999998,
+        "native_run1": 25.24,
         "required_maximum": 25.49,
         "rust_not_slower": true,
-        "rust_run1": 24.7,
+        "rust_run1": 24.58,
         "within_absolute_limit": true
       },
       "replicates": {
@@ -283,120 +287,120 @@
           {
             "stages": {
               "contig": {
-                "max_rss": 193478656,
-                "real": 2.86,
-                "sys": 0.09,
-                "user": 2.75
+                "max_rss": 192659456,
+                "real": 2.1,
+                "sys": 0.07,
+                "user": 2.02
               },
               "map": {
-                "max_rss": 4561813504,
-                "real": 15.25,
-                "sys": 79.11,
-                "user": 75.13
+                "max_rss": 4575657984,
+                "real": 14.49,
+                "sys": 172.54,
+                "user": 57.55
               },
               "pregraph": {
-                "max_rss": 7707033600,
-                "real": 30.97,
-                "sys": 156.93,
-                "user": 168.76
+                "max_rss": 7707295744,
+                "real": 33.42,
+                "sys": 143.77,
+                "user": 170.14
               },
               "scaff": {
-                "max_rss": 175996928,
-                "real": 5.85,
-                "sys": 1.09,
-                "user": 5.84
+                "max_rss": 175947776,
+                "real": 5.69,
+                "sys": 0.99,
+                "user": 5.69
               }
             },
-            "total_real": 54.93
+            "total_real": 55.7
           },
           {
             "stages": {
               "contig": {
-                "max_rss": 192659456,
-                "real": 2.15,
+                "max_rss": 192675840,
+                "real": 2.08,
                 "sys": 0.07,
-                "user": 2.08
+                "user": 2.0
               },
               "map": {
-                "max_rss": 4577132544,
-                "real": 14.5,
-                "sys": 172.53,
-                "user": 57.75
+                "max_rss": 4578066432,
+                "real": 14.48,
+                "sys": 171.96,
+                "user": 57.73
               },
               "pregraph": {
-                "max_rss": 7708033024,
-                "real": 29.75,
-                "sys": 159.38,
-                "user": 162.49
+                "max_rss": 7709065216,
+                "real": 28.37,
+                "sys": 150.61,
+                "user": 150.94
               },
               "scaff": {
-                "max_rss": 175259648,
-                "real": 5.88,
-                "sys": 1.02,
-                "user": 5.87
+                "max_rss": 175833088,
+                "real": 5.86,
+                "sys": 1.01,
+                "user": 5.86
               }
             },
-            "total_real": 52.28
+            "total_real": 50.79
           }
         ],
         "rust": [
           {
             "stages": {
               "contig": {
-                "max_rss": 193855488,
-                "real": 1.95,
+                "max_rss": 193773568,
+                "real": 1.85,
                 "sys": 0.07,
-                "user": 1.87
+                "user": 1.76
               },
               "map": {
-                "max_rss": 4571906048,
-                "real": 15.86,
-                "sys": 196.31,
-                "user": 51.43
+                "max_rss": 4579000320,
+                "real": 15.67,
+                "sys": 193.78,
+                "user": 51.06
               },
               "pregraph": {
-                "max_rss": 7709835264,
-                "real": 28.63,
-                "sys": 162.07,
-                "user": 190.14
+                "max_rss": 7708901376,
+                "real": 30.61,
+                "sys": 196.32,
+                "user": 188.45
               },
               "scaff": {
-                "max_rss": 123322368,
-                "real": 5.35,
-                "sys": 0.35,
-                "user": 5.31
+                "max_rss": 124321792,
+                "real": 5.43,
+                "sys": 0.36,
+                "user": 5.39
               }
             },
-            "total_real": 51.79
+            "total_real": 53.56
           },
           {
             "stages": {
               "contig": {
-                "max_rss": 193789952,
-                "real": 1.87,
+                "max_rss": 193708032,
+                "real": 1.81,
                 "sys": 0.07,
-                "user": 1.78
+                "user": 1.73
               },
               "map": {
-                "max_rss": 4575494144,
-                "real": 15.56,
-                "sys": 191.3,
-                "user": 51.52
+                "max_rss": 4574953472,
+                "real": 15.76,
+                "sys": 195.71,
+                "user": 51.33
               },
               "pregraph": {
-                "max_rss": 7712604160,
-                "real": 31.68,
-                "sys": 213.42,
-                "user": 183.48
+                "max_rss": 7707181056,
+                "real": 30.35,
+                "sys": 195.15,
+                "user": 188.56
               },
               "scaff": {
-                "max_rss": 123338752,
-                "real": 5.44,
+                "max_rss": 123486208,
+                "real": 5.46,
                 "sys": 0.37,
                 "user": 5.4
               }
             },
-            "total_real": 54.55
+            "total_real": 53.38
           }
         ]
       },
@@ -495,10 +499,10 @@
         }
       },
       "performance": {
-        "native_run1": 54.93,
+        "native_run1": 55.7,
         "required_maximum": 57.55,
         "rust_not_slower": true,
-        "rust_run1": 51.79,
+        "rust_run1": 53.56,
         "within_absolute_limit": true
       },
       "replicates": {
@@ -559,52 +563,52 @@
   "performance_status": "PASS",
   "provenance": {
     "native:ecoli": {
-      "SOAPdenovo-63mer": "f7815ab5991cd03945cf1e322e29b4f824cc8fd9f6b8375939a270a24a41c1f3",
+      "SOAPdenovo-63mer": "f82681d2db7b2acd5eafa59b7b4dd0f27d42ff7677d0157f88002649ebb19a7c",
       "benchmarks/config/ecoli.config": "c1fd37b6d4d89480b1cd5f8327be7baa9508ca33438705374b90ece7dec6e4d2",
       "benchmarks/data/ecoli/GCF_000005845.2_ASM584v2_genomic.fna.gz": "a96d3cfa58c88d477013c768f90a11d2386d42a70d566abfb6d9013dcbd24255",
       "benchmarks/data/ecoli/SRR447649_1.fastq.gz": "73ab487118addc5bc597de883b1b3cfee6e75c31ae51964611361b8fbd89aac4",
       "benchmarks/data/ecoli/SRR447649_2.fastq.gz": "7b8bd1cf2717fa0ec7d2f9494f7a85e3f4f7d39a125a5c6b4a21c00169e81fe9",
-      "binary_sha256": "f7815ab5991cd03945cf1e322e29b4f824cc8fd9f6b8375939a270a24a41c1f3",
+      "binary_sha256": "f82681d2db7b2acd5eafa59b7b4dd0f27d42ff7677d0157f88002649ebb19a7c",
       "build_flags": "-O3 -fomit-frame-pointer -DNDEBUG -mcpu=apple-m3",
       "htslib_version": "1.25",
       "rust_toolchain": "rustc 1.100.1 (20ddd0171 2026-11-25) (Homebrew)",
-      "source_revision": "36f2923a31e3d7453573b4c5487c285031e846fb"
+      "source_revision": "30159cfff4495b635920e0f06a619b4bbcda2836"
     },
     "native:yeast": {
-      "SOAPdenovo-63mer": "f7815ab5991cd03945cf1e322e29b4f824cc8fd9f6b8375939a270a24a41c1f3",
+      "SOAPdenovo-63mer": "f82681d2db7b2acd5eafa59b7b4dd0f27d42ff7677d0157f88002649ebb19a7c",
       "benchmarks/config/yeast.config": "86d2b686aafc87f76f575987e31e859da0d09616b57afd0b8e9fb0479c393a00",
       "benchmarks/data/yeast/ERR1938683_1.fastq.gz": "9b4573e2e5830a3ba1052db8148ccf965b7b950e9df5d78a2aad20efdcda5f8c",
       "benchmarks/data/yeast/ERR1938683_2.fastq.gz": "6030b6b51a3872668272b4cbcefeb4ae9e6d38438a1e909c4848d451b429ca8b",
       "benchmarks/data/yeast/GCF_000146045.2_R64_genomic.fna.gz": "1ec41f951b35f2752d5065edeafe6972455609d4383fb36dae12519a60b27a73",
-      "binary_sha256": "f7815ab5991cd03945cf1e322e29b4f824cc8fd9f6b8375939a270a24a41c1f3",
+      "binary_sha256": "f82681d2db7b2acd5eafa59b7b4dd0f27d42ff7677d0157f88002649ebb19a7c",
       "build_flags": "-O3 -fomit-frame-pointer -DNDEBUG -mcpu=apple-m3",
       "htslib_version": "1.25",
       "rust_toolchain": "rustc 1.100.1 (20ddd0171 2026-11-25) (Homebrew)",
-      "source_revision": "36f2923a31e3d7453573b4c5487c285031e846fb"
+      "source_revision": "30159cfff4495b635920e0f06a619b4bbcda2836"
     },
     "rust:ecoli": {
-      "SOAPdenovo-63mer": "f7815ab5991cd03945cf1e322e29b4f824cc8fd9f6b8375939a270a24a41c1f3",
+      "SOAPdenovo-63mer": "f82681d2db7b2acd5eafa59b7b4dd0f27d42ff7677d0157f88002649ebb19a7c",
       "benchmarks/config/ecoli.config": "c1fd37b6d4d89480b1cd5f8327be7baa9508ca33438705374b90ece7dec6e4d2",
       "benchmarks/data/ecoli/GCF_000005845.2_ASM584v2_genomic.fna.gz": "a96d3cfa58c88d477013c768f90a11d2386d42a70d566abfb6d9013dcbd24255",
       "benchmarks/data/ecoli/SRR447649_1.fastq.gz": "73ab487118addc5bc597de883b1b3cfee6e75c31ae51964611361b8fbd89aac4",
       "benchmarks/data/ecoli/SRR447649_2.fastq.gz": "7b8bd1cf2717fa0ec7d2f9494f7a85e3f4f7d39a125a5c6b4a21c00169e81fe9",
-      "binary_sha256": "d4465ebd19d9afffba2243d08c91c6d45d8ec0e25c86a893b0531320f0000f3a",
+      "binary_sha256": "42dfba1c6d182f12ce1c9325c5a3e96df2fc58d73b33f469847c00671b43c594",
       "build_flags": "target-cpu=native; full LTO for standard63; thin LTO for standard127/fusion; ARM64 crc32x; RUSTC_BOOTSTRAP=1",
       "htslib_version": "1.25",
       "rust_toolchain": "rustc 1.100.1 (20ddd0171 2026-11-25) (Homebrew)",
-      "source_revision": "36f2923a31e3d7453573b4c5487c285031e846fb"
+      "source_revision": "30159cfff4495b635920e0f06a619b4bbcda2836"
     },
     "rust:yeast": {
-      "SOAPdenovo-63mer": "f7815ab5991cd03945cf1e322e29b4f824cc8fd9f6b8375939a270a24a41c1f3",
+      "SOAPdenovo-63mer": "f82681d2db7b2acd5eafa59b7b4dd0f27d42ff7677d0157f88002649ebb19a7c",
       "benchmarks/config/yeast.config": "86d2b686aafc87f76f575987e31e859da0d09616b57afd0b8e9fb0479c393a00",
       "benchmarks/data/yeast/ERR1938683_1.fastq.gz": "9b4573e2e5830a3ba1052db8148ccf965b7b950e9df5d78a2aad20efdcda5f8c",
       "benchmarks/data/yeast/ERR1938683_2.fastq.gz": "6030b6b51a3872668272b4cbcefeb4ae9e6d38438a1e909c4848d451b429ca8b",
       "benchmarks/data/yeast/GCF_000146045.2_R64_genomic.fna.gz": "1ec41f951b35f2752d5065edeafe6972455609d4383fb36dae12519a60b27a73",
-      "binary_sha256": "d4465ebd19d9afffba2243d08c91c6d45d8ec0e25c86a893b0531320f0000f3a",
+      "binary_sha256": "42dfba1c6d182f12ce1c9325c5a3e96df2fc58d73b33f469847c00671b43c594",
       "build_flags": "target-cpu=native; full LTO for standard63; thin LTO for standard127/fusion; ARM64 crc32x; RUSTC_BOOTSTRAP=1",
       "htslib_version": "1.25",
       "rust_toolchain": "rustc 1.100.1 (20ddd0171 2026-11-25) (Homebrew)",
-      "source_revision": "36f2923a31e3d7453573b4c5487c285031e846fb"
+      "source_revision": "30159cfff4495b635920e0f06a619b4bbcda2836"
     }
   },
   "status": "PASS",

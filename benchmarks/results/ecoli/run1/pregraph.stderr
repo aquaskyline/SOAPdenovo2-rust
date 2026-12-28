@@ -1,6 +1,6 @@
 
 Version 2.04: released on July 13th, 2012
-Compile Dec 28 2026	19:29:39
+Compile Dec 28 2026	23:00:05
 
 ********************
 Pregraph
@@ -62,17 +62,17 @@ Time spent on:
 Reads alignment done, 1048809 read(s) deleted, 19216 pre-arc(s) added.
 LIB(s) information:
  [LIB] 0, avg_ins 320, reverse 0.
-Time spent on aligning reads: 4s.
+Time spent on aligning reads: 3s.
 
 14341 vertex(es) output.
 Overall time spent on constructing pre-graph: 0m.
 
-       16.56 real        60.14 user       113.13 sys
-          6614892544  maximum resident set size
+       16.54 real        56.15 user       119.18 sys
+          6612647936  maximum resident set size
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
-             4788184  page reclaims
+             5251767  page reclaims
                   22  page faults
                    0  swaps
                    0  block input operations
@@ -80,8 +80,8 @@ Overall time spent on constructing pre-graph: 0m.
                    0  messages sent
                    0  messages received
                    0  signals received
-               23788  voluntary context switches
-             1366881  involuntary context switches
-        245673793404  instructions retired
-        595181930469  cycles elapsed
-          6322689328  peak memory footprint
+               26129  voluntary context switches
+             1577151  involuntary context switches
+        251231098223  instructions retired
+        618781387822  cycles elapsed
+          6322574568  peak memory footprint

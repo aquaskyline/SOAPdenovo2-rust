@@ -1,6 +1,6 @@
 
 Version 2.04: released on July 13th, 2012
-Compile Dec 28 2026	19:29:39
+Compile Dec 28 2026	23:00:05
 
 ********************
 Pregraph
@@ -16,14 +16,14 @@ Import reads from file:
 Import reads from file:
  benchmarks/data/yeast/ERR1938683_2.fastq.gz
 Warning : aio_return zero, the size of input file must be N * 32768.
-Time spent on hashing reads: 8s, 6636934 read(s) processed.
+Time spent on hashing reads: 7s, 6636934 read(s) processed.
 LIB(s) information:
  [LIB] 0, avg_ins 367, reverse 0.
 44469003 node(s) allocated, 584050192 kmer(s) in reads, 584050192 kmer(s) processed.
 done hashing nodes
 43003510 linear node(s) marked.
 Time spent on marking linear nodes: 0s.
-Time spent on pre-graph construction: 8s.
+Time spent on pre-graph construction: 7s.
 
 Start to remove frequency-one-kmer tips shorter than 126.
 Total 685099 tip(s) removed.
@@ -51,9 +51,9 @@ Import reads from file:
 Warning : aio_return zero, the size of input file must be N * 32768.
 6636934 read(s) processed.
 Time spent on:
- importing reads: 3s,
+ importing reads: 1s,
  chopping reads to kmers: 0s,
- searching kmers: 2s,
+ searching kmers: 4s,
  aligning reads to edges: 1s,
  searching (K+1)mers: 0s,
  adding pre-arcs: 0s,
@@ -67,12 +67,12 @@ Time spent on aligning reads: 7s.
 151375 vertex(es) output.
 Overall time spent on constructing pre-graph: 0m.
 
-       29.75 real       162.49 user       159.38 sys
-          7708033024  maximum resident set size
+       28.37 real       150.94 user       150.61 sys
+          7709065216  maximum resident set size
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
-             3527474  page reclaims
+             3525148  page reclaims
                   22  page faults
                    0  swaps
                    0  block input operations
@@ -80,8 +80,8 @@ Overall time spent on constructing pre-graph: 0m.
                    0  messages sent
                    0  messages received
                    0  signals received
-               74745  voluntary context switches
-             5399811  involuntary context switches
-       1099009523643  instructions retired
-       1118462597151  cycles elapsed
-          7569987584  peak memory footprint
+               75386  voluntary context switches
+             4710685  involuntary context switches
+       1088326122686  instructions retired
+       1047274099978  cycles elapsed
+          7569512520  peak memory footprint

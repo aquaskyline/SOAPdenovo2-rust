@@ -1,6 +1,6 @@
 
 Version 2.04: released on July 13th, 2012
-Compile Dec 28 2026	19:29:39
+Compile Dec 28 2026	23:00:05
 
 ********************
 Contig
@@ -72,12 +72,12 @@ The longest length is 69846 bp, contig N50 is 18718 bp,contig N90 is 4516 bp.
 
 Time spent on constructing contig: 0m.
 
-        0.29 real         0.28 user         0.00 sys
-            18939904  maximum resident set size
+        0.27 real         0.26 user         0.00 sys
+            18841600  maximum resident set size
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
-                1426  page reclaims
+                1420  page reclaims
                    2  page faults
                    0  swaps
                    0  block input operations
@@ -86,7 +86,7 @@ Time spent on constructing contig: 0m.
                    0  messages received
                    0  signals received
                    0  voluntary context switches
-                  23  involuntary context switches
-          4192580670  instructions retired
-          1078681827  cycles elapsed
-            14614984  peak memory footprint
+                  15  involuntary context switches
+          4194326779  instructions retired
+          1084590811  cycles elapsed
+            14516680  peak memory footprint

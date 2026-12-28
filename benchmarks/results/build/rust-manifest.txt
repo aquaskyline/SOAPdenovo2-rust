@@ -1,0 +1,13 @@
+source_revision=30159cfff4495b635920e0f06a619b4bbcda2836
+source_dirty=false
+rust_toolchain=rustc 1.100.1 (20ddd0171 2026-11-25) (Homebrew)
+cargo_toolchain=cargo 1.100.1 (3acc79c0c 2026-11-05) (Homebrew)
+build_flags=target-cpu=native; full LTO for standard63; thin LTO for standard127/fusion; ARM64 crc32x; RUSTC_BOOTSTRAP=1
+htslib_version=1.25
+htslib_libdir=/opt/homebrew/Cellar/htslib/1.25/lib
+binary_63mer_sha256=42dfba1c6d182f12ce1c9325c5a3e96df2fc58d73b33f469847c00671b43c594
+binary_63mer_linked_libraries=SOAPdenovo-rust-63mer: | 	/opt/homebrew/opt/htslib/lib/libhts.3.dylib (compatibility version 3.1.25, current version 3.1.25) | 	/usr/lib/libz.1.dylib (compatibility version 1.0.0, current version 1.2.12) | 	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1359.0.0)
+binary_127mer_sha256=03f872e5e0a689887126c5e0d0214396c0fb2c5816a5c0719a125bd1e56b5a46
+binary_127mer_linked_libraries=SOAPdenovo-rust-127mer: | 	/opt/homebrew/opt/htslib/lib/libhts.3.dylib (compatibility version 3.1.25, current version 3.1.25) | 	/usr/lib/libz.1.dylib (compatibility version 1.0.0, current version 1.2.12) | 	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1359.0.0)
+binary_fusion_sha256=2bb62c2140ddbc784ad275f15d1d0f9fdc0f36b538d220530e7a433c4d16f37d
+binary_fusion_linked_libraries=SOAPdenovo-rust-fusion: | 	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1359.0.0)

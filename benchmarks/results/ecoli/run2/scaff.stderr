@@ -1,6 +1,6 @@
 
 Version 2.04: released on July 13th, 2012
-Compile Dec 28 2026	19:29:39
+Compile Dec 28 2026	23:00:05
 
 ********************
 Scaff
@@ -139,12 +139,12 @@ Done with 101 scaffolds, 24 gaps finished, 409 gaps overall.
 Threads processed 101 scaffolds.
 
 Overall time spent on constructing scaffolds: 0m.
-        2.50 real         2.50 user         0.53 sys
-            81788928  maximum resident set size
+        2.46 real         2.47 user         0.53 sys
+            81739776  maximum resident set size
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
-                5916  page reclaims
+                5912  page reclaims
                    7  page faults
                    0  swaps
                    0  block input operations
@@ -152,8 +152,8 @@ Overall time spent on constructing scaffolds: 0m.
                    0  messages sent
                    0  messages received
                    0  signals received
-                   3  voluntary context switches
-              526365  involuntary context switches
-         53185908277  instructions retired
-         10976980394  cycles elapsed
-            65028552  peak memory footprint
+                   2  voluntary context switches
+              520500  involuntary context switches
+         53113501954  instructions retired
+         10992404402  cycles elapsed
+            64930248  peak memory footprint

@@ -1,6 +1,6 @@
 
 Version 2.04: released on July 13th, 2012
-Compile Dec 28 2026	19:29:39
+Compile Dec 28 2026	23:00:05
 
 ********************
 Map
@@ -42,12 +42,12 @@ Time spent on aligning reads: 14s.
 
 Overall time spent on alignment: 0m.
 
-       14.50 real        57.75 user       172.53 sys
-          4577132544  maximum resident set size
+       14.48 real        57.73 user       171.96 sys
+          4578066432  maximum resident set size
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
-             1233543  page reclaims
+             1194671  page reclaims
                   12  page faults
                    0  swaps
                    0  block input operations
@@ -55,8 +55,8 @@ Overall time spent on alignment: 0m.
                    0  messages sent
                    0  messages received
                    0  signals received
-               76858  voluntary context switches
-             7647114  involuntary context switches
-        572002639789  instructions retired
-        789286886375  cycles elapsed
-          4575236056  peak memory footprint
+               59447  voluntary context switches
+             7724575  involuntary context switches
+        572855949069  instructions retired
+        788216738838  cycles elapsed
+          4576104312  peak memory footprint
