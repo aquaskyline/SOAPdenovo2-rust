@@ -45,7 +45,26 @@ CFLAGS += -mpowerpc64
 endif
 
 
-all: SOAPdenovo-63mer SOAPdenovo-127mer SOAPdenovo-fusion 
+all: SOAPdenovo-63mer SOAPdenovo-127mer SOAPdenovo-fusion
+
+rust:
+	RUSTC_BOOTSTRAP=1 cargo build --release --manifest-path rust/standard63/Cargo.toml --bin main
+	RUSTC_BOOTSTRAP=1 cargo build --release --manifest-path rust/standard127/Cargo.toml --bin main
+	RUSTC_BOOTSTRAP=1 cargo build --release --manifest-path rust/fusion/Cargo.toml
+	cp rust/standard63/target/release/main SOAPdenovo-rust-63mer
+	cp rust/standard127/target/release/main SOAPdenovo-rust-127mer
+	cp rust/fusion/target/release/main SOAPdenovo-rust-fusion
+
+rust-test:
+	cargo test --release --manifest-path rust/sparse/Cargo.toml
+	cargo test --release --manifest-path rust/sparse/Cargo.toml --features mer127
+
+rust-clean:
+	cargo clean --manifest-path rust/standard63/Cargo.toml
+	cargo clean --manifest-path rust/standard127/Cargo.toml
+	cargo clean --manifest-path rust/fusion/Cargo.toml
+	cargo clean --manifest-path rust/sparse/Cargo.toml
+	rm -f SOAPdenovo-rust-63mer SOAPdenovo-rust-127mer SOAPdenovo-rust-fusion
 
 SOAPdenovo-fusion:
 	@$(MAKE) -C fusion
