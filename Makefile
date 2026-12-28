@@ -47,6 +47,8 @@ endif
 
 all: SOAPdenovo-63mer SOAPdenovo-127mer SOAPdenovo-fusion
 
+.PHONY: rust rust-test rust-clean
+
 rust:
 	RUSTC_BOOTSTRAP=1 cargo build --release --manifest-path rust/standard63/Cargo.toml --bin main
 	RUSTC_BOOTSTRAP=1 cargo build --release --manifest-path rust/standard127/Cargo.toml --bin main
