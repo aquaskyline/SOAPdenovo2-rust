@@ -284,6 +284,12 @@ pub unsafe extern "C" fn init_kmerset(
     );
     return set;
 }
+#[inline(always)]
+unsafe fn modulo(seq: Kmer, size: ubyte8) -> ubyte8 {
+    let mut temp = seq.high.wrapping_rem(size);
+    temp = ((temp << 32) | (seq.low >> 32)).wrapping_rem(size);
+    ((temp << 32) | (seq.low & 0xffffffff)).wrapping_rem(size)
+}
 #[no_mangle]
 pub unsafe extern "C" fn search_kmerset(
     mut set: *mut KmerSet,
@@ -292,8 +298,7 @@ pub unsafe extern "C" fn search_kmerset(
 ) -> ::core::ffi::c_int {
     let mut hc: ubyte8 = 0;
     let mut temp: __uint128_t = 0;
-    temp = Kmer2int128(seq);
-    hc = temp.wrapping_rem((*set).size as __uint128_t) as ubyte8;
+    hc = modulo(seq, (*set).size);
     loop {
         if *(*set)
             .flags
@@ -412,8 +417,7 @@ unsafe extern "C" fn encap_kmerset(mut set: *mut KmerSet, mut num: ubyte8) {
             *fresh2 |=
                 (0x2 as ::core::ffi::c_uint) << ((i & 0xf as ubyte8) << 1 as ::core::ffi::c_int);
             loop {
-                temp = Kmer2int128(key.seq);
-                hc = temp.wrapping_rem((*set).size as __uint128_t) as ubyte8;
+                hc = modulo(key.seq, (*set).size);
                 while *(*set)
                     .flags
                     .offset((hc >> 4 as ::core::ffi::c_int) as isize)
@@ -466,8 +470,7 @@ pub unsafe extern "C" fn put_kmerset(
         encap_kmerset(set, 1 as ubyte8);
     }
     let mut temp: __uint128_t = 0;
-    temp = Kmer2int128(seq);
-    hc = temp.wrapping_rem((*set).size as __uint128_t) as ubyte8;
+    hc = modulo(seq, (*set).size);
     loop {
         if *(*set)
             .flags

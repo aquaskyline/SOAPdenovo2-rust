@@ -72,7 +72,16 @@ fn reverse64(x: u64, n: usize) -> u64 {
     for i in 0..n { out |= (3 - ((x >> (2 * i)) & 3)) << (2 * (n - 1 - i)); }
     out
 }
-fn reverse_kmer(kmer: &Kmer, n: usize) -> Kmer { encode(&reverse_seq(decode(kmer, n).as_bytes())) }
+fn reverse_kmer(kmer: &Kmer, n: usize) -> Kmer {
+    let mut out = [0; WORDS];
+    for i in 0..n {
+        let source = 2 * i;
+        let base = (kmer[WORDS - 1 - source / 64] >> (source % 64)) & 3;
+        let target = 2 * (n - 1 - i);
+        out[WORDS - 1 - target / 64] |= (3 - base) << (target % 64);
+    }
+    out
+}
 fn canonical(kmer: &Kmer, n: usize) -> (Kmer, bool) {
     let rc = reverse_kmer(kmer, n);
     if *kmer > rc { (rc, true) } else { (*kmer, false) }
@@ -613,6 +622,22 @@ fn parse_args(args: &[String]) -> Options {
     if opts.k > if cfg!(feature = "mer127") { 127 } else { 63 } || opts.gap > 25 || !(0..=4).contains(&opts.mode) { usage(); }
     opts
 }
+fn write_prearcs(opts: &Options, edges: &[SparseEdge], arcs: &[Vec<(u32, u32)>], marks: &[u32], paths: &[Vec<u32>]) {
+    let mut file = File::create(format!("{}.preArc", opts.output)).unwrap();
+    for (i, list) in arcs.iter().enumerate() {
+        if list.is_empty() { continue; }
+        for (j, (to, multi)) in list.iter().enumerate() {
+            if j % 4 == 0 { write!(file, "{i}").unwrap(); }
+            write!(file, " {to} {multi}").unwrap();
+            if j % 4 == 3 && j + 1 < list.len() { writeln!(file).unwrap(); }
+        }
+        writeln!(file).unwrap();
+    }
+    if opts.solve {
+        std::fs::write(format!("{}.markOnEdge", opts.output), marks[1..2 * edges.len() + 1].iter().map(|x| format!("{x}\n")).collect::<String>()).unwrap();
+        std::fs::write(format!("{}.path", opts.output), paths.iter().map(|p| format!("{} {}\n", p.len(), p.iter().map(u32::to_string).collect::<Vec<_>>().join(" "))).collect::<String>()).unwrap();
+    }
+}
 pub fn sparse_main(args: Vec<String>) -> i32 {
     let opts = parse_args(&args);
     let (reads, max_read, min_read) = load_reads(&opts);
@@ -630,18 +655,12 @@ pub fn sparse_main(args: Vec<String>) -> i32 {
         write_edges(&edges, &opts, max_read, min_read).unwrap();
         if opts.mode != 3 {
             let (arcs, marks, paths) = build_prearcs(&edges, &reads, &opts);
-            let mut file = File::create(format!("{}.preArc", opts.output)).unwrap();
-            for (i, list) in arcs.iter().enumerate() { if list.is_empty() { continue; } for (j, (to, multi)) in list.iter().enumerate() { if j % 4 == 0 { write!(file, "{i}").unwrap(); } write!(file, " {to} {multi}").unwrap(); if j % 4 == 3 && j + 1 < list.len() { writeln!(file).unwrap(); } } writeln!(file).unwrap(); }
-            if opts.solve {
-                std::fs::write(format!("{}.markOnEdge", opts.output), marks[1..2 * edges.len() + 1].iter().map(|x| format!("{x}\n")).collect::<String>()).unwrap();
-                std::fs::write(format!("{}.path", opts.output), paths.iter().map(|p| format!("{} {}\n", p.len(), p.iter().map(u32::to_string).collect::<Vec<_>>().join(" "))).collect::<String>()).unwrap();
-            }
+            write_prearcs(&opts, &edges, &arcs, &marks, &paths);
         }
     } else if opts.mode == 4 {
         let edges = read_edges(&opts);
-        let (arcs, _, _) = build_prearcs(&edges, &reads, &opts);
-        let mut file = File::create(format!("{}.preArc", opts.output)).unwrap();
-        for (i, list) in arcs.iter().enumerate() { if !list.is_empty() { writeln!(file, "{} {}", i, list.iter().map(|(a, b)| format!("{a} {b}")).collect::<Vec<_>>().join(" ")).unwrap(); } }
+        let (arcs, marks, paths) = build_prearcs(&edges, &reads, &opts);
+        write_prearcs(&opts, &edges, &arcs, &marks, &paths);
     }
     let _ = Path::new(&opts.output); let _ = opts.threads;
     0

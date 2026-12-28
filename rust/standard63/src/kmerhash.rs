@@ -119,12 +119,17 @@ static mut empty_kmer2: kmer_t2 = kmer_st2 {
     count: 0 as ::core::ffi::c_int,
     edgeId: ::core::ptr::null::<edgeID>() as *mut edgeID,
 };
+#[inline(always)]
+unsafe fn modulo(seq: Kmer, size: ubyte8) -> ubyte8 {
+    let mut temp = seq.high.wrapping_rem(size);
+    temp = ((temp << 32) | (seq.low >> 32)).wrapping_rem(size);
+    ((temp << 32) | (seq.low & 0xffffffff)).wrapping_rem(size)
+}
 #[inline]
 unsafe extern "C" fn modular(mut set: *mut KmerSet2, mut seq: Kmer) -> ubyte8 {
     let mut hc: ubyte8 = 0;
     let mut temp: __uint128_t = 0;
-    temp = Kmer2int128(seq);
-    hc = temp.wrapping_rem((*set).size as __uint128_t) as ubyte8;
+    hc = modulo(seq, (*set).size);
     return hc;
 }
 #[no_mangle]
@@ -239,8 +244,7 @@ pub unsafe extern "C" fn search_kmerset2(
 ) -> ::core::ffi::c_int {
     let mut hc: ubyte8 = 0;
     let mut temp: __uint128_t = 0;
-    temp = Kmer2int128(seq);
-    hc = temp.wrapping_rem((*set).size as __uint128_t) as ubyte8;
+    hc = modulo(seq, (*set).size);
     loop {
         if *(*set)
             .flags
@@ -413,8 +417,7 @@ pub unsafe extern "C" fn put_kmerset2(
         encap_kmerset2(set, 1 as ubyte8);
     }
     let mut temp: __uint128_t = 0;
-    temp = Kmer2int128(seq);
-    hc = temp.wrapping_rem((*set).size as __uint128_t) as ubyte8;
+    hc = modulo(seq, (*set).size);
     loop {
         if *(*set)
             .flags
