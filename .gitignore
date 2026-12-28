@@ -12,6 +12,7 @@ target/
 /verify-work/
 /sparse-work/
 /perf-work/
+/optimize-work/
 /native-sparse-*
 /kmer_probe-native
 /fib_probe-native

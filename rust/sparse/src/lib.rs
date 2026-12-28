@@ -3,7 +3,6 @@ use std::ffi::{CStr, CString};
 use std::fs::File;
 use std::io::{BufRead, BufReader, Read, Write};
 use std::os::raw::{c_char, c_int, c_void};
-use std::path::Path;
 
 #[cfg(feature = "mer127")]
 const WORDS: usize = 4;
@@ -695,7 +694,6 @@ pub fn sparse_main(args: Vec<String>) -> i32 {
         let (arcs, marks, paths) = build_prearcs(&edges, &reads, &opts);
         write_prearcs(&opts, &edges, &arcs, &marks, &paths);
     }
-    let _ = Path::new(&opts.output);
     0
 }
 #[no_mangle]

@@ -1398,39 +1398,22 @@ unsafe extern "C" fn outputScafSeq(
     let mut lu_end: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut ctg_start_pos: ::core::ffi::c_uint = 0 as ::core::ffi::c_uint;
     let mut strand: ::core::ffi::c_char = 0;
-    let mut pos_start: *mut ::core::ffi::c_uint = ckalloc(
-        (1000000 as ::core::ffi::c_int as usize)
-            .wrapping_mul(::core::mem::size_of::<::core::ffi::c_uint>() as usize)
-            as ::core::ffi::c_ulonglong,
-    ) as *mut ::core::ffi::c_uint;
-    let mut pos_end: *mut ::core::ffi::c_uint = ckalloc(
-        (1000000 as ::core::ffi::c_int as usize)
-            .wrapping_mul(::core::mem::size_of::<::core::ffi::c_uint>() as usize)
-            as ::core::ffi::c_ulonglong,
-    ) as *mut ::core::ffi::c_uint;
-    let mut index_contig: *mut *mut ::core::ffi::c_char = ckalloc(
-        (1000000 as ::core::ffi::c_int as usize)
-            .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as usize)
-            as ::core::ffi::c_ulonglong,
-    ) as *mut *mut ::core::ffi::c_char;
-    i = 0 as ::core::ffi::c_int;
-    while i < 1000000 as ::core::ffi::c_int {
-        let ref mut fresh8 = *index_contig.offset(i as isize);
-        *fresh8 = ckalloc(
-            (20 as usize)
-                .wrapping_mul(::core::mem::size_of::<::core::ffi::c_char>() as usize)
-                as ::core::ffi::c_ulonglong,
-        ) as *mut ::core::ffi::c_char;
-        i += 1;
+    let mut pos_start: *mut ::core::ffi::c_uint = ::core::ptr::null_mut();
+    let mut pos_end: *mut ::core::ffi::c_uint = ::core::ptr::null_mut();
+    let mut index_contig: *mut *mut ::core::ffi::c_char = ::core::ptr::null_mut();
+    let mut orien_array: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    if visual != 0 {
+        pos_start = ckalloc((1000000 as usize).wrapping_mul(::core::mem::size_of::<::core::ffi::c_uint>()) as ::core::ffi::c_ulonglong) as *mut ::core::ffi::c_uint;
+        pos_end = ckalloc((1000000 as usize).wrapping_mul(::core::mem::size_of::<::core::ffi::c_uint>()) as ::core::ffi::c_ulonglong) as *mut ::core::ffi::c_uint;
+        index_contig = ckalloc((1000000 as usize).wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>()) as ::core::ffi::c_ulonglong) as *mut *mut ::core::ffi::c_char;
+        i = 0 as ::core::ffi::c_int;
+        while i < 1000000 as ::core::ffi::c_int {
+            let ref mut fresh8 = *index_contig.offset(i as isize);
+            *fresh8 = ckalloc((20 as usize).wrapping_mul(::core::mem::size_of::<::core::ffi::c_char>()) as ::core::ffi::c_ulonglong) as *mut ::core::ffi::c_char;
+            i += 1;
+        }
+        orien_array = ckalloc((1000000 as usize).wrapping_mul(::core::mem::size_of::<::core::ffi::c_char>()) as ::core::ffi::c_ulonglong) as *mut ::core::ffi::c_char;
     }
-    let mut orien_array: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
-        ::core::ffi::c_char,
-    >();
-    orien_array = ckalloc(
-        (1000000 as ::core::ffi::c_int as usize)
-            .wrapping_mul(::core::mem::size_of::<::core::ffi::c_char>() as usize)
-            as ::core::ffi::c_ulonglong,
-    ) as *mut ::core::ffi::c_char;
     stackRecover(ctgsStack);
     loop {
         actg = stackPop(ctgsStack) as *mut CTGinSCAF;
@@ -1959,15 +1942,17 @@ unsafe extern "C" fn outputScafSeq(
         fprintf(fo3, b"}\n\0" as *const u8 as *const ::core::ffi::c_char);
         free(scaffBuffer as *mut ::core::ffi::c_void);
     }
-    free(pos_start as *mut ::core::ffi::c_void);
-    free(pos_end as *mut ::core::ffi::c_void);
-    free(orien_array as *mut ::core::ffi::c_void);
-    i = 0 as ::core::ffi::c_int;
-    while i < 1000000 as ::core::ffi::c_int {
-        free(*index_contig.offset(i as isize) as *mut ::core::ffi::c_void);
-        i += 1;
+    if visual != 0 {
+        free(pos_start as *mut ::core::ffi::c_void);
+        free(pos_end as *mut ::core::ffi::c_void);
+        free(orien_array as *mut ::core::ffi::c_void);
+        i = 0 as ::core::ffi::c_int;
+        while i < 1000000 as ::core::ffi::c_int {
+            free(*index_contig.offset(i as isize) as *mut ::core::ffi::c_void);
+            i += 1;
+        }
+        free(index_contig as *mut ::core::ffi::c_void);
     }
-    free(index_contig as *mut ::core::ffi::c_void);
 }
 unsafe extern "C" fn check1scaf(
     mut t: ::core::ffi::c_int,

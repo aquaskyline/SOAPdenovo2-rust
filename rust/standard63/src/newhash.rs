@@ -292,29 +292,27 @@ unsafe fn modulo(seq: Kmer, size: ubyte8) -> ubyte8 {
 }
 #[no_mangle]
 pub unsafe extern "C" fn search_kmerset(
-    mut set: *mut KmerSet,
-    mut seq: Kmer,
-    mut rs: *mut *mut kmer_t,
+    set: *mut KmerSet,
+    seq: Kmer,
+    rs: *mut *mut kmer_t,
 ) -> ::core::ffi::c_int {
-    let mut hc: ubyte8 = 0;
-    let mut temp: __uint128_t = 0;
-    hc = modulo(seq, (*set).size);
+    let flags = (*set).flags;
+    let array = (*set).array;
+    let size = (*set).size;
+    let mut hc = modulo(seq, size);
     loop {
-        if *(*set)
-            .flags
-            .offset((hc >> 4 as ::core::ffi::c_int) as isize)
-            >> ((hc & 0xf as ubyte8) << 1 as ::core::ffi::c_int)
-            & 0x1 as ubyte4
-            != 0
-        {
+        if *flags.offset((hc >> 4) as isize) >> ((hc & 0xf) << 1) & 0x1 != 0 {
             return 0 as ::core::ffi::c_int;
-        } else if KmerEqual((*(*set).array.offset(hc as isize)).seq, seq) != 0 {
-            *rs = (*set).array.offset(hc as isize);
+        }
+        let node = array.offset(hc as isize);
+        let candidate = (*node).seq;
+        if candidate.high == seq.high && candidate.low == seq.low {
+            *rs = node;
             return 1 as ::core::ffi::c_int;
         }
         hc = hc.wrapping_add(1);
-        if hc == (*set).size {
-            hc = 0 as ubyte8;
+        if hc == size {
+            hc = 0;
         }
     }
 }

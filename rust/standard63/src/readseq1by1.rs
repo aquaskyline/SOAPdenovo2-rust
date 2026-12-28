@@ -310,7 +310,7 @@ pub unsafe extern "C" fn readseq1by1(
     let mut c: ::core::ffi::c_char = 0;
     let mut lineLen: ::core::ffi::c_int = gLineLen;
     let vla = lineLen as usize;
-    let mut tmpStr: Vec<::core::ffi::c_char> = ::std::vec::from_elem(0, vla);
+    let mut tmpStr: Vec<::core::ffi::c_char> = if gStr.is_null() { ::std::vec::from_elem(0, vla) } else { Vec::new() };
     let mut str: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     if gStr.is_null() {
         str = tmpStr.as_mut_ptr();
@@ -392,7 +392,7 @@ pub unsafe extern "C" fn readseqInBuf(
     let mut c: ::core::ffi::c_char = 0;
     let mut lineLen: ::core::ffi::c_int = gLineLen;
     let vla = lineLen as usize;
-    let mut tmpStr: Vec<::core::ffi::c_char> = ::std::vec::from_elem(0, vla);
+    let mut tmpStr: Vec<::core::ffi::c_char> = if gStr.is_null() { ::std::vec::from_elem(0, vla) } else { Vec::new() };
     let mut str: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     if gStr.is_null() {
         str = tmpStr.as_mut_ptr();
@@ -540,7 +540,7 @@ pub unsafe extern "C" fn readseqfq(
     let mut c: ::core::ffi::c_char = 0;
     let mut lineLen: ::core::ffi::c_int = gLineLen;
     let vla = lineLen as usize;
-    let mut tmpStr: Vec<::core::ffi::c_char> = ::std::vec::from_elem(0, vla);
+    let mut tmpStr: Vec<::core::ffi::c_char> = if gStr.is_null() { ::std::vec::from_elem(0, vla) } else { Vec::new() };
     let mut str: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     if gStr.is_null() {
         str = tmpStr.as_mut_ptr();
@@ -633,7 +633,7 @@ pub unsafe extern "C" fn read1seqfq(
     let mut c: ::core::ffi::c_char = 0;
     let mut lineLen: ::core::ffi::c_int = gLineLen;
     let vla = lineLen as usize;
-    let mut tmpStr: Vec<::core::ffi::c_char> = ::std::vec::from_elem(0, vla);
+    let mut tmpStr: Vec<::core::ffi::c_char> = if gStr.is_null() { ::std::vec::from_elem(0, vla) } else { Vec::new() };
     let mut str: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     if gStr.is_null() {
         str = tmpStr.as_mut_ptr();

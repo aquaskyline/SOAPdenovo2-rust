@@ -2,7 +2,6 @@
 import argparse
 import hashlib
 import json
-import os
 import re
 import shutil
 import shlex
@@ -67,7 +66,9 @@ def main():
             provenance = expected_provenance(dataset)
             provenance["binary_sha256"] = hashlib.sha256(binary.read_bytes()).hexdigest()
             provenance["source_revision"] = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
-            provenance["build_flags"] = "-O3 -fomit-frame-pointer -DNDEBUG -mcpu=apple-m3" if implementation == "native" else "target-cpu=native; full LTO for standard63; thin LTO for standard127/fusion; RUSTC_BOOTSTRAP=1"
+            provenance["rust_toolchain"] = subprocess.check_output(["rustc", "--version"], cwd=ROOT, text=True).strip()
+            provenance["htslib_version"] = subprocess.check_output(["pkg-config", "--modversion", "htslib"], cwd=ROOT, text=True).strip()
+            provenance["build_flags"] = "-O3 -fomit-frame-pointer -DNDEBUG -mcpu=apple-m3" if implementation == "native" else "target-cpu=native; full LTO for standard63; thin LTO for standard127/fusion; ARM64 crc32x; RUSTC_BOOTSTRAP=1"
             report["provenance"][f"{implementation}:{dataset}"] = provenance
             runs = []
             for replicate in range(1, args.replicates + 1):
