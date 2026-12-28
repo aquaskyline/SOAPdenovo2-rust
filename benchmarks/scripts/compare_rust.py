@@ -53,7 +53,7 @@ def digest(path):
 
 
 def verify_build_provenance():
-    dirty = subprocess.check_output(["git", "status", "--porcelain"], cwd=ROOT, text=True).strip()
+    dirty = subprocess.check_output(["git", "status", "--porcelain", "--", ".", ":!benchmarks/results"], cwd=ROOT, text=True).strip()
     if dirty:
         raise RuntimeError(f"comparison requires a clean source tree:\n{dirty}")
     revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
