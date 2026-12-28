@@ -108,7 +108,7 @@ fn neighbor(graph: &Graph, node: usize, link: &Link, left: bool, k: usize) -> Op
 }
 fn add_link(links: &mut Vec<Link>, seq: u64, len: usize) {
     if let Some(link) = links.iter_mut().find(|x| x.seq == seq && x.len as usize + 1 == len) {
-        link.cov = link.cov.saturating_add(1);
+        if link.cov < 0x7f { link.cov += 1; }
     } else { links.push(Link { seq, cov: 1, len: (len - 1) as u8, used: false }); }
 }
 fn filter_n(read: &str) -> Option<String> {
@@ -169,14 +169,30 @@ fn extracted(read: &str, packed: &[u64], pos: usize, k: usize) -> Kmer {
     }
     out
 }
-fn process_reads(graph: &mut Graph, reads: &[String], k: usize, gap: usize, round: usize) -> (usize, usize) {
+struct ReadWork { packed: Vec<u64>, oriented: Vec<(Kmer, bool)> }
+fn prepare_read(read: &str, k: usize) -> ReadWork {
+    let packed = packed_read(read);
+    let raw: Vec<Kmer> = (0..=read.len() - k).map(|i| extracted(read, &packed, i, k)).collect();
+    let oriented = raw.iter().map(|x| canonical(x, k)).collect();
+    ReadWork { packed, oriented }
+}
+fn prepare_batch(reads: &[String], k: usize, threads: usize) -> Vec<ReadWork> {
+    if threads <= 1 { return reads.iter().map(|read| prepare_read(read, k)).collect(); }
+    std::thread::scope(|scope| {
+        let size = reads.len().div_ceil(threads);
+        let handles: Vec<_> = reads.chunks(size).map(|part| scope.spawn(move || part.iter().map(|read| prepare_read(read, k)).collect::<Vec<_>>())).collect();
+        handles.into_iter().flat_map(|handle| handle.join().unwrap()).collect()
+    })
+}
+fn process_reads_threaded(graph: &mut Graph, reads: &[String], k: usize, gap: usize, round: usize, threads: usize) -> (usize, usize) {
     let mut allocated = 0;
     let mut connections = 0;
-    for read in reads {
+    for batch in reads.chunks(1024) {
+        let works = prepare_batch(batch, k, threads);
+        for (read, work) in batch.iter().zip(works) {
         if read.len() < k || gap >= read.len() - k + 1 { continue; }
-        let packed = packed_read(read);
-        let raw: Vec<Kmer> = (0..=read.len() - k).map(|i| extracted(read, &packed, i, k)).collect();
-        let oriented: Vec<(Kmer, bool)> = raw.iter().map(|x| canonical(x, k)).collect();
+        let packed = work.packed;
+        let oriented = work.oriented;
         if round == 1 {
             let mut found: Vec<bool> = oriented.iter().map(|(x, _)| graph.index.contains_key(x)).collect();
             let mut g = 0;
@@ -220,6 +236,7 @@ fn process_reads(graph: &mut Graph, reads: &[String], k: usize, gap: usize, roun
                 }
                 last = Some(i);
             }
+        }
         }
     }
     (allocated, connections)
@@ -441,48 +458,64 @@ fn put_arc(arcs: &mut Vec<Vec<(u32, u32)>>, left: u32, right: u32) {
     let list = &mut arcs[left as usize];
     if let Some(a) = list.iter_mut().find(|x| x.0 == right) { a.1 += 1; } else { list.push((right, 1)); }
 }
+fn extend_path(path: &mut Vec<u32>, left: u32, right: u32) {
+    if path.len() > 100 { return; }
+    if path.last() != Some(&left) { path.push(left); }
+    path.push(right);
+}
+fn prearc_read(read: &str, vertices: &HashMap<Kmer, Vertex>, opts: &Options) -> (Vec<(u32, u32)>, Vec<u32>) {
+    let seq = &read.as_bytes()[..read.len().min(256)];
+    let mut found = Vec::new();
+    let mut path = Vec::new();
+    if seq.len() <= opts.k { return (found, path); }
+    let kmers: Vec<Kmer> = (0..=seq.len() - opts.k).map(|i| encode(&seq[i..i + opts.k])).collect();
+    for i in 1..kmers.len() - 1 {
+        let Some(vertex) = vertices.get(&kmers[i]) else { continue; };
+        let mut left = None;
+        for e in &vertex.left {
+            let matched = if e.len <= i { kmers[i - e.len] == e.kmer } else {
+                let mut a = kmers[0]; let mut b = e.kmer;
+                right_shift(&mut a, 2 * (opts.k - i)); right_shift(&mut b, 2 * (opts.k - e.len));
+                let f = filter(i); (0..WORDS).all(|j| a[j] & f[j] == b[j] & f[j])
+            };
+            if matched { if left.is_some() { left = None; break; } left = Some(e.id); }
+        }
+        let Some(left_id) = left else { continue; };
+        let mut right = None;
+        for e in &vertex.right {
+            let available = kmers.len() - 1 - i;
+            let matched = if e.len <= available { kmers[i + e.len] == e.kmer } else {
+                let mut b = e.kmer; right_shift(&mut b, 2 * (e.len - available));
+                let f = filter(available); (0..WORDS).all(|j| kmers[kmers.len() - 1][j] & f[j] == b[j] & f[j])
+            };
+            if matched { if right.is_some() { right = None; break; } right = Some(e.id); }
+        }
+        let Some(right_id) = right else { continue; };
+        found.push((left_id, right_id));
+        if opts.solve { extend_path(&mut path, left_id, right_id); }
+    }
+    (found, path)
+}
+fn prearc_batch(reads: &[String], vertices: &HashMap<Kmer, Vertex>, opts: &Options) -> Vec<(Vec<(u32, u32)>, Vec<u32>)> {
+    if opts.threads <= 1 { return reads.iter().map(|read| prearc_read(read, vertices, opts)).collect(); }
+    std::thread::scope(|scope| {
+        let size = reads.len().div_ceil(opts.threads);
+        let handles: Vec<_> = reads.chunks(size).map(|part| scope.spawn(move || part.iter().map(|read| prearc_read(read, vertices, opts)).collect::<Vec<_>>())).collect();
+        handles.into_iter().flat_map(|handle| handle.join().unwrap()).collect()
+    })
+}
 fn build_prearcs(edges: &[SparseEdge], reads: &[String], opts: &Options) -> (Vec<Vec<(u32, u32)>>, Vec<u32>, Vec<Vec<u32>>) {
     let vertices = build_vertices(edges, opts);
     let mut arcs = vec![Vec::new(); 2 * edges.len() + 1];
     let mut marks = vec![0; arcs.len()];
     let mut paths = Vec::new();
-    for read in reads {
-        let seq = &read.as_bytes()[..read.len().min(256)];
-        if seq.len() <= opts.k { continue; }
-        let kmers: Vec<Kmer> = (0..=seq.len() - opts.k).map(|i| encode(&seq[i..i + opts.k])).collect();
-        let mut path = Vec::new();
-        for i in 1..kmers.len() - 1 {
-            let Some(vertex) = vertices.get(&kmers[i]) else { continue; };
-            let mut left = None;
-            for e in &vertex.left {
-                let matched = if e.len <= i { kmers[i - e.len] == e.kmer } else {
-                    let mut a = kmers[0]; let mut b = e.kmer;
-                    right_shift(&mut a, 2 * (opts.k - i)); right_shift(&mut b, 2 * (opts.k - e.len));
-                    let f = filter(i); (0..WORDS).all(|j| a[j] & f[j] == b[j] & f[j])
-                };
-                if matched { if left.is_some() { left = None; break; } left = Some(e.id); }
+    for batch in reads.chunks(1024) {
+        for (found, path) in prearc_batch(batch, &vertices, opts) {
+            for (left, right) in found { put_arc(&mut arcs, left, right); }
+            if opts.solve && path.len() >= 3 && path.len() <= 100 {
+                for id in &path { marks[*id as usize] += 1; }
+                paths.push(path);
             }
-            let Some(left_id) = left else { continue; };
-            let mut right = None;
-            for e in &vertex.right {
-                let available = kmers.len() - 1 - i;
-                let matched = if e.len <= available { kmers[i + e.len] == e.kmer } else {
-                    let mut b = e.kmer; right_shift(&mut b, 2 * (e.len - available));
-                    let f = filter(available); (0..WORDS).all(|j| kmers[kmers.len() - 1][j] & f[j] == b[j] & f[j])
-                };
-                if matched { if right.is_some() { right = None; break; } right = Some(e.id); }
-            }
-            let Some(right_id) = right else { continue; };
-            put_arc(&mut arcs, left_id, right_id);
-            if opts.solve {
-                if path.last() != Some(&left_id) { path.push(left_id); }
-                path.push(right_id);
-                if path.len() > 100 { path.clear(); }
-            }
-        }
-        if opts.solve && path.len() >= 3 && path.len() <= 100 {
-            for id in &path { marks[*id as usize] += 1; }
-            paths.push(path);
         }
     }
     (arcs, marks, paths)
@@ -644,8 +677,8 @@ pub fn sparse_main(args: Vec<String>) -> i32 {
     let size = (opts.genome as usize / opts.gap.saturating_sub(1).max(5)).max(1);
     let mut graph = Graph { buckets: vec![Vec::new(); size], ..Graph::default() };
     if opts.mode == 0 || opts.mode == 2 {
-        process_reads(&mut graph, &reads, opts.k, opts.gap, 1);
-        process_reads(&mut graph, &reads, opts.k, opts.gap, 2);
+        process_reads_threaded(&mut graph, &reads, opts.k, opts.gap, 1, opts.threads);
+        process_reads_threaded(&mut graph, &reads, opts.k, opts.gap, 2, opts.threads);
         save_graph(&graph, &opts.output).unwrap();
     } else if opts.mode == 1 || opts.mode == 3 { graph = load_graph(&opts.output); }
     if opts.mode <= 3 && opts.mode != 2 {
@@ -662,7 +695,7 @@ pub fn sparse_main(args: Vec<String>) -> i32 {
         let (arcs, marks, paths) = build_prearcs(&edges, &reads, &opts);
         write_prearcs(&opts, &edges, &arcs, &marks, &paths);
     }
-    let _ = Path::new(&opts.output); let _ = opts.threads;
+    let _ = Path::new(&opts.output);
     0
 }
 #[no_mangle]
@@ -699,13 +732,35 @@ mod edge_tests {
         let reads = read_fastx("../../benchmarks/fixtures/sparse.fa");
         let reads: Vec<String> = reads.iter().filter_map(|x| filter_n(x)).collect();
         let mut graph = Graph { buckets: vec![Vec::new(); 200], ..Graph::default() };
-        process_reads(&mut graph, &reads, 13, 3, 1);
-        process_reads(&mut graph, &reads, 13, 3, 2);
+        process_reads_threaded(&mut graph, &reads, 13, 3, 1, 1);
+        process_reads_threaded(&mut graph, &reads, 13, 3, 2, 1);
         remove_weak(&mut graph, 13, 0, 0);
         remove_tips(&mut graph, 13);
         let edges = make_edges(&mut graph, 13);
         assert_eq!(edges.len(), 1);
         assert_eq!(edges[0].seq.len(), 76);
         assert_eq!(edges[0].cvg, 5);
+    }
+}
+
+#[cfg(test)]
+mod regression_tests {
+    use super::*;
+    #[test]
+    fn link_coverage_stops_at_seven_bit_maximum() {
+        let mut links = vec![Link { seq: 1, cov: 126, len: 2, used: false }];
+        add_link(&mut links, 1, 3);
+        add_link(&mut links, 1, 3);
+        assert_eq!(links[0].cov, 127);
+    }
+    #[test]
+    fn overlong_path_is_discarded_without_restarting() {
+        let mut path: Vec<u32> = (1..=99).collect();
+        extend_path(&mut path, 99, 100);
+        extend_path(&mut path, 100, 101);
+        let length = path.len();
+        assert!(length > 100);
+        extend_path(&mut path, 100, 101);
+        assert_eq!(path.len(), length);
     }
 }

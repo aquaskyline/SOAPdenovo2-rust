@@ -2367,6 +2367,9 @@ unsafe extern "C" fn checkOverlapInBetween(mut tolerance: ::core::ffi::c_double)
             .wrapping_add((*contig_array.offset(node as isize)).length)
             as ::core::ffi::c_int as ::core::ffi::c_int;
         index = getIndexInArray(node);
+        if index < 0 as ::core::ffi::c_int {
+            return 0 as boolean;
+        }
         nodeDistanceInOrder[i as usize] = nodeDistance[index as usize];
         i += 1;
     }

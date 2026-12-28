@@ -25,6 +25,10 @@ def quast(dataset):
 
 
 def main():
+    comparison = __import__("json").loads((RESULTS / "rust_comparison.json").read_text())
+    quast_comparison = __import__("json").loads((RESULTS / "quast_comparison.json").read_text())
+    if comparison.get("status") != "PASS" or quast_comparison.get("status") != "PASS":
+        raise SystemExit("refusing baseline refresh: comparison or performance gate has not passed")
     for dataset in ACCESSIONS:
         for run in ("run1", "run2"):
             source = WORK / dataset / run

@@ -7,8 +7,9 @@ import re
 import shutil
 import shlex
 import subprocess
-import time
 from pathlib import Path
+
+from verify_inputs import expected_provenance
 
 ROOT = Path(__file__).resolve().parents[2]
 WORK = ROOT / "benchmarks/work/compare"
@@ -29,15 +30,15 @@ def run_stage(binary, dataset, config, prefix, stage, output, threads):
     }[stage]
     (output / f"{stage}.command").write_text(shlex.join(command) + "\n")
     with (output / f"{stage}.stdout").open("wb") as stdout, (output / f"{stage}.stderr").open("wb") as stderr:
-        started = time.monotonic()
         subprocess.run(["/usr/bin/time", "-l", *command], cwd=ROOT, stdout=stdout, stderr=stderr, check=True)
-        elapsed = time.monotonic() - started
     (output / f"{stage}.status").write_text("0\n")
     text = (output / f"{stage}.stderr").read_text(errors="replace")
     match = re.search(r"^\s*([0-9.]+) real\s+([0-9.]+) user\s+([0-9.]+) sys", text, re.M)
     rss = re.search(r"^\s*(\d+)\s+maximum resident set size", text, re.M)
-    measured = match.groups() if match else (str(elapsed), "", "")
-    return {"real": float(measured[0]), "user": float(measured[1]) if measured[1] else None, "sys": float(measured[2]) if measured[2] else None, "max_rss": int(rss.group(1)) if rss else None}
+    if not match or not rss:
+        raise RuntimeError(f"missing timing or RSS fields in {output / f'{stage}.stderr'}")
+    measured = match.groups()
+    return {"real": float(measured[0]), "user": float(measured[1]), "sys": float(measured[2]), "max_rss": int(rss.group(1))}
 
 
 def normalized(path):
@@ -58,11 +59,16 @@ def main():
     parser.add_argument("--replicates", type=int, default=2)
     parser.add_argument("--threads", type=int, default=24)
     args = parser.parse_args()
-    report = {"threads": args.threads, "datasets": {}, "status": "PASS"}
+    report = {"threads": args.threads, "datasets": {}, "status": "PASS", "parity_status": "PASS", "performance_status": "PASS", "provenance": {}}
     for dataset in args.datasets:
         report["datasets"][dataset] = {"implementations": {}, "native_vs_rust": {}, "replicates": {}}
         artifacts = None
         for implementation, binary in IMPLEMENTATIONS.items():
+            provenance = expected_provenance(dataset)
+            provenance["binary_sha256"] = hashlib.sha256(binary.read_bytes()).hexdigest()
+            provenance["source_revision"] = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+            provenance["build_flags"] = "-O3 -fomit-frame-pointer -DNDEBUG -mcpu=apple-m3" if implementation == "native" else "target-cpu=native; full LTO for standard63; thin LTO for standard127/fusion; RUSTC_BOOTSTRAP=1"
+            report["provenance"][f"{implementation}:{dataset}"] = provenance
             runs = []
             for replicate in range(1, args.replicates + 1):
                 output = WORK / implementation / dataset / f"run{replicate}"
@@ -84,7 +90,7 @@ def main():
                 other = output.parent / f"run{replicate}"
                 for name in artifacts:
                     if (reference / name).exists() != (other / name).exists() or (reference / name).exists() and normalized(reference / name) != normalized(other / name):
-                        report["status"] = "FAIL"
+                        report["parity_status"] = "FAIL"
                         comparisons[name] = False
                     else:
                         comparisons[name] = True
@@ -97,10 +103,18 @@ def main():
             if same:
                 report["datasets"][dataset]["native_vs_rust"][name]["sha256"] = digest(native)
             else:
-                report["status"] = "FAIL"
+                report["parity_status"] = "FAIL"
+        native_time = report["datasets"][dataset]["implementations"]["native"][0]["total_real"]
+        rust_time = report["datasets"][dataset]["implementations"]["rust"][0]["total_real"]
+        limit = 25.49 if dataset == "ecoli" else 57.55
+        performance = {"native_run1": native_time, "rust_run1": rust_time, "required_maximum": limit, "rust_not_slower": rust_time <= native_time, "within_absolute_limit": rust_time <= limit}
+        report["datasets"][dataset]["performance"] = performance
+        if not performance["rust_not_slower"] or not performance["within_absolute_limit"]:
+            report["performance_status"] = "FAIL"
+        report["status"] = "PASS" if report["parity_status"] == "PASS" and report["performance_status"] == "PASS" else "FAIL"
         REPORT.parent.mkdir(parents=True, exist_ok=True)
         REPORT.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
-        print(f"{dataset}: {report['status']}", flush=True)
+        print(f"{dataset}: parity {report['parity_status']}, performance {report['performance_status']}", flush=True)
     print(REPORT)
     raise SystemExit(report["status"] != "PASS")
 

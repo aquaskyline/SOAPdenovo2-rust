@@ -2,6 +2,7 @@
 import hashlib
 import json
 import subprocess
+import shutil
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -15,7 +16,7 @@ REFERENCES = {
 
 def main():
     comparison = json.loads((RESULTS / "rust_comparison.json").read_text())
-    if comparison["status"] != "PASS":
+    if comparison.get("parity_status", comparison["status"]) != "PASS":
         raise SystemExit("native/Rust comparison has not passed")
     report = {"status": "PASS", "datasets": {}}
     for dataset, reference in REFERENCES.items():
@@ -23,7 +24,9 @@ def main():
         reports = {}
         for implementation in ("native", "rust"):
             output = WORK / implementation / dataset / "quast"
-            output.mkdir(parents=True, exist_ok=True)
+            if output.exists():
+                shutil.rmtree(output)
+            output.mkdir(parents=True)
             command = [
                 str(ROOT / "benchmarks/tools/venv/bin/python"),
                 str(ROOT / "benchmarks/tools/quast-5.3.0/quast.py"),
