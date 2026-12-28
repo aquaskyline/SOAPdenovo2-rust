@@ -341,7 +341,7 @@ pub unsafe fn crc32c_hardware_kmer(kmer: Kmer) -> ubyte8 {
         );
         return ((crc ^ 0xffffffff) as ::core::ffi::c_int) as ubyte8;
     }
-    #[cfg(not(all(target_arch = "aarch64", target_feature = "crc", target_endian = "little"))]
+    #[cfg(not(all(target_arch = "aarch64", target_feature = "crc", target_endian = "little")))]
     {
         let mut value = kmer;
         return crc32cTable(0, &raw mut value as *mut ::core::ffi::c_char, ::core::mem::size_of::<Kmer>() as size_t) as ubyte8;
