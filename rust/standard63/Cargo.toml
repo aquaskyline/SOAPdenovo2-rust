@@ -16,6 +16,9 @@ crate-type = ["staticlib", "rlib"]
 [[bin]]
 path = "src/main.rs"
 name = "main"
+[[bin]]
+path = "src/bin/hash_probe.rs"
+name = "hash_probe"
 [profile.release]
 lto = "fat"
 codegen-units = 1

@@ -324,13 +324,36 @@ pub unsafe extern "C" fn detectBestCRC32C() -> CRC32CFunctionPtr {
         );
     };
 }
+#[inline(always)]
+pub unsafe fn crc32c_hardware_kmer(kmer: Kmer) -> ubyte8 {
+    #[cfg(target_arch = "aarch64")]
+    {
+        let mut crc = 0u32;
+        core::arch::asm!(
+            "crc32x {crc:w}, {crc:w}, {word}",
+            crc = inout(reg) crc,
+            word = in(reg) kmer.high,
+        );
+        core::arch::asm!(
+            "crc32x {crc:w}, {crc:w}, {word}",
+            crc = inout(reg) crc,
+            word = in(reg) kmer.low,
+        );
+        return ((crc ^ 0xffffffff) as ::core::ffi::c_int) as ubyte8;
+    }
+    #[cfg(not(target_arch = "aarch64"))]
+    {
+        let mut value = kmer;
+        return crc32.expect("non-null function pointer")(
+            0 as uint32_t,
+            &raw mut value as *mut ::core::ffi::c_char,
+            ::core::mem::size_of::<Kmer>() as size_t,
+        ) as ubyte8;
+    }
+}
 #[no_mangle]
-pub unsafe extern "C" fn hash_kmer(mut kmer: Kmer) -> ubyte8 {
-    return crc32.expect("non-null function pointer")(
-        0 as uint32_t,
-        &raw mut kmer as *mut ::core::ffi::c_char,
-        ::core::mem::size_of::<Kmer>() as size_t,
-    ) as ubyte8;
+pub unsafe extern "C" fn hash_kmer(kmer: Kmer) -> ubyte8 {
+    crc32c_hardware_kmer(kmer)
 }
 #[no_mangle]
 pub unsafe extern "C" fn crc32c_Init() {
