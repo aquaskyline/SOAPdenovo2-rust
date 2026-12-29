@@ -8,7 +8,7 @@ For the complete installation, implementation, configuration, and benchmark guid
 
 ## Requirements and installation
 
-The validated configurations are macOS on Apple Silicon with HTSlib 1.25 and Debian Bookworm Linux on ARM64 and AMD64 with HTSlib 1.16. All use Rust/Cargo 1.100.1, `pkg-config`, zlib, Python 3, and `gzip`. No C/C++ toolchain is required for the current implementation.
+The validated configurations are macOS on Apple Silicon with HTSlib 1.25 and Debian Bookworm Linux on ARM64 and AMD64 with HTSlib 1.16. All use Rust/Cargo 1.100.1, `pkg-config`, zlib, Python 3, and `gzip`. No C/C++ toolchain is required to build the current implementation. Benchmark downloads also use `curl`; rebuilding QUAST's bundled minimap2 requires `make` and a C compiler. SRA Toolkit 3.4.1 is optional and used only when reconstructing the large reads from NCBI SRA objects.
 
 ```sh
 git checkout soapdenovo2-rust
@@ -188,14 +188,14 @@ The detailed guide describes these files and their use in downstream processing.
 
 ## Byte-identity evidence
 
-Both pinned datasets were assembled twice with each implementation using `K=63`, `-R`, `-F`, and 24 workers. The datasets are:
+Established native/Rust evidence covers E. coli and yeast, each assembled twice with `K=63`, `-R`, `-F`, and 24 workers. Four pinned datasets are configured for current Rust replicates and original/Rust differential testing:
 
 - *E. coli*: SRR447649, reference GCF_000005845.2 (ASM584v2).
 - Yeast: ERR1938683, reference GCF_000146045.2 (R64).
 - Arabidopsis: DRR001194, 16.96 Gb, reference GCF_000001735.4 (TAIR10.1).
 - Drosophila: DRR046857, 26.56 Gb, reference GCF_000001215.4 (Release 6 plus ISO1 MT).
 
-For each organism, 23 graph artifacts are compared between native and Rust. Replicates are also compared within each implementation. Only run-specific graph paths in `graph.scafStatistics` are normalized.
+For E. coli and yeast, 23 graph artifacts are compared between native and Rust, and replicates are compared within each implementation. The large differential cases record their artifact counts and hashes when completed. Only run-specific graph paths in `graph.scafStatistics` are normalized.
 
 Native and Rust produce these identical FASTA hashes:
 
@@ -250,7 +250,7 @@ python3 benchmarks/scripts/summarize.py --all-datasets --run-prefix current \
   --output-stem current-baseline
 ```
 
-The benchmark runner verifies binary/config/input hashes, executes fresh replicates under the `current` prefix, compares every artifact between replicates, and records timing and peak memory. It writes per-dataset `reproducibility.json` files and fresh QUAST reports under `benchmarks/results/current-quast/`.
+The benchmark runner verifies binary/config/input hashes, executes fresh replicates under the `current` prefix, compares final FASTA files and normalized statistics between replicates, and records timing and peak memory. It writes per-dataset `reproducibility.json` files and fresh QUAST reports under `benchmarks/results/current-quast/`. Evaluation automatically restores excluded tools with `download_data.py --tools-only`; that command can also be run independently without processing reads. See [benchmarks/README.md](benchmarks/README.md) for immutable S3 SRA URLs and checksums, exact FASTQ conversion settings, and gzip OS-byte normalization.
 
 Historical native/Rust reports are preserved in `benchmarks/results/rust_comparison.json` and `benchmarks/results/quast_comparison.json`. Additional 127-mer and sparse BAM/cache-reload comparisons are recorded in `benchmarks/results/compatibility_cases.json`.
 

@@ -1,6 +1,8 @@
 Installation of SOAPdenovo2-rust
 
-Requirements: Rust/Cargo 1.100.1, pkg-config, HTSlib, zlib, Python 3, and gzip. Validated on macOS Apple Silicon with HTSlib 1.25 and Debian Bookworm Linux ARM64/AMD64 with HTSlib 1.16.
+Requirements: Rust/Cargo 1.100.1, pkg-config, HTSlib, zlib, Python 3, and gzip. Validated on macOS Apple Silicon with HTSlib 1.25 and Debian Bookworm Linux ARM64/AMD64 with HTSlib 1.16. No C/C++ toolchain is required to build the current implementation.
+
+Benchmark downloads also require curl. Rebuilding QUAST's bundled minimap2 requires make and a C compiler. SRA Toolkit 3.4.1 is optional and used only for SRA-based reconstruction of the large reads.
 
 Build all executables from the repository root:
 
@@ -16,11 +18,13 @@ Restore excluded QUAST/minimap2 benchmark tools without downloading genome reads
 
     python3 benchmarks/scripts/download_data.py --tools-only
 
-The evaluation script runs this automatically. Remove executables and Cargo build artifacts:
+The evaluation script runs this automatically. Complete QUAST installations skip archive downloads; incomplete installations are repaired from the verified archive.
+
+Remove executables and Cargo build artifacts:
 
     make clean
 
-See README.md and docs/RUST.md for configuration, commands, implementation details, and benchmark reproduction instructions.
+See README.md and docs/RUST.md for configuration, commands, implementation details, and benchmark reproduction instructions. See benchmarks/README.md for SRA object URLs and checksums, FASTQ conversion settings, and gzip OS-byte normalization.
 
 For original/Rust differential verification, use a detached historical worktree and run benchmarks/scripts/check_compatibility_cases.py. Current test evidence covers 21 byte-identical 127-mer artifacts and 8 byte-identical sparse BAM/cache-reload artifacts.
 
