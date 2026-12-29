@@ -22,3 +22,6 @@ __pycache__/
 /native-sparse-*
 /kmer_probe-native
 /fib_probe-native
+/edge_cvg_stat.txt
+/edge_len_stat.txt
+/edge_num_stat.txt
