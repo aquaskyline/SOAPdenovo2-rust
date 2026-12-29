@@ -4,6 +4,7 @@ extern "C" {
     fn free(_: *mut ::core::ffi::c_void);
     fn realloc(__ptr: *mut ::core::ffi::c_void, __size: size_t) -> *mut ::core::ffi::c_void;
     fn abort() -> !;
+    #[cfg_attr(target_os = "linux", link_name = "stderr")]
     static mut __stderrp: *mut FILE;
     fn fprintf(_: *mut FILE, _: *const ::core::ffi::c_char, ...) -> ::core::ffi::c_int;
     fn createMem_manager(num_items: ::core::ffi::c_int, unit_size: size_t) -> *mut MEM_MANAGER;

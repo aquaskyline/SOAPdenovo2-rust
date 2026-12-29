@@ -2,6 +2,7 @@ use ::c2rust_bitfields;
 extern "C" {
     pub type __sFILEX;
     fn printf(_: *const ::core::ffi::c_char, ...) -> ::core::ffi::c_int;
+    #[cfg_attr(target_os = "linux", link_name = "stdout")]
     static mut __stdoutp: *mut FILE;
     fn fclose(_: *mut FILE) -> ::core::ffi::c_int;
     fn fflush(_: *mut FILE) -> ::core::ffi::c_int;

@@ -22,6 +22,9 @@ make
 python3 benchmarks/scripts/download_data.py
 RUN_ID_PREFIX=current bash benchmarks/scripts/run_benchmarks.sh
 RUN_ID=current1 QUAST_OUTPUT=benchmarks/results/current-quast bash benchmarks/scripts/evaluate.sh
+python3 benchmarks/scripts/summarize.py --all-datasets --run-prefix current \
+  --quast-root current-quast --build-manifest current-manifest.txt \
+  --output-stem current-baseline
 ```
 
 The default build uses `target-cpu=native` and link-time optimization. It includes the required macOS/ARM64 compatibility work: a synchronous fallback for AIO over gzip pipes, an HTSlib-backed legacy BAM reader, portable CRC selection, and a pre-arc parser buffer large enough for long arc records. FASTQ and BAM compatibility is checked by the dedicated differential cases below, not by the build itself.
@@ -35,7 +38,7 @@ map -s CONFIG -g PREFIX -K 63 -k 63 -p 24
 scaff -g PREFIX -F -p 24 -L 65 -G 50 -c 0.1 -C 2 -B 0.6 -N GENOME_SIZE
 ```
 
-Genome sizes used for statistics are 4,641,652 bp for *E. coli* and 12,157,105 bp for yeast. The runner refuses non-empty work/result directories and records every command, exit status, stdout/stderr, wall time and maximum resident set size.
+Genome sizes used for statistics are 4,641,652 bp for *E. coli*, 12,157,105 bp for yeast, 119,668,634 bp for Arabidopsis, and 143,706,478 bp for Drosophila. The runner refuses non-empty work/result directories and records every command, exit status, stdout/stderr, wall time and maximum resident set size.
 
 ## Reproducibility contract
 
@@ -92,6 +95,10 @@ python3 benchmarks/scripts/check_compatibility_cases.py
 The small cases are a 100-read full assembly using the 127-mer executable and a sparse BAM build with cache reload. The 127-mer case compares 21 artifacts; the sparse case compares 8 meaningful artifacts. All are byte-identical. Results and per-file SHA-256 values are recorded in `results/compatibility_cases.json` with `status=PASS`.
 
 Full Arabidopsis and Drosophila differential assemblies use `python3 benchmarks/scripts/check_compatibility_cases.py --datasets arabidopsis drosophila` and are recorded as `full_arabidopsis` and `full_drosophila` in the same report.
+
+## Linux Docker evidence
+
+`make test` passed in Debian Bookworm Docker on Linux ARM64 and AMD64. Native C/C++ and Rust assemblies matched 23 artifacts for E. coli and 23 for yeast on each architecture. AMD64 also matched 21 artifacts in the 127-mer case, and Rust sparse BAM/cache reload matched the eight established sparse artifacts. The gzip header OS byte is normalized only for the cross-platform sparse gzip comparison. See `results/linux_comparison.json` for per-platform hashes and environment details.
 
 To check the preserved native baseline without comparing it with the current Rust binary's hash:
 

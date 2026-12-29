@@ -328,6 +328,15 @@ pub unsafe extern "C" fn detectBestCRC32C() -> CRC32CFunctionPtr {
 }
 #[no_mangle]
 pub unsafe extern "C" fn hash_kmer(mut kmer: Kmer) -> ubyte8 {
+    #[cfg(all(target_arch = "x86_64", target_feature = "sse4.2", target_endian = "little"))]
+    {
+        let crc = core::arch::x86_64::_mm_crc32_u64(0, kmer.high1);
+        let crc = core::arch::x86_64::_mm_crc32_u64(crc, kmer.low1);
+        let crc = core::arch::x86_64::_mm_crc32_u64(crc, kmer.high2);
+        let crc = core::arch::x86_64::_mm_crc32_u64(crc, kmer.low2);
+        return ((crc as u32) as ::core::ffi::c_int) as ubyte8;
+    }
+    #[cfg(not(all(target_arch = "x86_64", target_feature = "sse4.2", target_endian = "little")))]
     return crc32.expect("non-null function pointer")(
         0 as uint32_t,
         &raw mut kmer as *mut ::core::ffi::c_char,

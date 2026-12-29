@@ -22,7 +22,9 @@ The validated local configuration is:
 - HTSlib 1.25 and zlib, discovered through `pkg-config`.
 - Python 3 for benchmark and manifest scripts.
 - `gzip` for compressed input.
-- No C/C++ toolchain is required.
+- No C/C++ toolchain is required for the current implementation.
+
+Debian Bookworm Linux is also validated on ARM64 and AMD64 with Rust/Cargo 1.100.1 and HTSlib 1.16. Linux uses the platform `stderr`, `stdout`, and `errno` symbols and matches native SSE4.2 CRC32C behavior on AMD64.
 
 The build uses `RUSTC_BOOTSTRAP=1` because the compatibility-first generated sources contain feature attributes. Normal use does not require C2Rust: the generated Rust sources are committed.
 
@@ -64,6 +66,7 @@ The tests cover:
 - Sparse graph compaction in both word sizes.
 - Seven-bit coverage and overlong-path boundary behavior.
 - ARM64 CRC output against the legacy table implementation.
+- Benchmark dataset selection, reference verification, QUAST organism modes, and four-dataset report generation.
 
 The `all`, `test`, and `clean` targets are phony, so the existing `rust/` source directory does not suppress execution. To remove build products and copied executables:
 
@@ -302,7 +305,7 @@ The pinned datasets are:
 | Arabidopsis | DRR001194 | GCF_000001735.4, TAIR10.1 |
 | Drosophila | DRR046857 | GCF_000001215.4, Release 6 plus ISO1 MT |
 
-Both use `K=63`, `-R`, `-F`, and 24 workers. The standard pipeline is `pregraph`, `contig`, `map`, and `scaff`, followed by two independent replicates per implementation.
+All four use `K=63`, `-R`, `-F`, and 24 workers. The standard pipeline is `pregraph`, `contig`, `map`, and `scaff`. The current benchmark runs two independent replicates per organism.
 
 For each organism, 23 graph artifacts are compared between native and Rust. Replicates are compared within each implementation. `graph.scafStatistics` differs only in the embedded graph prefix, which is normalized using the methodology recorded in `benchmarks/results/rust_comparison.json`.
 
@@ -367,13 +370,17 @@ The final report records `parity_status=PASS`, `performance_status=PASS`, and ov
 
 ## Reproduce the benchmarks
 
-Use a clean source tree and the pinned input files. Build native and Rust binaries, then run:
+Use a clean source tree and the pinned input files. Build the current executables, then run:
 
 ```sh
 make
 make test
+python3 benchmarks/scripts/download_data.py
 RUN_ID_PREFIX=current bash benchmarks/scripts/run_benchmarks.sh
 RUN_ID=current1 QUAST_OUTPUT=benchmarks/results/current-quast bash benchmarks/scripts/evaluate.sh
+python3 benchmarks/scripts/summarize.py --all-datasets --run-prefix current \
+  --quast-root current-quast --build-manifest current-manifest.txt \
+  --output-stem current-baseline
 ```
 
 The benchmark runner:
@@ -437,6 +444,27 @@ cmp benchmarks/work/compatibility/all_127mer/oracle/graph.scafSeq \
 ```
 
 `cmp` produces no output and exits successfully for identical files.
+
+## Linux Docker validation
+
+The `rust:1.100-bookworm` environment with Debian HTSlib 1.16 passed `make test` on Linux ARM64 and AMD64. Within each platform, original C/C++ and Rust assemblies matched all 23 graph artifacts for both E. coli and yeast. AMD64 also matched all 21 artifacts in the 127-mer case. Rust sparse BAM build and reload matched the eight established sparse artifacts; only the gzip header OS byte was normalized for the cross-platform gzip comparison.
+
+Evidence is stored in `benchmarks/results/linux_comparison.json`. To run the build and unit tests in Docker:
+
+```sh
+docker build --platform linux/arm64 -t soapdenovo-linux-test - <<'EOF'
+FROM rust:1.100-bookworm
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libhts-dev pkg-config zlib1g-dev python3 make git \
+    && rm -rf /var/lib/apt/lists/*
+EOF
+
+docker run --rm --platform linux/arm64 \
+  -v "$PWD:/workspace" -w /workspace \
+  soapdenovo-linux-test bash -c 'make clean && make test'
+```
+
+Use `--platform linux/amd64` for the AMD64 build. Run `make clean && make test` on macOS afterward to restore native executables when using a shared source-tree mount.
 
 ## Troubleshooting
 

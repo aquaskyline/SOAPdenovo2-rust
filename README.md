@@ -8,7 +8,7 @@ For the complete installation, implementation, configuration, and benchmark guid
 
 ## Requirements and installation
 
-The validated configuration is macOS on Apple Silicon, Rust/Cargo 1.100.1, `pkg-config`, HTSlib 1.25, zlib, Python 3, and `gzip`. No C/C++ toolchain is required.
+The validated configurations are macOS on Apple Silicon with HTSlib 1.25 and Debian Bookworm Linux on ARM64 and AMD64 with HTSlib 1.16. All use Rust/Cargo 1.100.1, `pkg-config`, zlib, Python 3, and `gzip`. No C/C++ toolchain is required for the current implementation.
 
 ```sh
 git checkout soapdenovo2-rust
@@ -242,8 +242,12 @@ Use a clean source tree and the pinned inputs:
 ```sh
 make
 make test
+python3 benchmarks/scripts/download_data.py
 RUN_ID_PREFIX=current bash benchmarks/scripts/run_benchmarks.sh
 RUN_ID=current1 QUAST_OUTPUT=benchmarks/results/current-quast bash benchmarks/scripts/evaluate.sh
+python3 benchmarks/scripts/summarize.py --all-datasets --run-prefix current \
+  --quast-root current-quast --build-manifest current-manifest.txt \
+  --output-stem current-baseline
 ```
 
 The benchmark runner verifies binary/config/input hashes, executes fresh replicates under the `current` prefix, compares every artifact between replicates, and records timing and peak memory. It writes per-dataset `reproducibility.json` files and fresh QUAST reports under `benchmarks/results/current-quast/`.
@@ -281,6 +285,12 @@ To validate the preserved native baseline independently:
 ```sh
 python3 benchmarks/scripts/check_reproducibility.py all --historical
 ```
+
+## Linux validation
+
+Debian Bookworm Docker images with Rust 1.100.1 and HTSlib 1.16 passed `make test` on Linux ARM64 and AMD64. On each architecture, native C/C++ and Rust E. coli and yeast assemblies produced 23 byte-identical graph artifacts per organism. AMD64 also passed the 21-artifact 127-mer differential case. Rust BAM input and cache reload produced all eight established sparse artifacts, with only the gzip header OS byte normalized.
+
+The per-platform artifact hashes and environment are recorded in `benchmarks/results/linux_comparison.json`. The Linux build maps Darwin-only stream and `errno` symbols to their glibc equivalents, handles `c_char` signedness correctly, and reproduces native SSE4.2 CRC32C hashing on AMD64.
 
 ## Implementation and optimization
 

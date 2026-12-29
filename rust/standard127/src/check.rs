@@ -1,5 +1,6 @@
 extern "C" {
     pub type __sFILEX;
+    #[cfg_attr(target_os = "linux", link_name = "stderr")]
     static mut __stderrp: *mut FILE;
     fn fclose(_: *mut FILE) -> ::core::ffi::c_int;
     fn fgetc(_: *mut FILE) -> ::core::ffi::c_int;

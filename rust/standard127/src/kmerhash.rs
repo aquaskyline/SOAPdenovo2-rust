@@ -1,5 +1,6 @@
 extern "C" {
     pub type __sFILEX;
+    #[cfg_attr(target_os = "linux", link_name = "stderr")]
     static mut __stderrp: *mut FILE;
     fn fprintf(_: *mut FILE, _: *const ::core::ffi::c_char, ...) -> ::core::ffi::c_int;
     fn sqrt(_: ::core::ffi::c_double) -> ::core::ffi::c_double;

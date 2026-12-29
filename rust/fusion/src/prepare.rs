@@ -1,5 +1,6 @@
 extern "C" {
     pub type __sFILEX;
+    #[cfg_attr(target_os = "linux", link_name = "stderr")]
     static mut __stderrp: *mut FILE;
     fn fclose(_: *mut FILE) -> ::core::ffi::c_int;
     fn fgets(
@@ -41,6 +42,7 @@ extern "C" {
     static mut overlaplen: ::core::ffi::c_int;
     static mut graphfile: *mut ::core::ffi::c_char;
     static mut ctg_file: *mut ::core::ffi::c_char;
+    #[cfg(not(target_os = "linux"))]
     fn __toupper(_: __darwin_ct_rune_t) -> __darwin_ct_rune_t;
 }
 pub type __int64_t = i64;
@@ -105,6 +107,17 @@ pub struct io_ctg {
 }
 pub type IO_CTG = io_ctg;
 pub const __DARWIN_NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
+#[cfg(target_os = "linux")]
+#[no_mangle]
+#[inline]
+#[linkage = "external"]
+pub unsafe extern "C" fn toupper(mut _c: ::core::ffi::c_int) -> ::core::ffi::c_int {
+    if _c >= b'a' as ::core::ffi::c_int && _c <= b'z' as ::core::ffi::c_int {
+        return _c - (b'a' - b'A') as ::core::ffi::c_int;
+    }
+    return _c;
+}
+#[cfg(not(target_os = "linux"))]
 #[no_mangle]
 #[inline]
 #[linkage = "external"]

@@ -2,6 +2,7 @@ use ::c2rust_bitfields;
 extern "C" {
     pub type __sFILEX;
     pub type __tamFile_t;
+    #[cfg_attr(target_os = "linux", link_name = "stderr")]
     static mut __stderrp: *mut FILE;
     fn fclose(_: *mut FILE) -> ::core::ffi::c_int;
     fn fgets(

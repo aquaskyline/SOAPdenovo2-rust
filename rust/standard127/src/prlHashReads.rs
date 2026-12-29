@@ -3,6 +3,7 @@ extern "C" {
     pub type __sFILEX;
     pub type __tamFile_t;
     pub type iovec;
+    #[cfg_attr(target_os = "linux", link_name = "stderr")]
     static mut __stderrp: *mut FILE;
     fn fclose(_: *mut FILE) -> ::core::ffi::c_int;
     fn fprintf(_: *mut FILE, _: *const ::core::ffi::c_char, ...) -> ::core::ffi::c_int;
@@ -49,6 +50,7 @@ extern "C" {
         _: pthread_t,
         _: *mut *mut ::core::ffi::c_void,
     ) -> ::core::ffi::c_int;
+    #[cfg_attr(target_os = "linux", link_name = "__errno_location")]
     fn __error() -> *mut ::core::ffi::c_int;
     fn init_kmerset(
         init_size: ubyte8,

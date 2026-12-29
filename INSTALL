@@ -1,6 +1,6 @@
 Installation of SOAPdenovo2-rust
 
-Requirements: Rust/Cargo 1.100.1, pkg-config, HTSlib, zlib, Python 3, and gzip.
+Requirements: Rust/Cargo 1.100.1, pkg-config, HTSlib, zlib, Python 3, and gzip. Validated on macOS Apple Silicon with HTSlib 1.25 and Debian Bookworm Linux ARM64/AMD64 with HTSlib 1.16.
 
 Build all executables from the repository root:
 

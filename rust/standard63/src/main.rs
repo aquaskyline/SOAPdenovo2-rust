@@ -14,6 +14,7 @@ use ::standard63;
 extern "C" {
     pub type __sFILEX;
     pub type __tamFile_t;
+    #[cfg_attr(target_os = "linux", link_name = "stderr")]
     static mut __stderrp: *mut FILE;
     fn fprintf(_: *mut FILE, _: *const ::core::ffi::c_char, ...) -> ::core::ffi::c_int;
     fn sprintf(

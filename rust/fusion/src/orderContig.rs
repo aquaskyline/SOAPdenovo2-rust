@@ -4,7 +4,9 @@ extern "C" {
     pub type fibheap;
     pub type fibheap_el;
     fn printf(_: *const ::core::ffi::c_char, ...) -> ::core::ffi::c_int;
+    #[cfg_attr(target_os = "linux", link_name = "stdout")]
     static mut __stdoutp: *mut FILE;
+    #[cfg_attr(target_os = "linux", link_name = "stderr")]
     static mut __stderrp: *mut FILE;
     fn fclose(_: *mut FILE) -> ::core::ffi::c_int;
     fn fflush(_: *mut FILE) -> ::core::ffi::c_int;
