@@ -6,7 +6,7 @@ ROOT=$(cd "$(dirname "$0")/../.." && pwd)
 cd "$ROOT"
 
 if [[ $# -ne 2 ]]; then
-  echo "Usage: $0 <ecoli|yeast> <run_id>" >&2
+  echo "Usage: $0 <ecoli|yeast|arabidopsis|drosophila> <run_id>" >&2
   exit 2
 fi
 

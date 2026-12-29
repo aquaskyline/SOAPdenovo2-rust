@@ -20,7 +20,7 @@ for dataset in ${DATASETS:-ecoli yeast arabidopsis drosophila}; do
       ;;
     arabidopsis)
       reference=benchmarks/data/arabidopsis/GCF_000001735.4_TAIR10.1_genomic.fna.gz
-      organism_option=--fungus
+      organism_option=
       ;;
     drosophila)
       reference=benchmarks/data/drosophila/GCF_000001215.4_Release_6_plus_ISO1_MT_genomic.fna.gz

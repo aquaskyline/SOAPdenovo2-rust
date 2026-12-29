@@ -16,6 +16,7 @@ SOAPdenovo-fusion: FORCE
 	cp rust/fusion/target/release/main $@
 
 test: all
+	python3 -m unittest discover -s benchmarks/tests -v
 	cargo test --release --manifest-path rust/sparse/Cargo.toml
 	cargo test --release --manifest-path rust/sparse/Cargo.toml --features mer127
 	RUSTC_BOOTSTRAP=1 cargo test --release --manifest-path rust/standard63/Cargo.toml --bin hash_probe

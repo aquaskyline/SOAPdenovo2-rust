@@ -11,6 +11,8 @@
 target/
 *.log
 *.profraw
+__pycache__/
+*.pyc
 /native-work/
 /rust-work/
 /verify-work/

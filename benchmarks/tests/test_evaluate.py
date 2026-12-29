@@ -1,0 +1,69 @@
+import json
+import os
+import shutil
+import subprocess
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+class EvaluateTest(unittest.TestCase):
+    def test_only_yeast_enables_fungus_mode(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            scripts = root / "benchmarks/scripts"
+            scripts.mkdir(parents=True)
+            shutil.copy(ROOT / "benchmarks/scripts/evaluate.sh", scripts / "evaluate.sh")
+            (scripts / "verify_inputs.py").write_text("")
+
+            python = root / "benchmarks/tools/venv/bin/python"
+            python.parent.mkdir(parents=True)
+            python.write_text("""#!/usr/bin/env python3
+import json
+import os
+import sys
+from pathlib import Path
+args = sys.argv[1:]
+output = Path(args[args.index('--output-dir') + 1])
+output.mkdir(parents=True)
+(output / 'report.tsv').write_text('report\\n')
+capture = Path(os.environ['CAPTURE_DIR']) / (output.name + '.json')
+capture.write_text(json.dumps(args))
+""")
+            python.chmod(0o755)
+
+            capture = root / "captured"
+            capture.mkdir()
+            for dataset in ("ecoli", "yeast", "arabidopsis", "drosophila"):
+                result = root / f"benchmarks/results/{dataset}/current1"
+                result.mkdir(parents=True)
+                (result / "graph.contig").write_text(">contig\nA\n")
+                (result / "graph.scafSeq").write_text(">scaffold\nA\n")
+
+            environment = dict(
+                os.environ,
+                CAPTURE_DIR=str(capture),
+                RUN_ID="current1",
+                QUAST_OUTPUT="quast-output",
+            )
+            subprocess.run(
+                ["bash", str(scripts / "evaluate.sh")],
+                cwd=root,
+                env=environment,
+                check=True,
+                stdout=subprocess.DEVNULL,
+            )
+            observed = {
+                dataset: "--fungus" in json.loads((capture / f"{dataset}.json").read_text())
+                for dataset in ("ecoli", "yeast", "arabidopsis", "drosophila")
+            }
+            self.assertEqual(
+                observed,
+                {"ecoli": False, "yeast": True, "arabidopsis": False, "drosophila": False},
+            )
+
+
+if __name__ == "__main__":
+    unittest.main()
