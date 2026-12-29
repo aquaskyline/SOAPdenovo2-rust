@@ -94,7 +94,7 @@ SOAPdenovo-127mer:
 	@$(CXX) $(CFLAGS) sparsePregraph/*.o standardPregraph/*.o $(LIBPATH) $(LIBS) $(EXTRA_FLAGS) -o SOAPdenovo-127mer
 endif
 
-clean:
+clean: rust-clean
 	@$(MAKE) -C sparsePregraph clean
 	@$(MAKE) -C standardPregraph clean
 	@$(MAKE) -C fusion clean
