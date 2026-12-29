@@ -383,6 +383,8 @@ python3 benchmarks/scripts/summarize.py --all-datasets --run-prefix current \
   --output-stem current-baseline
 ```
 
+`evaluate.sh` automatically runs `python3 benchmarks/scripts/download_data.py --tools-only` to restore excluded third-party tools without processing genome reads. A complete QUAST installation skips archive download; completeness requires `quast.py` and `quast_libs/minimap2/Makefile`. Incomplete installations are replaced from the verified archive using staged extraction. Existing Python and minimap2 installations are reused, while missing components are installed or rebuilt.
+
 The benchmark runner:
 
 1. Verifies binary/config/input hashes and requires a current build manifest.

@@ -12,7 +12,11 @@ Run the complete test suite:
 
     make test
 
-Remove executables and Cargo build artifacts:
+Restore excluded QUAST/minimap2 benchmark tools without downloading genome reads:
+
+    python3 benchmarks/scripts/download_data.py --tools-only
+
+The evaluation script runs this automatically. Remove executables and Cargo build artifacts:
 
     make clean
 

@@ -3,6 +3,7 @@ import csv
 import gzip
 import hashlib
 import platform
+import shutil
 import subprocess
 import sys
 import tarfile
@@ -146,15 +147,39 @@ def reference_stats(path):
     return sequences, bases
 
 
+def quast_installation_complete(target=None):
+    if target is None:
+        target = ROOT / "benchmarks/tools/quast-5.3.0"
+    return (target / "quast.py").is_file() and (target / "quast_libs/minimap2/Makefile").is_file()
+
+
 def extract_quast(archive):
     target = ROOT / "benchmarks/tools/quast-5.3.0"
-    if (target / "quast.py").exists():
+    if quast_installation_complete(target):
         return
     target.parent.mkdir(parents=True, exist_ok=True)
+    staging = target.with_name(target.name + ".tmp")
+    backup = target.with_name(target.name + ".backup")
+    for path in (staging, backup):
+        if path.exists():
+            shutil.rmtree(path)
+    staging.mkdir()
     with tarfile.open(archive, "r:gz") as bundle:
-        bundle.extractall(target.parent, filter="data")
-    if not (target / "quast.py").is_file():
-        raise RuntimeError("QUAST archive did not contain quast-5.3.0/quast.py")
+        bundle.extractall(staging, filter="data")
+    extracted = staging / target.name
+    if not quast_installation_complete(extracted):
+        raise RuntimeError("QUAST archive is missing quast.py or minimap2 sources")
+    if target.exists():
+        target.replace(backup)
+    try:
+        extracted.replace(target)
+    except Exception:
+        if backup.exists() and not target.exists():
+            backup.replace(target)
+        raise
+    if backup.exists():
+        shutil.rmtree(backup)
+    staging.rmdir()
 
 
 def setup_python_tools():
@@ -162,12 +187,19 @@ def setup_python_tools():
     python = venv / "bin/python"
     if not python.exists():
         subprocess.run([sys.executable, "-m", "venv", str(venv)], check=True)
-    subprocess.run([str(venv / "bin/pip"), "install", "setuptools==80.9.0"], check=True)
+    installed = subprocess.run(
+        [str(python), "-m", "pip", "show", "setuptools"],
+        capture_output=True,
+        text=True,
+    )
+    if installed.returncode != 0 or "Version: 80.9.0" not in installed.stdout:
+        subprocess.run([str(venv / "bin/pip"), "install", "setuptools==80.9.0"], check=True)
     minimap = ROOT / "benchmarks/tools/quast-5.3.0/quast_libs/minimap2"
-    command = ["make", "-C", str(minimap), "-j24"]
-    if platform.machine().lower() in ("arm64", "aarch64"):
-        command.append("aarch64=1")
-    subprocess.run(command, check=True)
+    if not (minimap / "minimap2").is_file():
+        command = ["make", "-C", str(minimap), "-j24"]
+        if platform.machine().lower() in ("arm64", "aarch64"):
+            command.append("aarch64=1")
+        subprocess.run(command, check=True)
     version = subprocess.run([
         str(python), str(ROOT / "benchmarks/tools/quast-5.3.0/quast.py"), "--version"
     ], check=True, capture_output=True, text=True).stdout
@@ -176,7 +208,17 @@ def setup_python_tools():
 
 
 def main():
-    entries = list(csv.DictReader(MANIFEST.open(), delimiter="\t"))
+    tools_only = sys.argv[1:] == ["--tools-only"]
+    if len(sys.argv) > 1 and not tools_only:
+        raise SystemExit("Usage: download_data.py [--tools-only]")
+    with MANIFEST.open() as handle:
+        entries = list(csv.DictReader(handle, delimiter="\t"))
+    if tools_only:
+        entries = [entry for entry in entries if entry["kind"] == "quast"]
+        if quast_installation_complete():
+            setup_python_tools()
+            print("third-party benchmark tools are ready", flush=True)
+            return
     downloaded = {}
     rows = []
     for entry in entries:
@@ -189,6 +231,9 @@ def main():
         if entry["kind"] == "quast":
             extract_quast(path)
     setup_python_tools()
+    if tools_only:
+        print("third-party benchmark tools are ready", flush=True)
+        return
     for dataset in ("ecoli", "yeast", "arabidopsis", "drosophila"):
         stats = validate_pair(
             downloaded[("fastq", dataset, "1")],

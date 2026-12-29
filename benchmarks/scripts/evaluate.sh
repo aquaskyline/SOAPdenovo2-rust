@@ -4,6 +4,8 @@ export LC_ALL=C
 ROOT=$(cd "$(dirname "$0")/../.." && pwd)
 cd "$ROOT"
 
+python3 benchmarks/scripts/download_data.py --tools-only
+
 RUN_ID=${RUN_ID:-run1}
 QUAST_OUTPUT=${QUAST_OUTPUT:-}
 

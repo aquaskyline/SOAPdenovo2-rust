@@ -52,6 +52,8 @@ python3 benchmarks/scripts/summarize.py --all-datasets --run-prefix current \
 
 The default build uses `target-cpu=native` and link-time optimization. It includes the required macOS/ARM64 compatibility work: a synchronous fallback for AIO over gzip pipes, an HTSlib-backed legacy BAM reader, portable CRC selection, and a pre-arc parser buffer large enough for long arc records. FASTQ and BAM compatibility is checked by the dedicated differential cases below, not by the build itself.
 
+To restore only the excluded third-party tools without downloading or validating genome reads, run `python3 benchmarks/scripts/download_data.py --tools-only`. `evaluate.sh` invokes this automatically before evaluation. A complete QUAST installation skips archive download; completeness requires `quast.py` and `quast_libs/minimap2/Makefile`. Incomplete installations are replaced from the verified archive using staged extraction. Existing Python and minimap2 installations are reused, while missing components are installed or rebuilt.
+
 The assembly runs use `SOAPdenovo-63mer`, `K=63`, 24 threads, repeat resolution (`-R`), and gap filling (`-F`). Memory allocation remains dynamic. Each dataset runs independently twice with these exact stage commands:
 
 ```text
