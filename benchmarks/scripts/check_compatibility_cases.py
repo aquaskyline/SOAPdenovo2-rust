@@ -68,7 +68,7 @@ def compare(name, suffixes):
 def all_127mer():
     name = "all_127mer"
     oracle_out, rust_out = prepare_case(name)
-    config = ROOT / "benchmarks/work/compat/small.config"
+    config = ROOT / "benchmarks/fixtures/small.config"
     if not config.is_file():
         raise RuntimeError(f"missing paired-read fixture: {config}")
     for implementation, binary, output in (

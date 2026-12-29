@@ -68,7 +68,7 @@ The tests cover:
 - Sparse graph compaction in both word sizes.
 - Seven-bit coverage and overlong-path boundary behavior.
 - ARM64 CRC output against the legacy table implementation.
-- Eleven Python regression tests covering dataset selection, reference verification, QUAST modes and bootstrap, partial-installation repair, evaluation ordering, and four-dataset report generation.
+- Twelve Python regression tests covering dataset selection, reference verification, QUAST modes and bootstrap, partial-installation repair, evaluation ordering, fixture completeness, and four-dataset report generation.
 
 The `all`, `test`, and `clean` targets are phony, so the existing `rust/` source directory does not suppress execution. To remove build products and copied executables:
 

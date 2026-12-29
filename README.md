@@ -256,7 +256,7 @@ Historical native/Rust reports are preserved in `benchmarks/results/rust_compari
 
 ## Additional original/Rust compatibility cases
 
-Two additional differential cases compare the historical C/C++ implementation with the current Rust build:
+Two additional differential cases compare the historical C/C++ implementation with the current Rust build using tracked fixtures:
 
 1. A 100-read paired-end full assembly using the 127-mer executable: 21 graph artifacts are byte-identical.
 2. Sparse pregraph using BAM input followed by a native cache reload: 8 meaningful artifacts are byte-identical.

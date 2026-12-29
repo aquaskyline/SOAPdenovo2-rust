@@ -119,7 +119,7 @@ make
 python3 benchmarks/scripts/check_compatibility_cases.py
 ```
 
-The small cases are a 100-read full assembly using the 127-mer executable and a sparse BAM build with cache reload. The 127-mer case compares 21 artifacts; the sparse case compares 8 meaningful artifacts. All are byte-identical. Results and per-file SHA-256 values are recorded in `results/compatibility_cases.json` with `status=PASS`.
+The small cases use tracked fixtures: a 100-read full assembly using the 127-mer executable and a sparse BAM build with cache reload. The 127-mer case compares 21 artifacts; the sparse case compares 8 meaningful artifacts. All are byte-identical. Results and per-file SHA-256 values are recorded in `results/compatibility_cases.json` with `status=PASS`.
 
 Full Arabidopsis and Drosophila differential assemblies use `python3 benchmarks/scripts/check_compatibility_cases.py --datasets arabidopsis drosophila`. Completed cases are recorded as `full_arabidopsis` and `full_drosophila` with per-file hashes and native/Rust wall times in the same report.
 
