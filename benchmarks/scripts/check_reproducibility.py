@@ -40,7 +40,7 @@ def check_dataset(dataset, root=ROOT, run_prefix="run", historical=False):
             fail(f"{run_id}: completion marker is missing")
 
     provenance = []
-    for run_id in ("run1", "run2"):
+    for run_id in (f"{run_prefix}1", f"{run_prefix}2"):
         path = result_root / run_id / "provenance.sha256"
         if not path.is_file():
             fail(f"{run_id}: provenance is missing")
@@ -58,7 +58,7 @@ def check_dataset(dataset, root=ROOT, run_prefix="run", historical=False):
 
     for suffix in ("contig", "scafSeq"):
         values = []
-        for run_id in ("run1", "run2"):
+        for run_id in (f"{run_prefix}1", f"{run_prefix}2"):
             path = result_root / run_id / f"graph.{suffix}"
             if not path.is_file():
                 fail(f"{run_id}: graph.{suffix} is missing")
@@ -77,7 +77,7 @@ def check_dataset(dataset, root=ROOT, run_prefix="run", historical=False):
             fail(f"graph.{suffix} differs")
 
     normalized = []
-    for run_id in ("run1", "run2"):
+    for run_id in (f"{run_prefix}1", f"{run_prefix}2"):
         path = result_root / run_id / "graph.scafStatistics"
         if not path.is_file():
             fail(f"{run_id}: graph.scafStatistics is missing")
@@ -105,8 +105,8 @@ def check_dataset(dataset, root=ROOT, run_prefix="run", historical=False):
 
 
 def main():
-    if len(sys.argv) < 2 or sys.argv[1] not in ("ecoli", "yeast", "all"):
-        raise SystemExit("Usage: check_reproducibility.py <ecoli|yeast|all> [--run-prefix PREFIX] [--historical]")
+    if len(sys.argv) < 2 or sys.argv[1] not in ("ecoli", "yeast", "arabidopsis", "drosophila", "all"):
+        raise SystemExit("Usage: check_reproducibility.py <ecoli|yeast|arabidopsis|drosophila|all> [--run-prefix PREFIX] [--historical]")
     historical = "--historical" in sys.argv
     run_prefix = "run"
     if "--run-prefix" in sys.argv:
@@ -114,7 +114,7 @@ def main():
         if index + 1 >= len(sys.argv):
             raise SystemExit("--run-prefix requires a value")
         run_prefix = sys.argv[index + 1]
-    datasets = ("ecoli", "yeast") if sys.argv[1] == "all" else (sys.argv[1],)
+    datasets = ("ecoli", "yeast", "arabidopsis", "drosophila") if sys.argv[1] == "all" else (sys.argv[1],)
     reports = [check_dataset(dataset, run_prefix=run_prefix, historical=historical) for dataset in datasets]
     if any(report["status"] != "PASS" for report in reports):
         raise SystemExit(1)

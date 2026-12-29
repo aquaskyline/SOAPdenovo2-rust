@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+import argparse
 import hashlib
 import json
 import os
@@ -86,17 +87,40 @@ def sparse_bam_reload():
     return compare(name, ["sparse.edge", "edge.gz", "vertex", "preGraphBasic", "preArc", "markOnEdge", "path", "kmerFreq"])
 
 
+def full_dataset(dataset):
+    name = f"full_{dataset}"
+    oracle_out, rust_out = prepare_case(name)
+    config = ROOT / f"benchmarks/config/{dataset}.config"
+    genome_size = {"arabidopsis": 119668634, "drosophila": 143706478}[dataset]
+    for binary, output in ((ORACLE / "SOAPdenovo-63mer", oracle_out), (ROOT / "SOAPdenovo-63mer", rust_out)):
+        run([binary, "all", "-s", config, "-K", "63", "-R", "-F", "-p", "24", "-N", str(genome_size), "-o", output / "graph"], output, "all")
+    return compare(name, sorted({p.name.removeprefix("graph.") for p in oracle_out.glob("graph*")}))
+
+
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--datasets", nargs="+", choices=("arabidopsis", "drosophila"), default=[])
+    args = parser.parse_args()
     for binary in (ORACLE / "SOAPdenovo-63mer", ORACLE / "SOAPdenovo-127mer", ROOT / "SOAPdenovo-63mer", ROOT / "SOAPdenovo-127mer"):
         if not binary.is_file():
             raise SystemExit(f"missing compatibility binary: {binary}")
     report = {"status": "PASS", "cases": {}}
+    if REPORT.exists():
+        report = json.loads(REPORT.read_text())
     for name, test in (("all_127mer", all_127mer), ("sparse_bam_reload", sparse_bam_reload)):
         result = test()
         report["cases"][name] = result
         if not result["identical"]:
             report["status"] = "FAIL"
         print(f"{name}: {'IDENTICAL' if result['identical'] else 'DIFFERENT'}")
+    for dataset in args.datasets:
+        name = f"full_{dataset}"
+        result = full_dataset(dataset)
+        report["cases"][name] = result
+        if not result["identical"]:
+            report["status"] = "FAIL"
+        print(f"{name}: {'IDENTICAL' if result['identical'] else 'DIFFERENT'}", flush=True)
+    report["status"] = "PASS" if all(case["identical"] for case in report["cases"].values()) else "FAIL"
     REPORT.parent.mkdir(parents=True, exist_ok=True)
     REPORT.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
     print(REPORT)

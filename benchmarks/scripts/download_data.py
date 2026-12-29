@@ -189,7 +189,7 @@ def main():
         if entry["kind"] == "quast":
             extract_quast(path)
     setup_python_tools()
-    for dataset in ("ecoli", "yeast"):
+    for dataset in ("ecoli", "yeast", "arabidopsis", "drosophila"):
         stats = validate_pair(
             downloaded[("fastq", dataset, "1")],
             downloaded[("fastq", dataset, "2")],

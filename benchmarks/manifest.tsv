@@ -6,3 +6,9 @@ fastq	yeast	2	benchmarks/data/yeast/ERR1938683_2.fastq.gz	https://ftp.sra.ebi.ac
 reference	ecoli	-	benchmarks/data/ecoli/GCF_000005845.2_ASM584v2_genomic.fna.gz	https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/005/845/GCF_000005845.2_ASM584v2/GCF_000005845.2_ASM584v2_genomic.fna.gz	c13d459b5caa702ff7e1f26fe44b8ad7
 reference	yeast	-	benchmarks/data/yeast/GCF_000146045.2_R64_genomic.fna.gz	https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/146/045/GCF_000146045.2_R64/GCF_000146045.2_R64_genomic.fna.gz	88c38b957b721dfc50e6c4df03b6242e
 quast	quast	-	benchmarks/tools/quast-5.3.0.tar.gz	https://github.com/ablab/quast/releases/download/quast_5.3.0/quast-5.3.0.tar.gz	426ab6242b6c7ff26caf63f19736d956
+fastq	arabidopsis	1	benchmarks/data/arabidopsis/DRR001194_1.fastq.gz	https://ftp.sra.ebi.ac.uk/vol1/fastq/DRR001/DRR001194/DRR001194_1.fastq.gz	d5a9bb9211e364186f740782fda73533
+fastq	arabidopsis	2	benchmarks/data/arabidopsis/DRR001194_2.fastq.gz	https://ftp.sra.ebi.ac.uk/vol1/fastq/DRR001/DRR001194/DRR001194_2.fastq.gz	c96e031063048a7fe035a5b5e2399b2a
+reference	arabidopsis	-	benchmarks/data/arabidopsis/GCF_000001735.4_TAIR10.1_genomic.fna.gz	https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/001/735/GCF_000001735.4_TAIR10.1/GCF_000001735.4_TAIR10.1_genomic.fna.gz
+fastq	drosophila	1	benchmarks/data/drosophila/DRR046857_1.fastq.gz	https://ftp.sra.ebi.ac.uk/vol1/fastq/DRR046/DRR046857/DRR046857_1.fastq.gz	ff4faf19c5b3472c1856033a57bf5e43
+fastq	drosophila	2	benchmarks/data/drosophila/DRR046857_2.fastq.gz	https://ftp.sra.ebi.ac.uk/vol1/fastq/DRR046/DRR046857/DRR046857_2.fastq.gz	d5dd9ca2a2e57edc0f8141f55044d0d5
+reference	drosophila	-	benchmarks/data/drosophila/GCF_000001215.4_Release_6_plus_ISO1_MT_genomic.fna.gz	https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/001/215/GCF_000001215.4_Release_6_plus_ISO1_MT/GCF_000001215.4_Release_6_plus_ISO1_MT_genomic.fna.gz

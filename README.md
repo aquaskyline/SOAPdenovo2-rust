@@ -192,6 +192,8 @@ Both pinned datasets were assembled twice with each implementation using `K=63`,
 
 - *E. coli*: SRR447649, reference GCF_000005845.2 (ASM584v2).
 - Yeast: ERR1938683, reference GCF_000146045.2 (R64).
+- Arabidopsis: DRR001194, 16.96 Gb, reference GCF_000001735.4 (TAIR10.1).
+- Drosophila: DRR046857, 26.56 Gb, reference GCF_000001215.4 (Release 6 plus ISO1 MT).
 
 For each organism, 23 graph artifacts are compared between native and Rust. Replicates are also compared within each implementation. Only run-specific graph paths in `graph.scafStatistics` are normalized.
 
@@ -264,7 +266,15 @@ make
 python3 benchmarks/scripts/check_compatibility_cases.py
 ```
 
-The report is `benchmarks/results/compatibility_cases.json`, with `status=PASS` and per-file SHA-256 values. Set `ORACLE_ROOT` to use an existing historical build at a different path.
+The report is `benchmarks/results/compatibility_cases.json`, with per-file SHA-256 values. Set `ORACLE_ROOT` to use an existing historical build at a different path.
+
+Full-dataset differential testing for Arabidopsis and Drosophila uses:
+
+```sh
+python3 benchmarks/scripts/check_compatibility_cases.py --datasets arabidopsis drosophila
+```
+
+These cases use the configurations in `benchmarks/config/arabidopsis.config` and `benchmarks/config/drosophila.config` and record `full_arabidopsis` and `full_drosophila` in the same report.
 
 To validate the preserved native baseline independently:
 

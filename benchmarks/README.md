@@ -8,6 +8,8 @@ This harness builds and benchmarks SOAPdenovo2 on the local Apple M3 Ultra (24 p
 |---|---|---|---|
 | *Escherichia coli* K-12 MG1655 | [SRR447649](https://www.ebi.ac.uk/ena/browser/view/SRR447649) / SRX131047 | 1,373,828 pairs, 2×101 bp, 277,513,256 bases | [GCF_000005845.2 ASM584v2](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_000005845.2/) |
 | *Saccharomyces cerevisiae* S288C | [ERR1938683](https://www.ebi.ac.uk/ena/browser/view/ERR1938683) | 3,318,467 pairs, 2×150 bp, 995,540,100 bases | [GCF_000146045.2 R64](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_000146045.2/) |
+| *Arabidopsis thaliana* 18J1 | [DRR001194](https://www.ebi.ac.uk/ena/browser/view/DRR001194) | 83,949,135 pairs, 16,957,725,270 bases, 12.57 GB compressed | [GCF_000001735.4 TAIR10.1](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_000001735.4/) |
+| *Drosophila melanogaster* mixed_ND2_22 | [DRR046857](https://www.ebi.ac.uk/ena/browser/view/DRR046857) | 132,781,903 pairs, 26,556,380,600 bases, 20.51 GB compressed | [GCF_000001215.4 Release 6 plus ISO1 MT](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_000001215.4/) |
 
 `manifest.tsv` pins the ENA/NCBI URLs and published MD5 checksums. The downloader resumes partial transfers, retries from byte zero after corruption, checks gzip integrity, validates every FASTQ record and mate name, and records SHA-256 checksums and observed input statistics in `results/data/manifest.tsv`.
 
@@ -87,7 +89,9 @@ make
 python3 benchmarks/scripts/check_compatibility_cases.py
 ```
 
-The cases are a 100-read full assembly using the 127-mer executable and a sparse BAM build with cache reload. The 127-mer case compares 21 artifacts; the sparse case compares 8 meaningful artifacts. All are byte-identical. Results and per-file SHA-256 values are recorded in `results/compatibility_cases.json` with `status=PASS`.
+The small cases are a 100-read full assembly using the 127-mer executable and a sparse BAM build with cache reload. The 127-mer case compares 21 artifacts; the sparse case compares 8 meaningful artifacts. All are byte-identical. Results and per-file SHA-256 values are recorded in `results/compatibility_cases.json` with `status=PASS`.
+
+Full Arabidopsis and Drosophila differential assemblies use `python3 benchmarks/scripts/check_compatibility_cases.py --datasets arabidopsis drosophila` and are recorded as `full_arabidopsis` and `full_drosophila` in the same report.
 
 To check the preserved native baseline without comparing it with the current Rust binary's hash:
 

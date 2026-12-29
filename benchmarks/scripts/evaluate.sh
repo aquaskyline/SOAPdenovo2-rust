@@ -7,7 +7,7 @@ cd "$ROOT"
 RUN_ID=${RUN_ID:-run1}
 QUAST_OUTPUT=${QUAST_OUTPUT:-}
 
-for dataset in ecoli yeast; do
+for dataset in ${DATASETS:-ecoli yeast arabidopsis drosophila}; do
   python3 benchmarks/scripts/verify_inputs.py "$dataset"
   case "$dataset" in
     ecoli)
@@ -17,6 +17,14 @@ for dataset in ecoli yeast; do
     yeast)
       reference=benchmarks/data/yeast/GCF_000146045.2_R64_genomic.fna.gz
       organism_option=--fungus
+      ;;
+    arabidopsis)
+      reference=benchmarks/data/arabidopsis/GCF_000001735.4_TAIR10.1_genomic.fna.gz
+      organism_option=--fungus
+      ;;
+    drosophila)
+      reference=benchmarks/data/drosophila/GCF_000001215.4_Release_6_plus_ISO1_MT_genomic.fna.gz
+      organism_option=
       ;;
   esac
   if [[ -n "$QUAST_OUTPUT" ]]; then

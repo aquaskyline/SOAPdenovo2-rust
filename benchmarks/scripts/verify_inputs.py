@@ -72,15 +72,15 @@ def valid_fasta(path):
 
 
 def main():
-    if len(sys.argv) < 2 or sys.argv[1] not in ("ecoli", "yeast", "all"):
-        raise SystemExit("Usage: verify_inputs.py <ecoli|yeast|all> [--provenance OUTPUT]")
+    if len(sys.argv) < 2 or sys.argv[1] not in ("ecoli", "yeast", "arabidopsis", "drosophila", "all"):
+        raise SystemExit("Usage: verify_inputs.py <ecoli|yeast|arabidopsis|drosophila|all> [--provenance OUTPUT]")
     dataset = sys.argv[1]
     if len(sys.argv) == 4 and sys.argv[2] == "--provenance" and dataset != "all":
         write_provenance(dataset, Path(sys.argv[3]))
     elif len(sys.argv) != 2:
         raise SystemExit("Usage: verify_inputs.py <ecoli|yeast|all> [--provenance OUTPUT]")
     else:
-        for item in (("ecoli", "yeast") if dataset == "all" else (dataset,)):
+        for item in (("ecoli", "yeast", "arabidopsis", "drosophila") if dataset == "all" else (dataset,)):
             verify_dataset(item)
             print(f"{item}: inputs PASS")
 

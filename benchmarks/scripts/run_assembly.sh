@@ -19,6 +19,12 @@ case "$DATASET" in
   yeast)
     GENOME_SIZE=12157105
     ;;
+  arabidopsis)
+    GENOME_SIZE=119668634
+    ;;
+  drosophila)
+    GENOME_SIZE=143706478
+    ;;
   *)
     echo "Unknown dataset: $DATASET" >&2
     exit 2

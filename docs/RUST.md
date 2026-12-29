@@ -299,6 +299,8 @@ The pinned datasets are:
 |---|---|---|
 | *E. coli* | SRR447649 | GCF_000005845.2, ASM584v2 |
 | Yeast | ERR1938683 | GCF_000146045.2, R64 |
+| Arabidopsis | DRR001194 | GCF_000001735.4, TAIR10.1 |
+| Drosophila | DRR046857 | GCF_000001215.4, Release 6 plus ISO1 MT |
 
 Both use `K=63`, `-R`, `-F`, and 24 workers. The standard pipeline is `pregraph`, `contig`, `map`, and `scaff`, followed by two independent replicates per implementation.
 
@@ -408,7 +410,15 @@ make
 python3 benchmarks/scripts/check_compatibility_cases.py
 ```
 
-Set `ORACLE_ROOT` to point to an existing historical build at a different location. The result is `benchmarks/results/compatibility_cases.json`, with `status=PASS` and a SHA-256 value for every compared file.
+Set `ORACLE_ROOT` to point to an existing historical build at a different location. The result is `benchmarks/results/compatibility_cases.json`, with a SHA-256 value for every compared file.
+
+Full Arabidopsis and Drosophila differential assemblies use:
+
+```sh
+python3 benchmarks/scripts/check_compatibility_cases.py --datasets arabidopsis drosophila
+```
+
+Their cases are recorded as `full_arabidopsis` and `full_drosophila` in the same report.
 
 The preserved native baseline can be checked independently without substituting the current Rust binary's hash:
 
