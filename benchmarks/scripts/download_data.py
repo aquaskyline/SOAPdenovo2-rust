@@ -8,7 +8,7 @@ import subprocess
 import sys
 import tarfile
 from itertools import zip_longest
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 ROOT = Path(__file__).resolve().parents[2]
 MANIFEST = ROOT / "benchmarks/manifest.tsv"
@@ -165,7 +165,17 @@ def extract_quast(archive):
             shutil.rmtree(path)
     staging.mkdir()
     with tarfile.open(archive, "r:gz") as bundle:
-        bundle.extractall(staging, filter="data")
+        if hasattr(tarfile, "data_filter"):
+            bundle.extractall(staging, filter="data")
+        else:
+            for member in bundle.getmembers():
+                path = PurePosixPath(member.name)
+                link = PurePosixPath(member.linkname)
+                if path.is_absolute() or ".." in path.parts:
+                    raise RuntimeError(f"unsafe QUAST archive path: {member.name}")
+                if (member.issym() or member.islnk()) and (link.is_absolute() or ".." in link.parts):
+                    raise RuntimeError(f"unsafe QUAST archive link: {member.linkname}")
+            bundle.extractall(staging)
     extracted = staging / target.name
     if not quast_installation_complete(extracted):
         raise RuntimeError("QUAST archive is missing quast.py or minimap2 sources")
