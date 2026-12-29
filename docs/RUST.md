@@ -4,11 +4,11 @@
 
 The `soapdenovo2-rust` branch provides Rust implementations of:
 
-- `SOAPdenovo-rust-63mer`: the standard pipeline for k-mers up to 63 bases.
-- `SOAPdenovo-rust-127mer`: the standard pipeline for k-mers up to 127 bases.
-- `SOAPdenovo-rust-fusion`: contig preparation, mapping, scaffolding, and related fusion operations.
+- `SOAPdenovo-63mer`: the standard pipeline for k-mers up to 63 bases.
+- `SOAPdenovo-127mer`: the standard pipeline for k-mers up to 127 bases.
+- `SOAPdenovo-fusion`: contig preparation, mapping, scaffolding, and related fusion operations.
 
-The command-line interface, graph formats, assembly stages, and assembly output are compatible with the original C/C++ implementation. The original programs remain available as the compatibility oracle.
+The command-line interface, graph formats, assembly stages, and assembly output are compatible with the original C/C++ implementation. Historical native comparisons serve as the compatibility oracle.
 
 **The Rust and native implementations produce byte-identical assembly output on the pinned benchmarks.** This includes the contig and scaffold FASTA files, graph artifacts, repeat information, and QUAST reports. Two independent runs of each implementation also produce identical output. Only run-specific path text in `graph.scafStatistics` is normalized during comparisons.
 
@@ -22,7 +22,7 @@ The validated local configuration is:
 - HTSlib 1.25 and zlib, discovered through `pkg-config`.
 - Python 3 for benchmark and manifest scripts.
 - `gzip` for compressed input.
-- A C/C++ toolchain only if the native oracle must also be rebuilt.
+- No C/C++ toolchain is required.
 
 The build uses `RUSTC_BOOTSTRAP=1` because the compatibility-first generated sources contain feature attributes. Normal use does not require C2Rust: the generated Rust sources are committed.
 
@@ -41,21 +41,21 @@ git checkout soapdenovo2-rust
 Build all three executables:
 
 ```sh
-make rust
+make
 ```
 
 This creates:
 
 ```text
-SOAPdenovo-rust-63mer
-SOAPdenovo-rust-127mer
-SOAPdenovo-rust-fusion
+SOAPdenovo-63mer
+SOAPdenovo-127mer
+SOAPdenovo-fusion
 ```
 
 Run the test suite:
 
 ```sh
-make rust-test
+make test
 ```
 
 The tests cover:
@@ -65,19 +65,13 @@ The tests cover:
 - Seven-bit coverage and overlong-path boundary behavior.
 - ARM64 CRC output against the legacy table implementation.
 
-The `rust`, `rust-test`, and `rust-clean` targets are phony, so the existing `rust/` source directory does not suppress execution. To remove Rust build products and copied executables:
+The `all`, `test`, and `clean` targets are phony, so the existing `rust/` source directory does not suppress execution. To remove build products and copied executables:
 
 ```sh
-make rust-clean
+make clean
 ```
 
-To build the native oracle as well:
-
-```sh
-bash benchmarks/scripts/build_native.sh
-```
-
-The native script selects `apple-m3` on this machine and retains the native manifest in `benchmarks/results/build/manifest.txt`. The Rust manifest is written to `benchmarks/results/build/rust-manifest.txt` and records:
+The Rust manifest is written to `benchmarks/results/build/rust-manifest.txt` and records:
 
 - Source revision and source dirty state.
 - Rust and Cargo versions.
@@ -95,7 +89,7 @@ The commands and options match native SOAPdenovo2. Replace the native executable
 ### Complete assembly
 
 ```sh
-./SOAPdenovo-rust-63mer all \
+./SOAPdenovo-63mer all \
   -s reads.config \
   -K 63 \
   -R \
@@ -117,16 +111,16 @@ Create the output directory before running. Use a fresh graph prefix for indepen
 ### Individual stages
 
 ```sh
-./SOAPdenovo-rust-63mer pregraph \
+./SOAPdenovo-63mer pregraph \
   -s reads.config -K 63 -R -p 24 -o results/graph
 
-./SOAPdenovo-rust-63mer contig \
+./SOAPdenovo-63mer contig \
   -g results/graph -R -M 1 -D 1 -s reads.config -p 24
 
-./SOAPdenovo-rust-63mer map \
+./SOAPdenovo-63mer map \
   -s reads.config -g results/graph -K 63 -k 63 -p 24
 
-./SOAPdenovo-rust-63mer scaff \
+./SOAPdenovo-63mer scaff \
   -g results/graph -F -p 24 -L 65 -G 50 \
   -c 0.1 -C 2 -B 0.6 -N 4641652
 ```
@@ -138,14 +132,14 @@ Remove a generated `results/graph.links` before deliberately rerunning scaffoldi
 Use the 127-mer executable for k-mers larger than 63:
 
 ```sh
-./SOAPdenovo-rust-127mer all \
+./SOAPdenovo-127mer all \
   -s reads.config -K 127 -R -F -p 24 -o results/graph127
 ```
 
 ### Sparse pregraph
 
 ```sh
-./SOAPdenovo-rust-63mer sparse_pregraph \
+./SOAPdenovo-63mer sparse_pregraph \
   -s reads.config \
   -K 63 \
   -z 4641652 \
@@ -177,7 +171,7 @@ Sparse FASTA, FASTQ, gzip, and BAM inputs are supported. Pointer-bearing sparse 
 Prepare an existing contig FASTA:
 
 ```sh
-./SOAPdenovo-rust-fusion \
+./SOAPdenovo-fusion \
   -D -K 63 -s reads.config -c assembly.contig \
   -g results/fusion-graph -p 24
 ```
@@ -185,8 +179,8 @@ Prepare an existing contig FASTA:
 Map reads and scaffold:
 
 ```sh
-./SOAPdenovo-rust-fusion -M -s reads.config -g results/fusion-graph -p 24
-./SOAPdenovo-rust-fusion -S -s reads.config -g results/fusion-graph -p 24
+./SOAPdenovo-fusion -M -s reads.config -g results/fusion-graph -p 24
+./SOAPdenovo-fusion -S -s reads.config -g results/fusion-graph -p 24
 ```
 
 Fusion prepare/map/scaffolding output has also been checked for byte identity. The zero-initialized contig buffers make terminal FASTA output deterministic across native reruns.
@@ -233,13 +227,13 @@ The original C modules were translated with C2Rust 0.22.1 into unsafe Rust that 
 - Graph serialization order.
 - Existing command-line behavior.
 
-Compilation databases are generated by `benchmarks/scripts/generate_compile_commands.py`. Absolute source paths are used so C2Rust receives the intended feature definitions. `MER63`, `MER127`, and fusion inputs are handled separately.
+Compilation databases with absolute source paths were generated during translation so C2Rust received the intended feature definitions. `MER63`, `MER127`, and fusion inputs were handled separately. Those translation inputs are not build dependencies.
 
 The translated sources are checked in. C2Rust is a development tool, not an installation dependency.
 
 ### 127-mer implementation
 
-C2Rust could not process the GNU `case x ... y` switch ranges in `standardPregraph/kmer.c`; it terminated with `Rust cannot catch foreign exceptions`. `rust/prepare_mer127.py` expands those ranges into ordinary conditional blocks before translation. The 127-mer k-mer module was then completed directly in Rust, including:
+C2Rust could not process the GNU `case x ... y` switch ranges in `standardPregraph/kmer.c`; it terminated with `Rust cannot catch foreign exceptions`. A development-time preprocessing script expanded those ranges into ordinary conditional blocks before translation. The 127-mer k-mer module was then completed directly in Rust, including:
 
 - Four-limb packed k-mers.
 - Forward and reverse traversal.
@@ -308,7 +302,7 @@ The pinned datasets are:
 
 Both use `K=63`, `-R`, `-F`, and 24 workers. The standard pipeline is `pregraph`, `contig`, `map`, and `scaff`, followed by two independent replicates per implementation.
 
-For each organism, 23 graph artifacts are compared between native and Rust. Replicates are compared within each implementation. `graph.scafStatistics` differs only in the embedded graph prefix, which is normalized exactly as described in `benchmarks/scripts/compare_rust.py`.
+For each organism, 23 graph artifacts are compared between native and Rust. Replicates are compared within each implementation. `graph.scafStatistics` differs only in the embedded graph prefix, which is normalized using the methodology recorded in `benchmarks/results/rust_comparison.json`.
 
 ### FASTA hashes
 
@@ -374,23 +368,21 @@ The final report records `parity_status=PASS`, `performance_status=PASS`, and ov
 Use a clean source tree and the pinned input files. Build native and Rust binaries, then run:
 
 ```sh
-bash benchmarks/scripts/build_native.sh
-make rust
-make rust-test
-python3 benchmarks/scripts/compare_rust.py
-python3 benchmarks/scripts/compare_quast.py
-python3 benchmarks/scripts/refresh_baseline.py
+make
+make test
+bash benchmarks/scripts/run_benchmarks.sh
+bash benchmarks/scripts/evaluate.sh
 ```
 
-The comparison runner:
+The benchmark runner:
 
-1. Verifies source revision and binary hashes against both manifests.
-2. Rejects dirty source files and missing timing or memory fields.
-3. Runs two fresh replicates per implementation and organism.
-4. Compares every graph artifact.
-5. Compares replicates within each implementation.
-6. Records runtimes and peak resident memory.
-7. Evaluates native-relative and absolute performance gates.
+1. Verifies input provenance and the current build manifest.
+2. Runs two fresh replicates per organism.
+3. Compares artifacts between replicates.
+4. Records runtimes and peak resident memory.
+5. Checks reproducibility and evaluates the assemblies with QUAST.
+
+Historical native/Rust comparison reports and the methodology that produced them are preserved in `benchmarks/results/rust_comparison.json` and `benchmarks/results/quast_comparison.json`.
 
 Outputs include:
 
@@ -427,14 +419,13 @@ export RUSTC_BOOTSTRAP=1
 
 ### Manifest revision or binary-hash mismatch
 
-Rebuild both implementations at the intended revision:
+Rebuild the executables at the intended revision:
 
 ```sh
-bash benchmarks/scripts/build_native.sh
-make rust
+make
 ```
 
-The comparison intentionally refuses binaries produced from another revision or a dirty source tree.
+The build manifest records the source revision, source dirty state, and binary hashes needed to compare the resulting artifacts with historical evidence.
 
 ### Unexpected graph differences
 
@@ -443,7 +434,7 @@ Use a fresh result prefix and remove stale `.links` before rerunning scaffolding
 ### Build products need removal
 
 ```sh
-make rust-clean
+make clean
 ```
 
 This removes Cargo build outputs and copied Rust executables while preserving sources and benchmark evidence.

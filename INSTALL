@@ -1,22 +1,19 @@
+Installation of SOAPdenovo2-rust
 
-Installation of SOAPdenovo-V2.04
+Requirements: Rust/Cargo 1.100.1, pkg-config, HTSlib, zlib, Python 3, and gzip.
 
-Ruibang Luo, 2012-7-10
-Zhenyu Li, 2012-7-10
+Build all executables from the repository root:
 
-********************************************************************
+    make
 
-Pre-configurated Makefile was designed to handle most circumstances.
+This creates SOAPdenovo-63mer, SOAPdenovo-127mer, and SOAPdenovo-fusion.
 
-************
-MAKE
-************
+Run the complete test suite:
 
-Type "make" at root of unpacked folder.
-Type "make debug=1" at root of npacked folder to compile the debug version.
+    make test
 
-************
-CLEAN
-************
+Remove executables and Cargo build artifacts:
 
-Type "make clean" at root of unpacked folder.
+    make clean
+
+See README.md and docs/RUST.md for configuration, commands, implementation details, and benchmark reproduction instructions.

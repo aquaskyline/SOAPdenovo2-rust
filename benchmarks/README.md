@@ -16,21 +16,14 @@ This harness builds and benchmarks SOAPdenovo2 on the local Apple M3 Ultra (24 p
 From the repository root:
 
 ```bash
-bash benchmarks/scripts/build_native.sh
+make
 python3 benchmarks/scripts/download_data.py
 bash benchmarks/scripts/run_benchmarks.sh
 bash benchmarks/scripts/evaluate.sh
 python3 benchmarks/scripts/summarize.py
 ```
 
-The native build is sequential because the 63-mer and 127-mer targets share object files. Defaults are:
-
-```text
-OPT_FLAGS=-O3 -fomit-frame-pointer -DNDEBUG
-ARCH_FLAGS=-mcpu=apple-m3
-```
-
-The build also includes the required macOS/ARM64 compatibility work: a synchronous fallback for AIO over gzip pipes, an HTSlib-backed legacy BAM reader, portable CRC selection, and a pre-arc parser buffer large enough for long arc records. Both the FASTQ and BAM input paths receive smoke tests during setup.
+The default build uses `target-cpu=native` and link-time optimization. It includes the required macOS/ARM64 compatibility work: a synchronous fallback for AIO over gzip pipes, an HTSlib-backed legacy BAM reader, portable CRC selection, and a pre-arc parser buffer large enough for long arc records. Both the FASTQ and BAM input paths receive smoke tests during setup.
 
 The assembly runs use `SOAPdenovo-63mer`, `K=63`, 24 threads, repeat resolution (`-R`), and gap filling (`-F`). Memory allocation remains dynamic. Each dataset runs independently twice with these exact stage commands:
 
@@ -68,7 +61,7 @@ Important outputs:
 
 - `results/baseline.tsv` — machine-readable quality, runtime, memory and checksum baseline;
 - `results/baseline.md` — concise human-readable summary;
-- `results/build/manifest.txt` — compiler, flags, source and binary provenance;
+- `results/build/rust-manifest.txt` — compiler, flags, source and binary provenance;
 - `results/data/manifest.tsv` — download and observed input metadata;
 - `results/<dataset>/run1/` and `run2/` — final FASTA, statistics, configs, logs, timings and hashes;
 - `results/<dataset>/quast/` — full QUAST reports;

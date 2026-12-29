@@ -25,6 +25,6 @@ clean:
 	cargo clean --manifest-path rust/standard127/Cargo.toml
 	cargo clean --manifest-path rust/fusion/Cargo.toml
 	cargo clean --manifest-path rust/sparse/Cargo.toml
-	rm -f SOAPdenovo-63mer SOAPdenovo-127mer SOAPdenovo-fusion SOAPdenovo-rust-63mer SOAPdenovo-rust-127mer SOAPdenovo-rust-fusion
+	rm -f SOAPdenovo-63mer SOAPdenovo-127mer SOAPdenovo-fusion
 
 FORCE:

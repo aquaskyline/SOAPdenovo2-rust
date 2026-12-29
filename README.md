@@ -1,6 +1,6 @@
 # SOAPdenovo2-rust
 
-SOAPdenovo2 is a short-read assembler for large plant and animal genomes. It also works with bacterial and fungal genomes. This branch provides Rust implementations of the standard 63-mer and 127-mer pipelines, sparse pregraph, and fusion, while retaining the native C/C++ programs as the compatibility oracle.
+SOAPdenovo2 is a short-read assembler for large plant and animal genomes. It also works with bacterial and fungal genomes. This branch provides Rust implementations of the standard 63-mer and 127-mer pipelines, sparse pregraph, and fusion. Historical native C/C++ comparisons serve as the compatibility oracle.
 
 **Native and Rust builds produce byte-identical assembly output on the pinned benchmarks. The optimized Rust build is faster than the native build in every accepted run.**
 
@@ -8,32 +8,26 @@ For the complete installation, implementation, configuration, and benchmark guid
 
 ## Requirements and installation
 
-The validated configuration is macOS on Apple Silicon, Rust/Cargo 1.100.1, `pkg-config`, HTSlib 1.25, zlib, Python 3, and `gzip`. A C/C++ toolchain is needed only when rebuilding the native oracle.
+The validated configuration is macOS on Apple Silicon, Rust/Cargo 1.100.1, `pkg-config`, HTSlib 1.25, zlib, Python 3, and `gzip`. No C/C++ toolchain is required.
 
 ```sh
 git checkout soapdenovo2-rust
-make rust
-make rust-test
+make
+make test
 ```
 
 This creates:
 
-- `SOAPdenovo-rust-63mer`
-- `SOAPdenovo-rust-127mer`
-- `SOAPdenovo-rust-fusion`
+- `SOAPdenovo-63mer`
+- `SOAPdenovo-127mer`
+- `SOAPdenovo-fusion`
 
 The commands and options match the native executables. Release builds use the local CPU target and link-time optimization. `RUSTC_BOOTSTRAP=1` is required by the current compatibility-first generated sources.
 
 Build products can be removed with:
 
 ```sh
-make rust-clean
-```
-
-To rebuild the native oracle:
-
-```sh
-bash benchmarks/scripts/build_native.sh
+make clean
 ```
 
 The Rust build records source revision, compiler and HTSlib versions, build flags, binary hashes, and linked libraries in `benchmarks/results/build/rust-manifest.txt`. Rust executables do not link legacy SOAPdenovo C/C++ object files.
@@ -70,26 +64,26 @@ Use `f`, `f1`, and `f2` for FASTA, `q`, `q1`, and `q2` for FASTQ, `b` for BAM, a
 ### Complete assembly
 
 ```sh
-./SOAPdenovo-rust-63mer all \
+./SOAPdenovo-63mer all \
   -s reads.config -K 63 -R -F -p 24 \
   -o results/graph > results/ass.log 2> results/ass.err
 ```
 
-Use `SOAPdenovo-rust-127mer` for k-mers larger than 63.
+Use `SOAPdenovo-127mer` for k-mers larger than 63.
 
 ### Individual stages
 
 ```sh
-./SOAPdenovo-rust-63mer pregraph \
+./SOAPdenovo-63mer pregraph \
   -s reads.config -K 63 -R -p 24 -o results/graph
 
-./SOAPdenovo-rust-63mer contig \
+./SOAPdenovo-63mer contig \
   -g results/graph -R -M 1 -D 1 -s reads.config -p 24
 
-./SOAPdenovo-rust-63mer map \
+./SOAPdenovo-63mer map \
   -s reads.config -g results/graph -K 63 -k 63 -p 24
 
-./SOAPdenovo-rust-63mer scaff \
+./SOAPdenovo-63mer scaff \
   -g results/graph -F -p 24 -L 65 -G 50 \
   -c 0.1 -C 2 -B 0.6 -N 4641652
 ```
@@ -99,7 +93,7 @@ Use a fresh graph prefix for independent comparisons. Remove a generated `.links
 ### Sparse pregraph
 
 ```sh
-./SOAPdenovo-rust-63mer sparse_pregraph \
+./SOAPdenovo-63mer sparse_pregraph \
   -s reads.config -K 63 -z 4641652 -g 15 \
   -d 1 -e 1 -R -r 0 -p 24 -o results/sparse-graph
 ```
@@ -117,12 +111,12 @@ Sparse `-p` controls deterministic parallel read/k-mer preparation and pre-arc a
 ### Fusion
 
 ```sh
-./SOAPdenovo-rust-fusion \
+./SOAPdenovo-fusion \
   -D -K 63 -s reads.config -c assembly.contig \
   -g results/fusion-graph -p 24
 
-./SOAPdenovo-rust-fusion -M -s reads.config -g results/fusion-graph -p 24
-./SOAPdenovo-rust-fusion -S -s reads.config -g results/fusion-graph -p 24
+./SOAPdenovo-fusion -M -s reads.config -g results/fusion-graph -p 24
+./SOAPdenovo-fusion -S -s reads.config -g results/fusion-graph -p 24
 ```
 
 ## Command options
@@ -244,12 +238,10 @@ Assembly metrics are:
 Use a clean source tree and the pinned inputs:
 
 ```sh
-bash benchmarks/scripts/build_native.sh
-make rust
-make rust-test
-python3 benchmarks/scripts/compare_rust.py
-python3 benchmarks/scripts/compare_quast.py
-python3 benchmarks/scripts/refresh_baseline.py
+make
+make test
+bash benchmarks/scripts/run_benchmarks.sh
+bash benchmarks/scripts/evaluate.sh
 ```
 
 The comparison verifies manifest revisions and binary hashes, executes fresh replicates, compares every graph artifact and replicate, and records timing and peak memory. Reports are written to:

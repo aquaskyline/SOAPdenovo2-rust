@@ -1,3 +1,4 @@
+.DS_Store
 *.o
 /.tools/
 /SOAPdenovo-63mer
@@ -16,6 +17,3 @@ target/
 /native-sparse-*
 /kmer_probe-native
 /fib_probe-native
-/SOAPdenovo-rust-63mer
-/SOAPdenovo-rust-127mer
-/SOAPdenovo-rust-fusion
