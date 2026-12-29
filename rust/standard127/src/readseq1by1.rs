@@ -16,11 +16,6 @@ extern "C" {
         _: *const ::core::ffi::c_char,
         ...
     ) -> ::core::ffi::c_int;
-    fn sscanf(
-        _: *const ::core::ffi::c_char,
-        _: *const ::core::ffi::c_char,
-        ...
-    ) -> ::core::ffi::c_int;
     fn pclose(_: *mut FILE) -> ::core::ffi::c_int;
     fn popen(_: *const ::core::ffi::c_char, _: *const ::core::ffi::c_char) -> *mut FILE;
     fn memcpy(
@@ -77,6 +72,19 @@ extern "C" {
     static mut lib_array: *mut LIB_INFO;
     static mut readNumBack: ::core::ffi::c_longlong;
     static mut gradsCounter: ::core::ffi::c_int;
+}
+#[inline(always)]
+unsafe fn copy_read_name(source: *const ::core::ffi::c_char, destination: *mut ::core::ffi::c_char) {
+    let mut index = 0;
+    loop {
+        let value = *source.offset(index);
+        if value == 0 || matches!(value as u8, b' ' | b'\t' | b'\n' | b'\r' | 0x0b | 0x0c) {
+            break;
+        }
+        *destination.offset(index) = value;
+        index += 1;
+    }
+    *destination.offset(index) = 0;
 }
 pub type __int64_t = i64;
 pub type __darwin_size_t = usize;
@@ -356,11 +364,7 @@ pub unsafe extern "C" fn readseq1by1(
         {
             *len_seq = n;
             n = 0 as ::core::ffi::c_int;
-            sscanf(
-                str.offset(1 as ::core::ffi::c_int as isize) as *mut ::core::ffi::c_char,
-                b"%s\0" as *const u8 as *const ::core::ffi::c_char,
-                src_name,
-            );
+            copy_read_name(str.offset(1), src_name);
             return;
         } else {
             strL = strlen(str) as ::core::ffi::c_int;
@@ -529,13 +533,7 @@ pub unsafe extern "C" fn readseqpar(
             }
             n = 0 as ::core::ffi::c_int;
             k += 1;
-            sscanf(
-                (&raw mut str as *mut ::core::ffi::c_char)
-                    .offset(1 as ::core::ffi::c_int as isize)
-                    as *mut ::core::ffi::c_char,
-                b"%s\0" as *const u8 as *const ::core::ffi::c_char,
-                &raw mut src_name as *mut ::core::ffi::c_char,
-            );
+            copy_read_name((&raw mut str as *mut ::core::ffi::c_char).offset(1), &raw mut src_name as *mut ::core::ffi::c_char);
             l = strlen(&raw mut src_name as *mut ::core::ffi::c_char)
                 as ::core::ffi::c_int;
             if l > *max_name_leg {
@@ -687,11 +685,7 @@ pub unsafe extern "C" fn read1seqfq(
             continue;
         }
         flag = 1 as boolean;
-        sscanf(
-            str.offset(1 as ::core::ffi::c_int as isize) as *mut ::core::ffi::c_char,
-            b"%s\0" as *const u8 as *const ::core::ffi::c_char,
-            src_name,
-        );
+        copy_read_name(str.offset(1), src_name);
         break;
     }
     if flag == 0 {
@@ -784,11 +778,7 @@ pub unsafe extern "C" fn read1seqbam(
         i = 0 as ::core::ffi::c_int;
         while i < 10 as ::core::ffi::c_int {
             if i == 0 as ::core::ffi::c_int {
-                sscanf(
-                    seq1,
-                    b"%s\0" as *const u8 as *const ::core::ffi::c_char,
-                    src_name,
-                );
+                copy_read_name(seq1, src_name);
             } else if i == 1 as ::core::ffi::c_int {
                 flag1 = atoi(seq1) as ::core::ffi::c_uint;
                 if flag1 & 0x200 as ::core::ffi::c_uint != 0 {
