@@ -1,6 +1,7 @@
 .DS_Store
 *.o
 /.tools/
+/.worktrees/
 /SOAPdenovo-63mer
 /SOAPdenovo-127mer
 /SOAPdenovo-fusion
