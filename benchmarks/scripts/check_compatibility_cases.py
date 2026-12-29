@@ -6,6 +6,7 @@ import os
 import re
 import shutil
 import subprocess
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -31,8 +32,10 @@ def sha256(path):
 
 
 def run(command, output, name):
+    started = time.monotonic()
     with (output / f"{name}.stdout").open("wb") as stdout, (output / f"{name}.stderr").open("wb") as stderr:
         subprocess.run(list(map(str, command)), cwd=ROOT, stdout=stdout, stderr=stderr, check=True)
+    return time.monotonic() - started
 
 
 def prepare_case(name):
@@ -92,9 +95,19 @@ def full_dataset(dataset):
     oracle_out, rust_out = prepare_case(name)
     config = ROOT / f"benchmarks/config/{dataset}.config"
     genome_size = {"arabidopsis": 119668634, "drosophila": 143706478}[dataset]
-    for binary, output in ((ORACLE / "SOAPdenovo-63mer", oracle_out), (ROOT / "SOAPdenovo-63mer", rust_out)):
-        run([binary, "all", "-s", config, "-K", "63", "-R", "-F", "-p", "24", "-N", str(genome_size), "-o", output / "graph"], output, "all")
-    return compare(name, sorted({p.name.removeprefix("graph.") for p in oracle_out.glob("graph*")}))
+    runtimes = {}
+    for implementation, binary, output in (
+        ("oracle", ORACLE / "SOAPdenovo-63mer", oracle_out),
+        ("rust", ROOT / "SOAPdenovo-63mer", rust_out),
+    ):
+        runtimes[implementation] = run(
+            [binary, "all", "-s", config, "-K", "63", "-R", "-F", "-p", "24", "-N", str(genome_size), "-o", output / "graph"],
+            output,
+            "all",
+        )
+    result = compare(name, sorted({p.name.removeprefix("graph.") for p in oracle_out.glob("graph*")}))
+    result["wall_seconds"] = runtimes
+    return result
 
 
 def main():
