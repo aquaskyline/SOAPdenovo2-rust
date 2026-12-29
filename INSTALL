@@ -28,4 +28,4 @@ See README.md and docs/RUST.md for configuration, commands, implementation detai
 
 For original/Rust differential verification, use a detached historical worktree, apply benchmarks/patches/oracle-gap-stack.patch to provide 64 MiB gap-worker stacks, and run benchmarks/scripts/check_compatibility_cases.py. Current test evidence covers 23 byte-identical 127-mer artifacts and 8 byte-identical sparse BAM/cache-reload artifacts.
 
-For the larger Arabidopsis and Drosophila datasets, add `--datasets arabidopsis drosophila` to that command. Configurations are in `benchmarks/config/arabidopsis.config` and `benchmarks/config/drosophila.config`. Both large cases also produced 23 byte-identical original/Rust artifacts.
+For the larger Arabidopsis and Drosophila datasets, add `--datasets arabidopsis drosophila` to that command. Configurations are in `benchmarks/config/arabidopsis.config` and `benchmarks/config/drosophila.config`. Both large cases also produced 23 byte-identical original/Rust artifacts. All four current run pairs passed reproducibility checks; summaries are in `benchmarks/results/current-baseline.md` and `current-baseline.tsv`.

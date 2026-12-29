@@ -1,0 +1,25 @@
+{
+  "checks": {
+    "provenance_identical": true
+  },
+  "dataset": "drosophila",
+  "files": {
+    "graph.contig": {
+      "identical": true,
+      "run1_sha256": "340eea3a0e6fde230c2e04ba56407969bcb26ed6150de7de0d9e0b65a7e28020",
+      "run2_sha256": "340eea3a0e6fde230c2e04ba56407969bcb26ed6150de7de0d9e0b65a7e28020"
+    },
+    "graph.scafSeq": {
+      "identical": true,
+      "run1_sha256": "2a5b999ad254c5378b995ed8d7a37c7001f46fe83100e3c59ca5007aa81f3763",
+      "run2_sha256": "2a5b999ad254c5378b995ed8d7a37c7001f46fe83100e3c59ca5007aa81f3763"
+    },
+    "graph.scafStatistics": {
+      "identical": true,
+      "normalization": "replace run-specific graph prefix with GRAPH_PREFIX",
+      "run1_normalized_sha256": "d1f95055ddda697077941faef5eb6e2b5cd8914276058347058b120f9dc1216a",
+      "run2_normalized_sha256": "d1f95055ddda697077941faef5eb6e2b5cd8914276058347058b120f9dc1216a"
+    }
+  },
+  "status": "PASS"
+}

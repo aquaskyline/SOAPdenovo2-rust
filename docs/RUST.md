@@ -342,6 +342,10 @@ The QUAST `report.tsv` files are also byte-identical between native and Rust:
 | *E. coli* | Scaffolds | 349 | 4,636,464 | 73,225 | 73,225 | 98.469 | 2 | 6.56 | 8.92 |
 | Yeast | Contigs | 22,543 | 13,500,796 | 9,220 | 10,702 | 97.033 | 1 | 47.16 | 14.19 |
 | Yeast | Scaffolds | 9,538 | 12,730,752 | 161,798 | 176,863 | 96.398 | 2 | 44.33 | 15.71 |
+| Arabidopsis | Contigs | 621,523 | 162,726,914 | 6,110 | 10,744 | 98.417 | 35 | 85.97 | 9.56 |
+| Arabidopsis | Scaffolds | 136,575 | 133,525,599 | 36,827 | 43,579 | 97.237 | 183 | 70.64 | 27.06 |
+| Drosophila | Contigs | 960,793 | 220,002,268 | 415 | 1,318 | 92.258 | 801 | 487.39 | 94.63 |
+| Drosophila | Scaffolds | 376,606 | 188,169,992 | 1,741 | 4,678 | 90.152 | 1,274 | 514.10 | 128.03 |
 
 ### Runtime results
 
@@ -356,6 +360,8 @@ The accepted runtimes are measured sequentially with `/usr/bin/time -l` and 24 w
 | Drosophila | Differential | 2,157.55 s | **1,850.99 s** |
 
 Rust is faster than native in every accepted run. Run 1 also meets the absolute limits of 25.49 seconds for *E. coli* and 57.55 seconds for yeast.
+
+Current Rust run 1 totals are 24.54 seconds for *E. coli*, 53.39 seconds for yeast, 1,524.63 seconds for Arabidopsis, and 1,665.35 seconds for Drosophila. All four run pairs passed byte-identity checks.
 
 Stage times for run 1:
 

@@ -229,6 +229,8 @@ Runtimes were measured sequentially with `/usr/bin/time -l` and 24 workers. Run 
 
 Run 1 also meets the absolute limits of 25.49 seconds for *E. coli* and 57.55 seconds for yeast.
 
+Current Rust run 1 totals are 24.54 seconds for *E. coli*, 53.39 seconds for yeast, 1,524.63 seconds for Arabidopsis, and 1,665.35 seconds for Drosophila. All four run pairs passed byte-identity checks.
+
 Assembly metrics are:
 
 | Dataset | Assembly | Count | Total length (bp) | N50 (bp) | NG50 (bp) | Genome fraction (%) |
@@ -237,6 +239,10 @@ Assembly metrics are:
 | *E. coli* | Scaffolds | 349 | 4,636,464 | 73,225 | 73,225 | 98.469 |
 | Yeast | Contigs | 22,543 | 13,500,796 | 9,220 | 10,702 | 97.033 |
 | Yeast | Scaffolds | 9,538 | 12,730,752 | 161,798 | 176,863 | 96.398 |
+| Arabidopsis | Contigs | 621,523 | 162,726,914 | 6,110 | 10,744 | 98.417 |
+| Arabidopsis | Scaffolds | 136,575 | 133,525,599 | 36,827 | 43,579 | 97.237 |
+| Drosophila | Contigs | 960,793 | 220,002,268 | 415 | 1,318 | 92.258 |
+| Drosophila | Scaffolds | 376,606 | 188,169,992 | 1,741 | 4,678 | 90.152 |
 
 ### Reproduce the benchmarks
 

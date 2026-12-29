@@ -80,7 +80,7 @@ Timestamps, logs and timing measurements are not identity criteria. Run the chec
 python3 benchmarks/scripts/check_reproducibility.py all
 ```
 
-The checker writes `results/<dataset>/reproducibility.json` and exits nonzero on a mismatch.
+The checker writes `results/<dataset>/reproducibility.json` and exits nonzero on a mismatch. All four current run pairs passed. Run 1 totals were 24.54 seconds for E. coli, 53.39 seconds for yeast, 1,524.63 seconds for Arabidopsis, and 1,665.35 seconds for Drosophila. Full quality metrics and stage-level resources are in `current-baseline.md` and `current-baseline.tsv`.
 
 ## Evaluation and results
 

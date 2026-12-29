@@ -1,0 +1,25 @@
+{
+  "checks": {
+    "provenance_identical": true
+  },
+  "dataset": "arabidopsis",
+  "files": {
+    "graph.contig": {
+      "identical": true,
+      "run1_sha256": "9d67d30febafccfc7c08fe2564a20645f87051666c5b7e865df05c85f1d18a2d",
+      "run2_sha256": "9d67d30febafccfc7c08fe2564a20645f87051666c5b7e865df05c85f1d18a2d"
+    },
+    "graph.scafSeq": {
+      "identical": true,
+      "run1_sha256": "974373b509ccd8297ed0c3bf3daf54c84ba99960ae920d08dbfa31938e8a3a54",
+      "run2_sha256": "974373b509ccd8297ed0c3bf3daf54c84ba99960ae920d08dbfa31938e8a3a54"
+    },
+    "graph.scafStatistics": {
+      "identical": true,
+      "normalization": "replace run-specific graph prefix with GRAPH_PREFIX",
+      "run1_normalized_sha256": "b1ed95c5c7a1cf03ad0e033d8dd429cc32a9a2ac8b1d714faab2c793b8920103",
+      "run2_normalized_sha256": "b1ed95c5c7a1cf03ad0e033d8dd429cc32a9a2ac8b1d714faab2c793b8920103"
+    }
+  },
+  "status": "PASS"
+}
