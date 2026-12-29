@@ -7,6 +7,10 @@ cd "$ROOT"
 RUN_ID=${RUN_ID:-run1}
 QUAST_OUTPUT=${QUAST_OUTPUT:-}
 
+if [[ -n "$QUAST_OUTPUT" ]]; then
+  mkdir -p "$QUAST_OUTPUT"
+fi
+
 for dataset in ${DATASETS:-ecoli yeast arabidopsis drosophila}; do
   python3 benchmarks/scripts/verify_inputs.py "$dataset"
   case "$dataset" in
@@ -29,8 +33,10 @@ for dataset in ${DATASETS:-ecoli yeast arabidopsis drosophila}; do
   esac
   if [[ -n "$QUAST_OUTPUT" ]]; then
     output="${QUAST_OUTPUT}/${dataset}"
+    log_prefix="${QUAST_OUTPUT}/${dataset}"
   else
     output="benchmarks/results/${dataset}/quast"
+    log_prefix="benchmarks/results/${dataset}/quast"
   fi
   if [[ -d "$output" && -n $(ls -A "$output") ]]; then
     echo "Refusing non-empty QUAST directory: $output" >&2
@@ -44,6 +50,6 @@ for dataset in ${DATASETS:-ecoli yeast arabidopsis drosophila}; do
     --labels contigs,scaffolds --reference "$reference" \
     --min-contig 0 --split-scaffolds --no-html --no-plots --threads 24 \
     $organism_option --output-dir "$output" \
-    > "benchmarks/results/${dataset}/quast.stdout" 2> "benchmarks/results/${dataset}/quast.stderr"
+    > "${log_prefix}.stdout" 2> "${log_prefix}.stderr"
   test -s "$output/report.tsv"
 done

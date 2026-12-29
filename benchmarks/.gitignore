@@ -1,6 +1,7 @@
 /data/
 /tools/
 /work/
+/results/*/current*/
 __pycache__/
 *.pyc
 quast_test_output/

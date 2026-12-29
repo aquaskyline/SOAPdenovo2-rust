@@ -63,6 +63,9 @@ capture.write_text(json.dumps(args))
                 observed,
                 {"ecoli": False, "yeast": True, "arabidopsis": False, "drosophila": False},
             )
+            self.assertFalse((root / "benchmarks/results/ecoli/quast.stdout").exists())
+            self.assertTrue((root / "quast-output/ecoli.stdout").is_file())
+            self.assertTrue((root / "quast-output/ecoli.stderr").is_file())
 
 
 if __name__ == "__main__":
