@@ -78,7 +78,7 @@ def main():
     if len(sys.argv) == 4 and sys.argv[2] == "--provenance" and dataset != "all":
         write_provenance(dataset, Path(sys.argv[3]))
     elif len(sys.argv) != 2:
-        raise SystemExit("Usage: verify_inputs.py <ecoli|yeast|all> [--provenance OUTPUT]")
+        raise SystemExit("Usage: verify_inputs.py <ecoli|yeast|arabidopsis|drosophila|all> [--provenance OUTPUT]")
     else:
         for item in (("ecoli", "yeast", "arabidopsis", "drosophila") if dataset == "all" else (dataset,)):
             verify_dataset(item)

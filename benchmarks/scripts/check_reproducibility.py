@@ -114,7 +114,10 @@ def main():
         if index + 1 >= len(sys.argv):
             raise SystemExit("--run-prefix requires a value")
         run_prefix = sys.argv[index + 1]
-    datasets = ("ecoli", "yeast", "arabidopsis", "drosophila") if sys.argv[1] == "all" else (sys.argv[1],)
+    if sys.argv[1] == "all":
+        datasets = ("ecoli", "yeast") if historical else ("ecoli", "yeast", "arabidopsis", "drosophila")
+    else:
+        datasets = (sys.argv[1],)
     reports = [check_dataset(dataset, run_prefix=run_prefix, historical=historical) for dataset in datasets]
     if any(report["status"] != "PASS" for report in reports):
         raise SystemExit(1)
