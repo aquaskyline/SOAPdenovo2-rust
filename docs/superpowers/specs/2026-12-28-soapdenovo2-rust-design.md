@@ -52,3 +52,9 @@ Work in small verification units:
 
 - The balance between generated unsafe Rust and later safe abstractions will be decided only after complete parity. Initial work favors correctness and performance over idiom.
 - If C2Rust cannot handle a construct, the affected function will be ported manually with a fixture before integration.
+
+## Current build and verification status
+
+The project has completed the transition to a Rust-only source tree. Plain `make` builds `SOAPdenovo-63mer`, `SOAPdenovo-127mer`, and `SOAPdenovo-fusion`; `make test` runs all Rust test suites; `make clean` removes executables and Cargo artifacts. Legacy C/C++ sources and oracle-only scripts have been removed. Historical native/Rust reports and manifests remain preserved as evidence, while current build provenance is written to the ignored `benchmarks/results/build/current-manifest.txt` file.
+
+Two additional differential cases were verified against a detached historical C/C++ worktree at revision `99e28f4`: a 100-read full assembly using the 127-mer executable with 21 identical artifacts, and sparse BAM pregraph with cache reload with 8 identical meaningful artifacts. `benchmarks/results/compatibility_cases.json` records `status=PASS` and per-file SHA-256 values. Historical reproducibility is checked with `check_reproducibility.py all --historical`; fresh runs use `RUN_ID_PREFIX=current` and separate QUAST output directories.

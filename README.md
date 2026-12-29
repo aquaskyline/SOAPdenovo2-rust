@@ -30,7 +30,7 @@ Build products can be removed with:
 make clean
 ```
 
-The Rust build records source revision, compiler and HTSlib versions, build flags, binary hashes, and linked libraries in `benchmarks/results/build/rust-manifest.txt`. Rust executables do not link legacy SOAPdenovo C/C++ object files.
+The Rust build records source revision, compiler and HTSlib versions, build flags, binary hashes, and linked libraries in `benchmarks/results/build/current-manifest.txt`. Historical manifests remain unchanged as benchmark evidence. Rust executables do not link legacy SOAPdenovo C/C++ object files.
 
 ## Quick start
 
@@ -240,15 +240,37 @@ Use a clean source tree and the pinned inputs:
 ```sh
 make
 make test
-bash benchmarks/scripts/run_benchmarks.sh
-bash benchmarks/scripts/evaluate.sh
+RUN_ID_PREFIX=current bash benchmarks/scripts/run_benchmarks.sh
+RUN_ID=current1 QUAST_OUTPUT=benchmarks/results/current-quast bash benchmarks/scripts/evaluate.sh
 ```
 
-The comparison verifies manifest revisions and binary hashes, executes fresh replicates, compares every graph artifact and replicate, and records timing and peak memory. Reports are written to:
+The benchmark runner verifies binary/config/input hashes, executes fresh replicates under the `current` prefix, compares every artifact between replicates, and records timing and peak memory. It writes per-dataset `reproducibility.json` files and fresh QUAST reports under `benchmarks/results/current-quast/`.
 
-- `benchmarks/results/rust_comparison.json`
-- `benchmarks/results/quast_comparison.json`
-- `benchmarks/results/baseline.md` and `baseline.tsv`
+Historical native/Rust reports are preserved in `benchmarks/results/rust_comparison.json` and `benchmarks/results/quast_comparison.json`. Additional 127-mer and sparse BAM/cache-reload comparisons are recorded in `benchmarks/results/compatibility_cases.json`.
+
+## Additional original/Rust compatibility cases
+
+Two additional differential cases compare the historical C/C++ implementation with the current Rust build:
+
+1. A 100-read paired-end full assembly using the 127-mer executable: 21 graph artifacts are byte-identical.
+2. Sparse pregraph using BAM input followed by a native cache reload: 8 meaningful artifacts are byte-identical.
+
+Reproduce them with a detached historical oracle worktree and the current build:
+
+```sh
+git worktree add .worktrees/oracle 99e28f4
+make -C .worktrees/oracle -j1 ARCH_FLAGS=-mcpu=apple-m3
+make
+python3 benchmarks/scripts/check_compatibility_cases.py
+```
+
+The report is `benchmarks/results/compatibility_cases.json`, with `status=PASS` and per-file SHA-256 values. Set `ORACLE_ROOT` to use an existing historical build at a different path.
+
+To validate the preserved native baseline independently:
+
+```sh
+python3 benchmarks/scripts/check_reproducibility.py all --historical
+```
 
 ## Implementation and optimization
 

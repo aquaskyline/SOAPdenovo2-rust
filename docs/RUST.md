@@ -71,7 +71,7 @@ The `all`, `test`, and `clean` targets are phony, so the existing `rust/` source
 make clean
 ```
 
-The Rust manifest is written to `benchmarks/results/build/rust-manifest.txt` and records:
+The current build manifest is written to `benchmarks/results/build/current-manifest.txt` and records:
 
 - Source revision and source dirty state.
 - Rust and Cargo versions.
@@ -84,7 +84,7 @@ The Rust executables do not link legacy SOAPdenovo C/C++ object files. They link
 
 ## Basic usage
 
-The commands and options match native SOAPdenovo2. Replace the native executable name with the Rust executable appropriate for the chosen k-mer range.
+The commands and options match native SOAPdenovo2. Use `SOAPdenovo-127mer` when the selected k-mer is larger than 63; otherwise, use `SOAPdenovo-63mer` or `SOAPdenovo-fusion` as appropriate.
 
 ### Complete assembly
 
@@ -370,13 +370,13 @@ Use a clean source tree and the pinned input files. Build native and Rust binari
 ```sh
 make
 make test
-bash benchmarks/scripts/run_benchmarks.sh
-bash benchmarks/scripts/evaluate.sh
+RUN_ID_PREFIX=current bash benchmarks/scripts/run_benchmarks.sh
+RUN_ID=current1 QUAST_OUTPUT=benchmarks/results/current-quast bash benchmarks/scripts/evaluate.sh
 ```
 
 The benchmark runner:
 
-1. Verifies input provenance and the current build manifest.
+1. Verifies binary/config/input hashes and requires a current build manifest.
 2. Runs two fresh replicates per organism.
 3. Compares artifacts between replicates.
 4. Records runtimes and peak resident memory.
@@ -389,16 +389,41 @@ Outputs include:
 - `benchmarks/results/rust_comparison.json`: artifact, replicate, runtime, and provenance results.
 - `benchmarks/results/quast_comparison.json`: QUAST identity results.
 - `benchmarks/results/baseline.md` and `baseline.tsv`: corrected native baseline and metrics.
-- `benchmarks/results/build/rust-manifest.txt`: Rust build provenance.
+- `benchmarks/results/build/current-manifest.txt`: current Rust build provenance.
+- `benchmarks/results/compatibility_cases.json`: additional original/Rust compatibility evidence.
+
+## Additional original/Rust compatibility cases
+
+Two additional cases were run against the detached historical C/C++ build at revision `99e28f4` and the current Rust build:
+
+1. A 100-read paired-end full assembly using `SOAPdenovo-127mer`, with 21 byte-identical graph artifacts.
+2. Sparse pregraph using BAM input followed by native cache reload, with 8 byte-identical meaningful artifacts.
+
+Reproduce them with:
+
+```sh
+git worktree add .worktrees/oracle 99e28f4
+make -C .worktrees/oracle -j1 ARCH_FLAGS=-mcpu=apple-m3
+make
+python3 benchmarks/scripts/check_compatibility_cases.py
+```
+
+Set `ORACLE_ROOT` to point to an existing historical build at a different location. The result is `benchmarks/results/compatibility_cases.json`, with `status=PASS` and a SHA-256 value for every compared file.
+
+The preserved native baseline can be checked independently without substituting the current Rust binary's hash:
+
+```sh
+python3 benchmarks/scripts/check_reproducibility.py all --historical
+```
 
 To check a FASTA pair manually:
 
 ```sh
-cmp benchmarks/work/compare/native/ecoli/run1/graph.contig \
-     benchmarks/work/compare/rust/ecoli/run1/graph.contig
+cmp benchmarks/work/compatibility/all_127mer/oracle/graph.contig \
+     benchmarks/work/compatibility/all_127mer/rust/graph.contig
 
-cmp benchmarks/work/compare/native/ecoli/run1/graph.scafSeq \
-     benchmarks/work/compare/rust/ecoli/run1/graph.scafSeq
+cmp benchmarks/work/compatibility/all_127mer/oracle/graph.scafSeq \
+     benchmarks/work/compatibility/all_127mer/rust/graph.scafSeq
 ```
 
 `cmp` produces no output and exits successfully for identical files.

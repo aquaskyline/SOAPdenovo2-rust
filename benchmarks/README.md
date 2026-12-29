@@ -18,12 +18,11 @@ From the repository root:
 ```bash
 make
 python3 benchmarks/scripts/download_data.py
-bash benchmarks/scripts/run_benchmarks.sh
-bash benchmarks/scripts/evaluate.sh
-python3 benchmarks/scripts/summarize.py
+RUN_ID_PREFIX=current bash benchmarks/scripts/run_benchmarks.sh
+RUN_ID=current1 QUAST_OUTPUT=benchmarks/results/current-quast bash benchmarks/scripts/evaluate.sh
 ```
 
-The default build uses `target-cpu=native` and link-time optimization. It includes the required macOS/ARM64 compatibility work: a synchronous fallback for AIO over gzip pipes, an HTSlib-backed legacy BAM reader, portable CRC selection, and a pre-arc parser buffer large enough for long arc records. Both the FASTQ and BAM input paths receive smoke tests during setup.
+The default build uses `target-cpu=native` and link-time optimization. It includes the required macOS/ARM64 compatibility work: a synchronous fallback for AIO over gzip pipes, an HTSlib-backed legacy BAM reader, portable CRC selection, and a pre-arc parser buffer large enough for long arc records. FASTQ and BAM compatibility is checked by the dedicated differential cases below, not by the build itself.
 
 The assembly runs use `SOAPdenovo-63mer`, `K=63`, 24 threads, repeat resolution (`-R`), and gap filling (`-F`). Memory allocation remains dynamic. Each dataset runs independently twice with these exact stage commands:
 
@@ -68,9 +67,30 @@ Important outputs:
 - `work/<dataset>/` — bulky graph intermediates, ignored by Git;
 - `data/` and `tools/` — cached inputs and evaluation tools, ignored by Git.
 
-Individual runs and evaluation can be repeated with new empty run IDs:
+The default run prefix is `run`, matching the historical baseline. Use `RUN_ID_PREFIX=current` to write fresh `current1` and `current2` results without replacing historical evidence. The checker accepts `--run-prefix current`, while `--historical` validates the preserved native baseline without substituting the current Rust binary hash.
+
+Individual runs and evaluation can also be repeated with new empty run IDs:
 
 ```bash
 bash benchmarks/scripts/run_assembly.sh ecoli run3
 bash benchmarks/scripts/run_assembly.sh yeast run3
+```
+
+## Additional original/Rust compatibility cases
+
+A detached historical C/C++ worktree can be used for differential testing without restoring legacy sources to the Rust-only branch:
+
+```bash
+git worktree add .worktrees/oracle 99e28f4
+make -C .worktrees/oracle -j1 ARCH_FLAGS=-mcpu=apple-m3
+make
+python3 benchmarks/scripts/check_compatibility_cases.py
+```
+
+The cases are a 100-read full assembly using the 127-mer executable and a sparse BAM build with cache reload. The 127-mer case compares 21 artifacts; the sparse case compares 8 meaningful artifacts. All are byte-identical. Results and per-file SHA-256 values are recorded in `results/compatibility_cases.json` with `status=PASS`.
+
+To check the preserved native baseline without comparing it with the current Rust binary's hash:
+
+```bash
+python3 benchmarks/scripts/check_reproducibility.py all --historical
 ```
