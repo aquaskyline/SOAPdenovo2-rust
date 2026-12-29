@@ -1,6 +1,6 @@
 
 Version 2.04: released on July 13th, 2012
-Compile Dec 28 2026	23:00:05
+Compile Dec 29 2026	10:08:16
 
 ********************
 Map
@@ -14,9 +14,9 @@ Contig length cutoff: 65.
 931 contig(s), maximum sequence length 69846, minimum sequence length 64, maximum name length 10.
 Time spent on parsing contigs file: 0s.
 24 thread(s) initialized.
-Time spent on hashing contigs: 0s.
+Time spent on hashing contigs: 1s.
 4556068 node(s) allocated, 4557412 kmer(s) in contigs, 4557412 kmer(s) processed.
-Time spent on graph construction: 0s.
+Time spent on graph construction: 1s.
 
 Time spent on aligning long reads: 0s.
 
@@ -42,12 +42,12 @@ Time spent on aligning reads: 6s.
 
 Overall time spent on alignment: 0m.
 
-        6.16 real        20.63 user        71.74 sys
-          4764155904  maximum resident set size
+        6.23 real        20.48 user        73.23 sys
+          4771790848  maximum resident set size
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
-              800550  page reclaims
+              802563  page reclaims
                   12  page faults
                    0  swaps
                    0  block input operations
@@ -55,8 +55,8 @@ Overall time spent on alignment: 0m.
                    0  messages sent
                    0  messages received
                    0  signals received
-               20846  voluntary context switches
-             3289675  involuntary context switches
-        163770841881  instructions retired
-        318084415851  cycles elapsed
-          4762210216  peak memory footprint
+               30828  voluntary context switches
+             3313438  involuntary context switches
+        164298769526  instructions retired
+        321873563834  cycles elapsed
+          4769861544  peak memory footprint

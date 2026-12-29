@@ -1,6 +1,6 @@
 
 Version 2.04: released on July 13th, 2012
-Compile Dec 28 2026	23:00:05
+Compile Dec 29 2026	10:08:16
 
 ********************
 Scaff
@@ -39,7 +39,7 @@ Use contigs longer than 320 to estimate insert size:
 1407 new connections.
 
 All paired-end reads information loaded.
-Time spent on loading paired-end reads information: 0s.
+Time spent on loading paired-end reads information: 1s.
 
 *****************************************************
 Start to construct scaffolds.
@@ -139,12 +139,12 @@ Done with 101 scaffolds, 24 gaps finished, 409 gaps overall.
 Threads processed 101 scaffolds.
 
 Overall time spent on constructing scaffolds: 0m.
-        2.48 real         2.48 user         0.53 sys
-            82034688  maximum resident set size
+        2.31 real         2.31 user         0.49 sys
+            81723392  maximum resident set size
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
-                5930  page reclaims
+                5911  page reclaims
                    7  page faults
                    0  swaps
                    0  block input operations
@@ -153,7 +153,7 @@ Overall time spent on constructing scaffolds: 0m.
                    0  messages received
                    0  signals received
                    2  voluntary context switches
-              524127  involuntary context switches
-         53161388079  instructions retired
-         10966731579  cycles elapsed
-            65257928  peak memory footprint
+              498885  involuntary context switches
+         52833002980  instructions retired
+         10933604489  cycles elapsed
+            64897480  peak memory footprint

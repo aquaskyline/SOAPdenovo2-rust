@@ -1,6 +1,6 @@
 
 Version 2.04: released on July 13th, 2012
-Compile Dec 28 2026	23:00:05
+Compile Dec 29 2026	10:08:16
 
 ********************
 Pregraph
@@ -16,14 +16,14 @@ Import reads from file:
 Import reads from file:
  benchmarks/data/yeast/ERR1938683_2.fastq.gz
 Warning : aio_return zero, the size of input file must be N * 32768.
-Time spent on hashing reads: 7s, 6636934 read(s) processed.
+Time spent on hashing reads: 10s, 6636934 read(s) processed.
 LIB(s) information:
  [LIB] 0, avg_ins 367, reverse 0.
 44469003 node(s) allocated, 584050192 kmer(s) in reads, 584050192 kmer(s) processed.
 done hashing nodes
 43003510 linear node(s) marked.
 Time spent on marking linear nodes: 0s.
-Time spent on pre-graph construction: 7s.
+Time spent on pre-graph construction: 10s.
 
 Start to remove frequency-one-kmer tips shorter than 126.
 Total 685099 tip(s) removed.
@@ -51,13 +51,13 @@ Import reads from file:
 Warning : aio_return zero, the size of input file must be N * 32768.
 6636934 read(s) processed.
 Time spent on:
- importing reads: 1s,
+ importing reads: 3s,
  chopping reads to kmers: 0s,
- searching kmers: 4s,
+ searching kmers: 1s,
  aligning reads to edges: 1s,
  searching (K+1)mers: 0s,
  adding pre-arcs: 0s,
- recording read paths: 0s.
+ recording read paths: 1s.
 67558649 marker(s) output.
 Reads alignment done, 310906 read(s) deleted, 450121 pre-arc(s) added.
 LIB(s) information:
@@ -67,12 +67,12 @@ Time spent on aligning reads: 7s.
 151375 vertex(es) output.
 Overall time spent on constructing pre-graph: 0m.
 
-       28.37 real       150.94 user       150.61 sys
-          7709065216  maximum resident set size
+       31.47 real       159.17 user       182.66 sys
+          7706279936  maximum resident set size
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
-             3525148  page reclaims
+             3573910  page reclaims
                   22  page faults
                    0  swaps
                    0  block input operations
@@ -80,8 +80,8 @@ Overall time spent on constructing pre-graph: 0m.
                    0  messages sent
                    0  messages received
                    0  signals received
-               75386  voluntary context switches
-             4710685  involuntary context switches
-       1088326122686  instructions retired
-       1047274099978  cycles elapsed
-          7569512520  peak memory footprint
+               74360  voluntary context switches
+             6305183  involuntary context switches
+       1115210520835  instructions retired
+       1186172860005  cycles elapsed
+          7569692696  peak memory footprint

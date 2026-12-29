@@ -1,6 +1,6 @@
 
 Version 2.04: released on July 13th, 2012
-Compile Dec 28 2026	23:00:05
+Compile Dec 29 2026	10:08:16
 
 ********************
 Contig
@@ -35,7 +35,7 @@ DFibHeap: 21208 node(s) allocated.
 8419 edge(s) concatenated in cycle 2.
 355 edge(s) concatenated in cycle 3.
 0 edge(s) concatenated in cycle 4.
-Time spent on pinching bubbles: 1s.
+Time spent on pinching bubbles: 0s.
 Start to destroy weak inner edges.
 19466 weak inner edge(s) destroyed in cycle 1.
 187 weak inner edge(s) destroyed in cycle 2.
@@ -74,12 +74,12 @@ The longest length is 63203 bp, contig N50 is 10025 bp,contig N90 is 329 bp.
 
 Time spent on constructing contig: 0m.
 
-        2.08 real         2.00 user         0.07 sys
-           192675840  maximum resident set size
+        2.08 real         2.01 user         0.06 sys
+           192643072  maximum resident set size
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
-               12035  page reclaims
+               12033  page reclaims
                    2  page faults
                    0  swaps
                    0  block input operations
@@ -87,8 +87,8 @@ Time spent on constructing contig: 0m.
                    0  messages sent
                    0  messages received
                    0  signals received
-                   0  voluntary context switches
-                  24  involuntary context switches
-         26488786355  instructions retired
-          8138099352  cycles elapsed
-           188449344  peak memory footprint
+                   1  voluntary context switches
+                  60  involuntary context switches
+         26473876768  instructions retired
+          8264948231  cycles elapsed
+           188416576  peak memory footprint

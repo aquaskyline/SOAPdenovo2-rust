@@ -1,10 +1,10 @@
-build_started_utc=2026-12-28T15:00:01Z
-git_commit=30159cfff4495b635920e0f06a619b4bbcda2836
+build_started_utc=2026-12-29T02:08:12Z
+git_commit=3d8eccc5839ddbb1e32a4c7010069ff11fc0db62
 build_command_1=make clean
 build_command_2=make -j1
 OPT_FLAGS=-O3 -fomit-frame-pointer -DNDEBUG
 ARCH_FLAGS=-mcpu=apple-m3
-build_finished_utc=2026-12-28T15:00:16Z
+build_finished_utc=2026-12-29T02:08:27Z
 Apple clang version 21.0.0 (clang-2100.3.34.2)
 Target: arm64-apple-darwin27.2.0
 Thread model: posix
@@ -13,10 +13,10 @@ Apple clang version 21.0.0 (clang-2100.3.34.2)
 Target: arm64-apple-darwin27.2.0
 Thread model: posix
 InstalledDir: /Library/Developer/CommandLineTools/usr/bin
-tracked_source_diff_sha256=daa4ceee0e4757728a472e6d3f96643867dcb3c50af6f0120935d804ff2ae411
+tracked_source_diff_sha256=79a143275e4834ddba1605baaf15dbbbf57cc0c272599b1589e64d300b68684b
 build_script_sha256=397c4da37e92cdf43cca7ce0dcb7b8ca1319a41ae15355543362df99ef843038
-f82681d2db7b2acd5eafa59b7b4dd0f27d42ff7677d0157f88002649ebb19a7c  SOAPdenovo-63mer
-0e19484f7a33f960a6cad34f1161e7e1ea78c66db29d3c6ac2e19de27a01bcf7  SOAPdenovo-127mer
+4d8cc478d819d7bcf731534205e5bd80651603083b574fccfe8ded40a29160ec  SOAPdenovo-63mer
+525f03053b9d94e87a0fe8948d76324be9ab4561d7aa9434d024e94bdac56174  SOAPdenovo-127mer
 44e401b1aff0a1d01071e0f27fad95edd311632e8db1baa75561320d145977f0  SOAPdenovo-fusion
 SOAPdenovo-63mer:  Mach-O 64-bit executable arm64
 SOAPdenovo-127mer: Mach-O 64-bit executable arm64

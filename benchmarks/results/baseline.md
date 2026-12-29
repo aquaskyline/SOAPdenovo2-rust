@@ -13,12 +13,12 @@ Native Apple M3 Ultra build, 24 performance-core threads, `K=63`, `-R`, and `-F`
 
 | Dataset | Pregraph (s) | Contig (s) | Map (s) | Scaffold (s) | Total (s) | Peak RSS (bytes) | Reproducibility |
 |---|---:|---:|---:|---:|---:|---:|---|
-| ecoli | 16.54 | 0.27 | 5.95 | 2.48 | 25.24 | 6612647936 | PASS |
-| yeast | 33.42 | 2.10 | 14.49 | 5.69 | 55.70 | 7707295744 | PASS |
+| ecoli | 16.77 | 0.27 | 6.36 | 2.31 | 25.71 | 6613139456 | PASS |
+| yeast | 32.18 | 2.04 | 14.56 | 5.42 | 54.20 | 7708131328 | PASS |
 
 ## Provenance
 
-- SOAPdenovo-63mer SHA-256: `f82681d2db7b2acd5eafa59b7b4dd0f27d42ff7677d0157f88002649ebb19a7c`
+- SOAPdenovo-63mer SHA-256: `4d8cc478d819d7bcf731534205e5bd80651603083b574fccfe8ded40a29160ec`
 - *E. coli*: SRR447649, reference GCF_000005845.2 (ASM584v2).
 - Yeast: ERR1938683, reference GCF_000146045.2 (R64).
 - Full metrics and read checksum pairs: `baseline.tsv`.
