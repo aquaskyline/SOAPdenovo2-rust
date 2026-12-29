@@ -1,8 +1,4 @@
-language: cpp
-
-compiler:
-    - gcc
-
+language: rust
 
 install: true
-script: make 
+script: make test

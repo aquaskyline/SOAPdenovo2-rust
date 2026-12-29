@@ -43,7 +43,7 @@ for directory in "$WORK" "$RESULT"; do
   mkdir -p "$directory"
 done
 
-for input in "$BINARY" "$CONFIG" "benchmarks/data/${DATASET}" "benchmarks/results/build/manifest.txt"; do
+for input in "$BINARY" "$CONFIG" "benchmarks/data/${DATASET}" "benchmarks/results/build/rust-manifest.txt"; do
   test -e "$input"
 done
 cp "$CONFIG" "$RESULT/config"

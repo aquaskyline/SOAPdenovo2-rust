@@ -5,9 +5,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 BINARIES = {
-    "SOAPdenovo-rust-63mer": "binary_63mer",
-    "SOAPdenovo-rust-127mer": "binary_127mer",
-    "SOAPdenovo-rust-fusion": "binary_fusion",
+    "SOAPdenovo-63mer": "binary_63mer",
+    "SOAPdenovo-127mer": "binary_127mer",
+    "SOAPdenovo-fusion": "binary_fusion",
 }
 
 
