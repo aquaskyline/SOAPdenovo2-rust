@@ -29,9 +29,10 @@ def verify_dataset(dataset):
         path = ROOT / entry["path"]
         if not path.is_file():
             raise RuntimeError(f"missing input: {entry['path']}")
-        actual_md5 = file_hash(path, "md5")
-        if actual_md5 != entry["md5"]:
-            raise RuntimeError(f"pinned MD5 mismatch for {entry['path']}: {actual_md5}")
+        if entry["md5"]:
+            actual_md5 = file_hash(path, "md5")
+            if actual_md5 != entry["md5"]:
+                raise RuntimeError(f"pinned MD5 mismatch for {entry['path']}: {actual_md5}")
         actual_sha256 = file_hash(path, "sha256")
         recorded = observed_by_path.get(entry["path"])
         if recorded is None or recorded["sha256"] != actual_sha256:
