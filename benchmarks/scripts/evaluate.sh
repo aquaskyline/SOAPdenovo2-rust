@@ -4,6 +4,9 @@ export LC_ALL=C
 ROOT=$(cd "$(dirname "$0")/../.." && pwd)
 cd "$ROOT"
 
+RUN_ID=${RUN_ID:-run1}
+QUAST_OUTPUT=${QUAST_OUTPUT:-}
+
 for dataset in ecoli yeast; do
   python3 benchmarks/scripts/verify_inputs.py "$dataset"
   case "$dataset" in
@@ -16,16 +19,20 @@ for dataset in ecoli yeast; do
       organism_option=--fungus
       ;;
   esac
-  output="benchmarks/results/${dataset}/quast"
+  if [[ -n "$QUAST_OUTPUT" ]]; then
+    output="${QUAST_OUTPUT}/${dataset}"
+  else
+    output="benchmarks/results/${dataset}/quast"
+  fi
   if [[ -d "$output" && -n $(ls -A "$output") ]]; then
     echo "Refusing non-empty QUAST directory: $output" >&2
     exit 1
   fi
-  test -s "benchmarks/results/${dataset}/run1/graph.contig"
-  test -s "benchmarks/results/${dataset}/run1/graph.scafSeq"
+  test -s "benchmarks/results/${dataset}/${RUN_ID}/graph.contig"
+  test -s "benchmarks/results/${dataset}/${RUN_ID}/graph.scafSeq"
   benchmarks/tools/venv/bin/python benchmarks/tools/quast-5.3.0/quast.py \
-    "benchmarks/results/${dataset}/run1/graph.contig" \
-    "benchmarks/results/${dataset}/run1/graph.scafSeq" \
+    "benchmarks/results/${dataset}/${RUN_ID}/graph.contig" \
+    "benchmarks/results/${dataset}/${RUN_ID}/graph.scafSeq" \
     --labels contigs,scaffolds --reference "$reference" \
     --min-contig 0 --split-scaffolds --no-html --no-plots --threads 24 \
     $organism_option --output-dir "$output" \

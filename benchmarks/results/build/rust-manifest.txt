@@ -1,4 +1,4 @@
-source_revision=ce59d7e245b33613127a461ce0914800611b9c8e
+source_revision=3d8eccc5839ddbb1e32a4c7010069ff11fc0db62
 source_dirty=false
 rust_toolchain=rustc 1.100.1 (20ddd0171 2026-11-25) (Homebrew)
 cargo_toolchain=cargo 1.100.1 (3acc79c0c 2026-11-05) (Homebrew)
@@ -6,8 +6,8 @@ build_flags=target-cpu=native; full LTO for standard63; thin LTO for standard127
 htslib_version=1.25
 htslib_libdir=/opt/homebrew/Cellar/htslib/1.25/lib
 binary_63mer_sha256=a7929067144420261c93f471c7f1202ea13833b1adccf88d9c8a88c2fff1bd19
-binary_63mer_linked_libraries=SOAPdenovo-63mer: | 	/opt/homebrew/opt/htslib/lib/libhts.3.dylib (compatibility version 3.1.25, current version 3.1.25) | 	/usr/lib/libz.1.dylib (compatibility version 1.0.0, current version 1.2.12) | 	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1359.0.0)
+binary_63mer_linked_libraries=SOAPdenovo-rust-63mer: | 	/opt/homebrew/opt/htslib/lib/libhts.3.dylib (compatibility version 3.1.25, current version 3.1.25) | 	/usr/lib/libz.1.dylib (compatibility version 1.0.0, current version 1.2.12) | 	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1359.0.0)
 binary_127mer_sha256=17379d946922eead360c9dc82d40e26bc31979edc6c7892ea1ef94b86812cfa7
-binary_127mer_linked_libraries=SOAPdenovo-127mer: | 	/opt/homebrew/opt/htslib/lib/libhts.3.dylib (compatibility version 3.1.25, current version 3.1.25) | 	/usr/lib/libz.1.dylib (compatibility version 1.0.0, current version 1.2.12) | 	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1359.0.0)
+binary_127mer_linked_libraries=SOAPdenovo-rust-127mer: | 	/opt/homebrew/opt/htslib/lib/libhts.3.dylib (compatibility version 3.1.25, current version 3.1.25) | 	/usr/lib/libz.1.dylib (compatibility version 1.0.0, current version 1.2.12) | 	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1359.0.0)
 binary_fusion_sha256=2bb62c2140ddbc784ad275f15d1d0f9fdc0f36b538d220530e7a433c4d16f37d
-binary_fusion_linked_libraries=SOAPdenovo-fusion: | 	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1359.0.0)
+binary_fusion_linked_libraries=SOAPdenovo-rust-fusion: | 	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1359.0.0)

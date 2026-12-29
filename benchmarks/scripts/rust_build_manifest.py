@@ -35,7 +35,7 @@ def main():
             raise SystemExit(f"missing Rust binary: {binary}")
         lines.append(f"{key}_sha256={sha256(path)}")
         lines.append(f"{key}_linked_libraries={command('otool', '-L', binary).replace(chr(10), ' | ')}")
-    output = ROOT / "benchmarks/results/build/rust-manifest.txt"
+    output = ROOT / "benchmarks/results/build/current-manifest.txt"
     output.write_text("\n".join(lines) + "\n")
 
 

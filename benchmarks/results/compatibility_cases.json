@@ -1,0 +1,139 @@
+{
+  "cases": {
+    "all_127mer": {
+      "files": {
+        "Arc": {
+          "identical": true,
+          "sha256": "fea7f5f077b7e170ae8761ae36cb439831ae4a9e1b66cfd5a395c64bdbe14516"
+        },
+        "ContigIndex": {
+          "identical": true,
+          "sha256": "e72d14c1fa12fe32273c8287127d270d9d40efefa9ba66a4ba6b1e263d58f284"
+        },
+        "bubbleInScaff": {
+          "identical": true,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "contig": {
+          "identical": true,
+          "sha256": "8660ef1545ea54be39e3196c2c9d96523051462703bfb9d6aff064e7b0312da0"
+        },
+        "contigPosInscaff": {
+          "identical": true,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "edge.gz": {
+          "identical": true,
+          "sha256": "56db7fb1c136742206f05bdfb89c6180ffc2c54ade4906a364e003aa87b6d132"
+        },
+        "gapSeq": {
+          "identical": true,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "kmerFreq": {
+          "identical": true,
+          "sha256": "baa935038cdbf22febf2bc7edc092137b2ec596aa7b6f3dd006f8b776aa123b1"
+        },
+        "links": {
+          "identical": true,
+          "sha256": "f83d9dfca79fb7d3c689b0a149e0dbcc78c5c391adee0badc36a009d3290d556"
+        },
+        "markOnEdge": {
+          "identical": true,
+          "sha256": "8b2caa75602f14ffcb8f96c4d1d4860816d088b602bb69798842fa215be18620"
+        },
+        "newContigIndex": {
+          "identical": true,
+          "sha256": "a8b55348707d4e3e16943a2d993ed820362b92dce1f912cb2129a406c253c6ca"
+        },
+        "path": {
+          "identical": true,
+          "sha256": "5b21b7cf11c9385ae18dea387892573921a337cb0f29f6ad975e5c5c638c004c"
+        },
+        "peGrads": {
+          "identical": true,
+          "sha256": "81359608c8c9794f4589e3daf6508283c679c20f52cec0db25c5879def3d25fc"
+        },
+        "preArc": {
+          "identical": true,
+          "sha256": "f23a08a3ad98a3621c414086145032f7566af7c21606a22a39cd790193fe68de"
+        },
+        "preGraphBasic": {
+          "identical": true,
+          "sha256": "563789da0a43d331ed698bdc8dc82dc5e6db7ceaa81975c130e894d146e0990f"
+        },
+        "readInGap.gz": {
+          "identical": true,
+          "sha256": "9943669b9057e45b13730c682ac8e27552c76ba862c182e0916295abfe2f158a"
+        },
+        "readOnContig.gz": {
+          "identical": true,
+          "sha256": "cfd1533f69933173e1fdb51fc21573c51593fe6ed8ff4946e6e61a898d7e4ed5"
+        },
+        "scaf": {
+          "identical": true,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "scafSeq": {
+          "identical": true,
+          "sha256": "92db87cdcf70b7e424bd82fbcae6a66a54b9fba7c2c4a4203ed43e4870e9127e"
+        },
+        "scafStatistics": {
+          "identical": true,
+          "sha256": "42fb4cefd4ede533c49b18e668f61de9c21136a25e74d173a2d6af907d1e0653"
+        },
+        "scaf_gap": {
+          "identical": true,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "updated.edge": {
+          "identical": true,
+          "sha256": "8b28970d3e2df8b4eef9a4e6cccd5401f49ea0f788c49a9e3c986899539cdd87"
+        },
+        "vertex": {
+          "identical": true,
+          "sha256": "021980604296ce877f539bf9b2bb71d63e3c1291ed98cf85e7770b2cc6938a40"
+        }
+      },
+      "identical": true
+    },
+    "sparse_bam_reload": {
+      "files": {
+        "edge.gz": {
+          "identical": true,
+          "sha256": "c8827637de2c56f1c4e5eeadfd43f24b9fbb907b518c326898b1eba761ab9f26"
+        },
+        "kmerFreq": {
+          "identical": true,
+          "sha256": "e883841f05c3b06f88d5c280f858836ddfbd483b2c47435ab83481c86381d97d"
+        },
+        "markOnEdge": {
+          "identical": true,
+          "sha256": "52f96c26a39ed25108a6db43d6e11c6051eba8a498a5baab1891adfa7ac7c262"
+        },
+        "path": {
+          "identical": true,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "preArc": {
+          "identical": true,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "preGraphBasic": {
+          "identical": true,
+          "sha256": "5da05839166942105bfa66d001b1c6a9ca8405ed2c9065b99ccfb393eab54f7f"
+        },
+        "sparse.edge": {
+          "identical": true,
+          "sha256": "2bd58c6b0e6e7d8b3c0378c2beebec9175245e92fc7d4e5bf0c8c270a4d75f8e"
+        },
+        "vertex": {
+          "identical": true,
+          "sha256": "c1f150717184b3e66cae36cba942a38505a867caa96c602a4bd3c3270c024f4e"
+        }
+      },
+      "identical": true
+    }
+  },
+  "status": "PASS"
+}

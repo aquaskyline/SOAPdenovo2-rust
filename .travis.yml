@@ -1,4 +1,7 @@
 language: rust
+os: osx
 
-install: true
+install:
+  - brew install htslib pkg-config rust
+
 script: make test

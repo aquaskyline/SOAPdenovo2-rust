@@ -15,7 +15,7 @@ def sha256_bytes(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def check_dataset(dataset, root=ROOT):
+def check_dataset(dataset, root=ROOT, run_prefix="run", historical=False):
     result_root = root / "benchmarks/results" / dataset
     report = {"dataset": dataset, "status": "PASS", "checks": {}, "files": {}}
 
@@ -24,13 +24,13 @@ def check_dataset(dataset, root=ROOT):
         report.setdefault("errors", []).append(message)
 
     expected = None
-    if root == ROOT:
+    if root == ROOT and not historical:
         try:
             expected = expected_provenance(dataset)
         except RuntimeError as error:
             fail(str(error))
 
-    for run_id in ("run1", "run2"):
+    for run_id in (f"{run_prefix}1", f"{run_prefix}2"):
         run_dir = result_root / run_id
         for stage in STAGES:
             path = run_dir / f"{stage}.status"
@@ -105,10 +105,17 @@ def check_dataset(dataset, root=ROOT):
 
 
 def main():
-    if len(sys.argv) != 2 or sys.argv[1] not in ("ecoli", "yeast", "all"):
-        raise SystemExit("Usage: check_reproducibility.py <ecoli|yeast|all>")
+    if len(sys.argv) < 2 or sys.argv[1] not in ("ecoli", "yeast", "all"):
+        raise SystemExit("Usage: check_reproducibility.py <ecoli|yeast|all> [--run-prefix PREFIX] [--historical]")
+    historical = "--historical" in sys.argv
+    run_prefix = "run"
+    if "--run-prefix" in sys.argv:
+        index = sys.argv.index("--run-prefix")
+        if index + 1 >= len(sys.argv):
+            raise SystemExit("--run-prefix requires a value")
+        run_prefix = sys.argv[index + 1]
     datasets = ("ecoli", "yeast") if sys.argv[1] == "all" else (sys.argv[1],)
-    reports = [check_dataset(dataset) for dataset in datasets]
+    reports = [check_dataset(dataset, run_prefix=run_prefix, historical=historical) for dataset in datasets]
     if any(report["status"] != "PASS" for report in reports):
         raise SystemExit(1)
 

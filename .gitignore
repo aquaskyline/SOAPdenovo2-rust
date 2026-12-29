@@ -2,6 +2,8 @@
 *.o
 /.tools/
 /.worktrees/
+/benchmarks/results/build/current-manifest.txt
+/benchmarks/results/current-quast/
 /SOAPdenovo-63mer
 /SOAPdenovo-127mer
 /SOAPdenovo-fusion
