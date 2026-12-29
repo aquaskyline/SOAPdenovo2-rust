@@ -13,6 +13,29 @@ This harness builds and benchmarks SOAPdenovo2 on the local Apple M3 Ultra (24 p
 
 `manifest.tsv` pins the ENA/NCBI URLs and published MD5 checksums. The downloader resumes partial transfers, retries from byte zero after corruption, checks gzip integrity, validates every FASTQ record and mate name, and records SHA-256 checksums and observed input statistics in `results/data/manifest.tsv`.
 
+The large reads can also be reconstructed from NCBI's immutable S3 SRA objects. The SRA object for DRR001194 is 9,021,753,977 bytes with MD5 `7b940d98c2d02c618a45463e2a6d0d65`; DRR046857 is 15,752,241,859 bytes with MD5 `5b34d345337e28a9447aac083cce7f4b`. Their URLs are `https://sra-pub-run-odp.s3.amazonaws.com/sra/DRR001194/DRR001194` and `https://sra-pub-run-odp.s3.amazonaws.com/sra/DRR046857/DRR046857`. Convert each downloaded `.sra` file with SRA Toolkit 3.4.1:
+
+```bash
+fastq-dump --split-files --gzip \
+  --defline-seq '@$ac.$si $sn/$ri' --defline-qual '+' \
+  --outdir OUTPUT_DIRECTORY RUN.sra
+```
+
+The toolkit writes gzip OS byte 19 on macOS, while ENA uses 3. Set byte 9 to 3 without changing the compressed data, then validate the complete FASTQ against the ENA MD5 in `manifest.tsv`:
+
+```bash
+python3 - OUTPUT_DIRECTORY/RUN_1.fastq.gz <<'PY'
+import sys
+from pathlib import Path
+path = Path(sys.argv[1])
+with path.open("r+b") as handle:
+    handle.seek(9)
+    handle.write(b"\x03")
+PY
+```
+
+The same normalization applies to mate 2. This changes only gzip metadata; the read records and compressed payload remain unchanged.
+
 ## Build and run
 
 From the repository root:
