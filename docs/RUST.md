@@ -310,7 +310,7 @@ The pinned datasets are:
 
 All four use `K=63`, `-R`, `-F`, and 24 workers. The standard pipeline is `pregraph`, `contig`, `map`, and `scaff`. The current benchmark runs two independent replicates per organism.
 
-For E. coli and yeast, 23 graph artifacts are compared between native and Rust, and replicates are compared within each implementation. The large differential cases record their artifact counts and hashes when completed. `graph.scafStatistics` differs only in the embedded graph prefix, which is normalized using the methodology recorded in `benchmarks/results/rust_comparison.json`.
+For all four organisms, 23 graph artifacts are compared between native and Rust, and replicates are compared within each implementation. `graph.scafStatistics` differs only in the embedded graph prefix, which is normalized using the methodology recorded in `benchmarks/results/rust_comparison.json`.
 
 ### FASTA hashes
 
@@ -320,6 +320,8 @@ Native and Rust produce these identical SHA-256 values:
 |---|---|---|
 | *E. coli* | `e09c1b4c878bb7db1f272377fe401385a83b1740681968a9daebd823e126a9c4` | `e2da9a191b925fc116df62757cd98612ba8114a46d278867ad7142f64cd184cf` |
 | Yeast | `afca94b89d7e915dd017e5e47135e1dd67f7bf70847df29406124dbb59780243` | `73f04a3e195a73a64066f37822333037b4d463948d03d864cf117fb0a11338e3` |
+| Arabidopsis | `9d67d30febafccfc7c08fe2564a20645f87051666c5b7e865df05c85f1d18a2d` | `974373b509ccd8297ed0c3bf3daf54c84ba99960ae920d08dbfa31938e8a3a54` |
+| Drosophila | `340eea3a0e6fde230c2e04ba56407969bcb26ed6150de7de0d9e0b65a7e28020` | `2a5b999ad254c5378b995ed8d7a37c7001f46fe83100e3c59ca5007aa81f3763` |
 
 These hashes are the same for native and Rust, and the corresponding replicates are byte-identical.
 
@@ -351,6 +353,7 @@ The accepted runtimes are measured sequentially with `/usr/bin/time -l` and 24 w
 | *E. coli* | Run 2 | 25.36 s | **24.30 s** |
 | Yeast | Run 1 | 54.20 s | **50.90 s** |
 | Yeast | Run 2 | 53.51 s | **50.01 s** |
+| Drosophila | Differential | 2,157.55 s | **1,850.99 s** |
 
 Rust is faster than native in every accepted run. Run 1 also meets the absolute limits of 25.49 seconds for *E. coli* and 57.55 seconds for yeast.
 
@@ -414,7 +417,7 @@ Outputs include:
 
 Two additional cases were run against the detached historical C/C++ build at revision `99e28f4` and the current Rust build:
 
-1. A 100-read paired-end full assembly using `SOAPdenovo-127mer`, with 21 byte-identical graph artifacts.
+1. A 100-read paired-end full assembly using `SOAPdenovo-127mer`, with 23 byte-identical graph artifacts.
 2. Sparse pregraph using BAM input followed by native cache reload, with 8 byte-identical meaningful artifacts.
 
 Reproduce them with:
@@ -435,7 +438,7 @@ Full Arabidopsis and Drosophila differential assemblies use:
 python3 benchmarks/scripts/check_compatibility_cases.py --datasets arabidopsis drosophila
 ```
 
-Completed cases are recorded as `full_arabidopsis` and `full_drosophila` with per-file hashes and native/Rust wall times in the same report.
+Both completed with 23 byte-identical artifacts each. Drosophila took 2,157.55 seconds with the native oracle and 1,850.99 seconds with Rust; Arabidopsis required resuming its gap stage after the stack-capacity diagnosis recorded in `benchmarks/results/compatibility_cases.json`.
 
 The preserved native baseline can be checked independently without substituting the current Rust binary's hash:
 
@@ -457,7 +460,7 @@ cmp benchmarks/work/compatibility/all_127mer/oracle/graph.scafSeq \
 
 ## Linux Docker validation
 
-The `rust:1.100-bookworm` environment with Debian HTSlib 1.16 passed `make test` on Linux ARM64 and AMD64. Within each platform, original C/C++ and Rust assemblies matched all 23 graph artifacts for both E. coli and yeast. AMD64 also matched all 21 artifacts in the 127-mer case. Rust sparse BAM build and reload matched the eight established sparse artifacts; only the gzip header OS byte was normalized for the cross-platform gzip comparison.
+The `rust:1.100-bookworm` environment with Debian HTSlib 1.16 passed `make test` on Linux ARM64 and AMD64. Within each platform, original C/C++ and Rust assemblies matched all 23 graph artifacts for both E. coli and yeast. AMD64 also matched all 23 artifacts in the 127-mer case. Rust sparse BAM build and reload matched the eight established sparse artifacts; only the gzip header OS byte was normalized for the cross-platform gzip comparison.
 
 Evidence is stored in `benchmarks/results/linux_comparison.json`. To run the build and unit tests in Docker:
 

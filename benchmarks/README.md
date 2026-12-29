@@ -120,13 +120,13 @@ make
 python3 benchmarks/scripts/check_compatibility_cases.py
 ```
 
-The small cases use tracked fixtures: a 100-read full assembly using the 127-mer executable and a sparse BAM build with cache reload. The 127-mer case compares 21 artifacts; the sparse case compares 8 meaningful artifacts. All are byte-identical. Results and per-file SHA-256 values are recorded in `results/compatibility_cases.json` with `status=PASS`.
+The small cases use tracked fixtures: a 100-read full assembly using the 127-mer executable and a sparse BAM build with cache reload. The 127-mer case compares 23 artifacts; the sparse case compares 8 meaningful artifacts. All are byte-identical. Results and per-file SHA-256 values are recorded in `results/compatibility_cases.json` with `status=PASS`.
 
-Full Arabidopsis and Drosophila differential assemblies use `python3 benchmarks/scripts/check_compatibility_cases.py --datasets arabidopsis drosophila`. Completed cases are recorded as `full_arabidopsis` and `full_drosophila` with per-file hashes and native/Rust wall times in the same report. Both implementations use 64 MiB gap-worker stacks to prevent deep local graph recursion from overflowing the default pthread stack; the oracle patch applies the same capacity change without altering traversal or output order.
+Full Arabidopsis and Drosophila differential assemblies use `python3 benchmarks/scripts/check_compatibility_cases.py --datasets arabidopsis drosophila`. Both completed with 23 byte-identical artifacts each. Drosophila took 2,157.55 seconds with the native oracle and 1,850.99 seconds with Rust; Arabidopsis required resuming its gap stage after the stack-capacity diagnosis recorded in `compatibility_cases.json`. Both implementations use 64 MiB gap-worker stacks to prevent deep local graph recursion from overflowing the default pthread stack; the oracle patch applies the same capacity change without altering traversal or output order.
 
 ## Linux Docker evidence
 
-`make test` passed in Debian Bookworm Docker on Linux ARM64 and AMD64. Native C/C++ and Rust assemblies matched 23 artifacts for E. coli and 23 for yeast on each architecture. AMD64 also matched 21 artifacts in the 127-mer case, and Rust sparse BAM/cache reload matched the eight established sparse artifacts. The gzip header OS byte is normalized only for the cross-platform sparse gzip comparison. See `results/linux_comparison.json` for per-platform hashes and environment details.
+`make test` passed in Debian Bookworm Docker on Linux ARM64 and AMD64. Native C/C++ and Rust assemblies matched 23 artifacts for E. coli and 23 for yeast on each architecture. AMD64 also matched 23 artifacts in the 127-mer case, and Rust sparse BAM/cache reload matched the eight established sparse artifacts. The gzip header OS byte is normalized only for the cross-platform sparse gzip comparison. See `results/linux_comparison.json` for per-platform hashes and environment details.
 
 To check the preserved native baseline without comparing it with the current Rust binary's hash:
 

@@ -188,14 +188,14 @@ The detailed guide describes these files and their use in downstream processing.
 
 ## Byte-identity evidence
 
-Established native/Rust evidence covers E. coli and yeast, each assembled twice with `K=63`, `-R`, `-F`, and 24 workers. Four pinned datasets are configured for current Rust replicates and original/Rust differential testing:
+Native/Rust evidence covers all four pinned datasets using `K=63`, `-R`, `-F`, and 24 workers. Current Rust replicates and original/Rust differential testing cover:
 
 - *E. coli*: SRR447649, reference GCF_000005845.2 (ASM584v2).
 - Yeast: ERR1938683, reference GCF_000146045.2 (R64).
 - Arabidopsis: DRR001194, 16.96 Gb, reference GCF_000001735.4 (TAIR10.1).
 - Drosophila: DRR046857, 26.56 Gb, reference GCF_000001215.4 (Release 6 plus ISO1 MT).
 
-For E. coli and yeast, 23 graph artifacts are compared between native and Rust, and replicates are compared within each implementation. The large differential cases record their artifact counts and hashes when completed. Only run-specific graph paths in `graph.scafStatistics` are normalized.
+For all four organisms, 23 graph artifacts are compared between native and Rust, and replicates are compared within each implementation. Only run-specific graph paths in `graph.scafStatistics` are normalized.
 
 Native and Rust produce these identical FASTA hashes:
 
@@ -203,6 +203,8 @@ Native and Rust produce these identical FASTA hashes:
 |---|---|---|
 | *E. coli* | `e09c1b4c878bb7db1f272377fe401385a83b1740681968a9daebd823e126a9c4` | `e2da9a191b925fc116df62757cd98612ba8114a46d278867ad7142f64cd184cf` |
 | Yeast | `afca94b89d7e915dd017e5e47135e1dd67f7bf70847df29406124dbb59780243` | `73f04a3e195a73a64066f37822333037b4d463948d03d864cf117fb0a11338e3` |
+| Arabidopsis | `9d67d30febafccfc7c08fe2564a20645f87051666c5b7e865df05c85f1d18a2d` | `974373b509ccd8297ed0c3bf3daf54c84ba99960ae920d08dbfa31938e8a3a54` |
+| Drosophila | `340eea3a0e6fde230c2e04ba56407969bcb26ed6150de7de0d9e0b65a7e28020` | `2a5b999ad254c5378b995ed8d7a37c7001f46fe83100e3c59ca5007aa81f3763` |
 
 The QUAST `report.tsv` files are also byte-identical:
 
@@ -223,6 +225,7 @@ Runtimes were measured sequentially with `/usr/bin/time -l` and 24 workers. Run 
 | *E. coli* | Run 2 | 25.36 s | **24.30 s** |
 | Yeast | Run 1 | 54.20 s | **50.90 s** |
 | Yeast | Run 2 | 53.51 s | **50.01 s** |
+| Drosophila | Differential | 2,157.55 s | **1,850.99 s** |
 
 Run 1 also meets the absolute limits of 25.49 seconds for *E. coli* and 57.55 seconds for yeast.
 
@@ -258,7 +261,7 @@ Historical native/Rust reports are preserved in `benchmarks/results/rust_compari
 
 Two additional differential cases compare the historical C/C++ implementation with the current Rust build using tracked fixtures:
 
-1. A 100-read paired-end full assembly using the 127-mer executable: 21 graph artifacts are byte-identical.
+1. A 100-read paired-end full assembly using the 127-mer executable: 23 graph artifacts are byte-identical.
 2. Sparse pregraph using BAM input followed by a native cache reload: 8 meaningful artifacts are byte-identical.
 
 Reproduce them with a detached historical oracle worktree and the current build:
@@ -289,7 +292,7 @@ python3 benchmarks/scripts/check_reproducibility.py all --historical
 
 ## Linux validation
 
-Debian Bookworm Docker images with Rust 1.100.1 and HTSlib 1.16 passed `make test` on Linux ARM64 and AMD64. On each architecture, native C/C++ and Rust E. coli and yeast assemblies produced 23 byte-identical graph artifacts per organism. AMD64 also passed the 21-artifact 127-mer differential case. Rust BAM input and cache reload produced all eight established sparse artifacts, with only the gzip header OS byte normalized.
+Debian Bookworm Docker images with Rust 1.100.1 and HTSlib 1.16 passed `make test` on Linux ARM64 and AMD64. On each architecture, native C/C++ and Rust E. coli and yeast assemblies produced 23 byte-identical graph artifacts per organism. AMD64 also passed the 23-artifact 127-mer differential case. Rust BAM input and cache reload produced all eight established sparse artifacts, with only the gzip header OS byte normalized.
 
 The per-platform artifact hashes and environment are recorded in `benchmarks/results/linux_comparison.json`. The Linux build maps Darwin-only stream and `errno` symbols to their glibc equivalents, handles `c_char` signedness correctly, and reproduces native SSE4.2 CRC32C hashing on AMD64.
 

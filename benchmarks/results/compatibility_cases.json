@@ -195,6 +195,107 @@
       "identical": true,
       "note": "Native and Rust gap stages were resumed with 64 MiB worker stacks after ASan identified traceAlongDBgraph stack overflow. All other stages completed normally."
     },
+    "full_drosophila": {
+      "files": {
+        "Arc": {
+          "identical": true,
+          "sha256": "c77751e49a76713078693f252e81e50ed435d3f0c1bb6f2a95b905c50fb19839"
+        },
+        "ContigIndex": {
+          "identical": true,
+          "sha256": "0cd36f1d0c58ad7a83646cbc751c5e65d2cc914ad0418809f52a90c1e2d962c0"
+        },
+        "bubbleInScaff": {
+          "identical": true,
+          "sha256": "4ace03412cfcdc7bd7b311b268f9929f67674eaaeae8087d71f6a691bc3df38a"
+        },
+        "contig": {
+          "identical": true,
+          "sha256": "340eea3a0e6fde230c2e04ba56407969bcb26ed6150de7de0d9e0b65a7e28020"
+        },
+        "contigPosInscaff": {
+          "identical": true,
+          "sha256": "7e1c9f96a510e806a8fea762a3999fc793bbfca8efc069681ccec8387e5f1c99"
+        },
+        "edge.gz": {
+          "identical": true,
+          "sha256": "b3253cc903909320938e8d10f55188dbdd85c71c121825f8b6cde0ef704b4241"
+        },
+        "gapSeq": {
+          "identical": true,
+          "sha256": "8e2c48c3b94eeb18be02f4dd1750e0508f11dd489a8c5f47a909d59cbfff08fb"
+        },
+        "kmerFreq": {
+          "identical": true,
+          "sha256": "72a3caa9407137013067baf3197c00a3720438698e2d27780e7f38e048c1d23e"
+        },
+        "links": {
+          "identical": true,
+          "sha256": "6871e686241131d6d7dd3261558e49cc914a7ecc8d27420c0b0984fd8fb8f40a"
+        },
+        "markOnEdge": {
+          "identical": true,
+          "sha256": "ee7662286b2d08d0a1d1ce5d7fd6ef218a259882b5802a7bbd16f71a491f9d37"
+        },
+        "newContigIndex": {
+          "identical": true,
+          "sha256": "b2310b32134b7314fd5f461b4c1b4de093b5c8b835be28b9b77c089e6c3f065b"
+        },
+        "path": {
+          "identical": true,
+          "sha256": "49f22a01bb1a0ac74a6da102b471c46cb506c838ec8687a826495c25c3064b6d"
+        },
+        "peGrads": {
+          "identical": true,
+          "sha256": "33dead26a51053334e228dbe22e8d4709b3d35c81e3e6686d74f901915f67710"
+        },
+        "preArc": {
+          "identical": true,
+          "sha256": "45f0cda27656b09097a2ea1aba747926f4215f71a82edcb01a1d9e6096c0200c"
+        },
+        "preGraphBasic": {
+          "identical": true,
+          "sha256": "17515f791b311f1054cd3ec03709d34a5b6df5dc42eb49bfd4c19dd1cc21c754"
+        },
+        "readInGap.gz": {
+          "identical": true,
+          "sha256": "f4970b7377f77a22ad06e9ca242de99cefe5296669dc03614ee6c2ce9ccea5e7"
+        },
+        "readOnContig.gz": {
+          "identical": true,
+          "sha256": "974d2fd851f6e2edc354224e8a593fc946e37f5071b08d43697aef129a1488df"
+        },
+        "scaf": {
+          "identical": true,
+          "sha256": "2cc61ff1b72e8d8b724ed79eaaae696f3abe6d1c8a5be925158fa0595ce9457f"
+        },
+        "scafSeq": {
+          "identical": true,
+          "sha256": "2a5b999ad254c5378b995ed8d7a37c7001f46fe83100e3c59ca5007aa81f3763"
+        },
+        "scafStatistics": {
+          "identical": true,
+          "sha256": "03a82be9e02b832723a030fee3f47f93a2437f7ebfcece6f213aaba6206e2078"
+        },
+        "scaf_gap": {
+          "identical": true,
+          "sha256": "2d022a2133f0987858d9b732015bfb9f22595cb3dddccbebf68f4be400cdcb1b"
+        },
+        "updated.edge": {
+          "identical": true,
+          "sha256": "6823ca06b4c2cf627fcf69e3bda571e4044aa8104129516bb0d4775f8316e130"
+        },
+        "vertex": {
+          "identical": true,
+          "sha256": "fffcf9f98db8379baa3f684ce664fdc9f9ff24ff0b1c2929bd3c2c8363086835"
+        }
+      },
+      "identical": true,
+      "wall_seconds": {
+        "oracle": 2157.545250874944,
+        "rust": 1850.9921006672084
+      }
+    },
     "sparse_bam_reload": {
       "files": {
         "edge.gz": {
