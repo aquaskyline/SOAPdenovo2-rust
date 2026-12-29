@@ -1,5 +1,5 @@
-source_revision=a75857d5ceb6394d97516b76b5519bcbae7ef73c
-source_dirty=true
+source_revision=ce59d7e245b33613127a461ce0914800611b9c8e
+source_dirty=false
 rust_toolchain=rustc 1.100.1 (20ddd0171 2026-11-25) (Homebrew)
 cargo_toolchain=cargo 1.100.1 (3acc79c0c 2026-11-05) (Homebrew)
 build_flags=target-cpu=native; full LTO for standard63; thin LTO for standard127/fusion; ARM64 crc32x; RUSTC_BOOTSTRAP=1
