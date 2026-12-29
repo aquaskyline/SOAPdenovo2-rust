@@ -70,6 +70,9 @@ extern "C" {
         _: Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void>,
         _: *mut ::core::ffi::c_void,
     ) -> ::core::ffi::c_int;
+    fn pthread_attr_init(_: *mut pthread_attr_t) -> ::core::ffi::c_int;
+    fn pthread_attr_setstacksize(_: *mut pthread_attr_t, _: size_t) -> ::core::ffi::c_int;
+    fn pthread_attr_destroy(_: *mut pthread_attr_t) -> ::core::ffi::c_int;
     fn pthread_join(_: pthread_t, _: *mut *mut ::core::ffi::c_void) -> ::core::ffi::c_int;
     fn pthread_mutex_init(
         _: *mut pthread_mutex_t,
@@ -2204,11 +2207,14 @@ unsafe extern "C" fn threadRoutine(mut para: *mut ::core::ffi::c_void) {
 unsafe extern "C" fn creatThrds(mut threads: *mut pthread_t, mut paras: *mut PARAMETER) {
     let mut i: ::core::ffi::c_uchar = 0;
     let mut temp: ::core::ffi::c_int = 0;
+    let mut attr: pthread_attr_t = ::core::mem::zeroed();
+    pthread_attr_init(&raw mut attr);
+    pthread_attr_setstacksize(&raw mut attr, 64 * 1024 * 1024);
     i = 0 as ::core::ffi::c_uchar;
     while (i as ::core::ffi::c_int) < thrd_num {
         temp = pthread_create(
             threads.offset(i as isize) as *mut pthread_t,
-            ::core::ptr::null::<pthread_attr_t>(),
+            &raw const attr,
             ::core::mem::transmute::<
                 *mut ::core::ffi::c_void,
                 Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void>,
@@ -2229,6 +2235,7 @@ unsafe extern "C" fn creatThrds(mut threads: *mut pthread_t, mut paras: *mut PAR
         }
         i = i.wrapping_add(1);
     }
+    pthread_attr_destroy(&raw mut attr);
     fprintf(
         __stderrp,
         b"%d thread(s) initialized.\n\0" as *const u8 as *const ::core::ffi::c_char,

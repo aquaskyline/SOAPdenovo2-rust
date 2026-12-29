@@ -265,6 +265,7 @@ Reproduce them with a detached historical oracle worktree and the current build:
 
 ```sh
 git worktree add .worktrees/oracle 99e28f4
+git -C .worktrees/oracle apply benchmarks/patches/oracle-gap-stack.patch
 make -C .worktrees/oracle -j1 ARCH_FLAGS=-mcpu=apple-m3
 make
 python3 benchmarks/scripts/check_compatibility_cases.py
@@ -296,7 +297,7 @@ The per-platform artifact hashes and environment are recorded in `benchmarks/res
 
 The original C modules were translated with C2Rust 0.22.1 into compatibility-first Rust. The sparse C++ pregraph was ported manually. The 127-mer k-mer module required direct Rust implementation because C2Rust could not process GNU switch ranges.
 
-The implementation preserves packed k-mers, data layout, integer widths, bitfields, hash-table traversal, graph serialization order, and command behavior. Correctness work includes deterministic gap filling, atomic worker signals, full-buffer macOS AIO reads, HTSlib BAM compatibility, bounds checks, zero-distance shift guards, and zero-initialized fusion contig buffers.
+The implementation preserves packed k-mers, data layout, integer widths, bitfields, hash-table traversal, graph serialization order, and command behavior. Correctness work includes 64 MiB gap-worker stacks for deep local graph recursion, deterministic gap filling, atomic worker signals, full-buffer macOS AIO reads, HTSlib BAM compatibility, bounds checks, zero-distance shift guards, and zero-initialized fusion contig buffers.
 
 Optimizations include ARM64 `crc32x` hashing, local CPU and link-time optimization, visualization-only allocation gating, lazy read buffers, direct packed-word comparisons, and direct read-name copying. Changes that were slower or changed graph ordering were reverted.
 

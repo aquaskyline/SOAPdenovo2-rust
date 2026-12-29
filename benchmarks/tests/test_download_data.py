@@ -88,6 +88,7 @@ class DownloadDataTest(unittest.TestCase):
             self.assertEqual(len(downloaded), len(entries))
             self.assertEqual(validated, ["ecoli", "yeast", "arabidopsis", "drosophila"])
             self.assertTrue(module.REPORT.is_file())
+            self.assertFalse(any(line.endswith("\t") for line in module.REPORT.read_text().splitlines()))
 
     def test_tools_only_uses_cached_components(self):
         with tempfile.TemporaryDirectory() as temporary:

@@ -271,6 +271,7 @@ The implementation also addresses behavior needed for a correct native/Rust comp
 - HTSlib BAM headers, record ownership, formatting, and EOF handling match the installed library ABI.
 - Long pre-arc records use an enlarged buffer.
 - Zero-distance k-mer shifts return before evaluating an invalid 64-bit shift.
+- Gap workers use 64 MiB stacks to prevent deep local graph recursion from overflowing the default pthread stack.
 - Gap filling is serialized to preserve deterministic output.
 - Worker signals use acquire/release atomic operations.
 - Negative contig indexes are rejected before array access.
@@ -420,6 +421,7 @@ Reproduce them with:
 
 ```sh
 git worktree add .worktrees/oracle 99e28f4
+git -C .worktrees/oracle apply benchmarks/patches/oracle-gap-stack.patch
 make -C .worktrees/oracle -j1 ARCH_FLAGS=-mcpu=apple-m3
 make
 python3 benchmarks/scripts/check_compatibility_cases.py

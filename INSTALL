@@ -26,6 +26,6 @@ Remove executables and Cargo build artifacts:
 
 See README.md and docs/RUST.md for configuration, commands, implementation details, and benchmark reproduction instructions. See benchmarks/README.md for SRA object URLs and checksums, FASTQ conversion settings, and gzip OS-byte normalization.
 
-For original/Rust differential verification, use a detached historical worktree and run benchmarks/scripts/check_compatibility_cases.py. Current test evidence covers 21 byte-identical 127-mer artifacts and 8 byte-identical sparse BAM/cache-reload artifacts.
+For original/Rust differential verification, use a detached historical worktree, apply benchmarks/patches/oracle-gap-stack.patch to provide 64 MiB gap-worker stacks, and run benchmarks/scripts/check_compatibility_cases.py. Current test evidence covers 21 byte-identical 127-mer artifacts and 8 byte-identical sparse BAM/cache-reload artifacts.
 
 For the larger Arabidopsis and Drosophila datasets, add `--datasets arabidopsis drosophila` to that command. Configurations are in `benchmarks/config/arabidopsis.config` and `benchmarks/config/drosophila.config`.

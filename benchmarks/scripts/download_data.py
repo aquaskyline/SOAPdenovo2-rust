@@ -265,9 +265,9 @@ def main():
         if key not in fields:
             fields.append(key)
     with REPORT.open("w", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=fields, delimiter="\t")
-        writer.writeheader()
-        writer.writerows(rows)
+        handle.write("\t".join(fields) + "\n")
+        for row in rows:
+            handle.write("\t".join(row.get(field, "") for field in fields).rstrip("\t") + "\n")
     print(f"wrote {REPORT.relative_to(ROOT)}", flush=True)
 
 

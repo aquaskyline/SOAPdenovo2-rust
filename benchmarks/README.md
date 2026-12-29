@@ -114,6 +114,7 @@ A detached historical C/C++ worktree can be used for differential testing withou
 
 ```bash
 git worktree add .worktrees/oracle 99e28f4
+git -C .worktrees/oracle apply benchmarks/patches/oracle-gap-stack.patch
 make -C .worktrees/oracle -j1 ARCH_FLAGS=-mcpu=apple-m3
 make
 python3 benchmarks/scripts/check_compatibility_cases.py
@@ -121,7 +122,7 @@ python3 benchmarks/scripts/check_compatibility_cases.py
 
 The small cases use tracked fixtures: a 100-read full assembly using the 127-mer executable and a sparse BAM build with cache reload. The 127-mer case compares 21 artifacts; the sparse case compares 8 meaningful artifacts. All are byte-identical. Results and per-file SHA-256 values are recorded in `results/compatibility_cases.json` with `status=PASS`.
 
-Full Arabidopsis and Drosophila differential assemblies use `python3 benchmarks/scripts/check_compatibility_cases.py --datasets arabidopsis drosophila`. Completed cases are recorded as `full_arabidopsis` and `full_drosophila` with per-file hashes and native/Rust wall times in the same report.
+Full Arabidopsis and Drosophila differential assemblies use `python3 benchmarks/scripts/check_compatibility_cases.py --datasets arabidopsis drosophila`. Completed cases are recorded as `full_arabidopsis` and `full_drosophila` with per-file hashes and native/Rust wall times in the same report. Both implementations use 64 MiB gap-worker stacks to prevent deep local graph recursion from overflowing the default pthread stack; the oracle patch applies the same capacity change without altering traversal or output order.
 
 ## Linux Docker evidence
 
