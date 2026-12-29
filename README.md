@@ -37,7 +37,7 @@ SOAPdenovo aims for large plant and animal genomes, although it also works well 
 
 ## Rust implementation
 
-The `soapdenovo2-rust` branch contains Rust implementations of the standard 63-mer and 127-mer pipelines, sparse pregraph, and fusion. The native C/C++ targets remain available as the compatibility oracle.
+The `soapdenovo2-rust` branch contains Rust implementations of the standard 63-mer and 127-mer pipelines, sparse pregraph, and fusion. The native C/C++ targets remain available as the compatibility oracle. See [the complete Rust installation, usage, implementation, and byte-identity benchmark guide](docs/RUST.md).
 
 Build all Rust executables and run the sparse primitive and graph tests:
 
